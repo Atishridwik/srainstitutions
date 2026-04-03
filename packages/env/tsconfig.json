@@ -1,0 +1,3 @@
+{
+  "extends": "@sra/config/tsconfig.base.json"
+}
