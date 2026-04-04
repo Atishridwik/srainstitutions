@@ -8,7 +8,6 @@
     "start": "next start"
   },
   "dependencies": {
-    "@sra/env": "*",
     "@sra/ui": "*",
     "@types/nodemailer": "^7.0.11",
     "babel-plugin-react-compiler": "^1.0.0",
