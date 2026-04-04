@@ -1,25 +1,17 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
 
 import "../index.css";
-import Header from "@/components/header";
 import Providers from "@/components/providers";
 import { ConvexClientProvider } from "@/components/ConvexClientProvider";
 import { getToken } from "@/lib/auth-server";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+import SchoolHeader from "@/components/school-header";
+import WhatsAppButton from "@/components/whatsapp-button";
+import GsapInit from "@/components/gsap-init";
 
 export const metadata: Metadata = {
-  title: "sra",
-  description: "sra",
+  title: "SRA Little Buds Academy | Premium Kindergarten in Sulur, Tamil Nadu",
+  description: "SRA Little Buds Academy is a premium play school in Sulur, Tamil Nadu offering Montessori curriculum, audio-visual learning, and holistic child development. Rated 4.7 ⭐ by parents.",
+  keywords: "kindergarten sulur, play school sulur, montessori school tamil nadu, SRA Little Buds Academy",
 };
 
 export default async function RootLayout({
@@ -28,16 +20,18 @@ export default async function RootLayout({
   children: React.ReactNode;
 }>) {
   const token = await getToken();
-  
+
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
+      <body className="antialiased" suppressHydrationWarning>
         <ConvexClientProvider initialToken={token}>
           <Providers>
-            <div className="grid grid-rows-[auto_1fr] h-svh">
-              <Header />
+            <SchoolHeader />
+            <GsapInit />
+            <main className="min-h-screen">
               {children}
-            </div>
+            </main>
+            <WhatsAppButton />
           </Providers>
         </ConvexClientProvider>
       </body>

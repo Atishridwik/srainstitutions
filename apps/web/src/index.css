@@ -1,1 +1,75 @@
+@import url("https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap");
 @import "@sra/ui/globals.css";
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: "Nunito", sans-serif;
+  background-color: #fdf8f0;
+}
+
+/* Pastel backgrounds */
+.bg-cream         { background-color: #fdf8f0 !important; }
+.bg-yellow-pastel { background-color: #fef3c7 !important; }
+.bg-blue-pastel   { background-color: #dbeafe !important; }
+.bg-pink-pastel   { background-color: #fce7f3 !important; }
+.bg-green-pastel  { background-color: #d1fae5 !important; }
+
+/* Gradient headline */
+.text-gradient-apricot {
+  background: linear-gradient(135deg, #c2410c 0%, #ea580c 50%, #f97316 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Section heading underline */
+.heading-accent { position: relative; display: inline-block; }
+.heading-accent::after {
+  content: "";
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 48px;
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ea580c, #fbbf24);
+}
+
+/* Pulsing ring */
+@keyframes pulse-ring {
+  0%   { transform: scale(1);    opacity: 0.4; }
+  70%  { transform: scale(1.06); opacity: 0; }
+  100% { transform: scale(1.06); opacity: 0; }
+}
+.pulse-ring { animation: pulse-ring 2.5s cubic-bezier(0.4,0,0.6,1) infinite; }
+
+/* Staggered card reveal */
+@keyframes slide-up-fade {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.card-reveal-1 { animation: slide-up-fade 0.55s ease-out 0.05s both; }
+.card-reveal-2 { animation: slide-up-fade 0.55s ease-out 0.15s both; }
+.card-reveal-3 { animation: slide-up-fade 0.55s ease-out 0.25s both; }
+.card-reveal-4 { animation: slide-up-fade 0.55s ease-out 0.35s both; }
+.card-reveal-5 { animation: slide-up-fade 0.55s ease-out 0.45s both; }
+.card-reveal-6 { animation: slide-up-fade 0.55s ease-out 0.55s both; }
+
+/* Shadows */
+.shadow-soft     { box-shadow: 0 4px 32px 0 rgba(0,0,0,0.08) !important; }
+.shadow-card     { box-shadow: 0 2px 16px 0 rgba(0,0,0,0.06) !important; }
+.shadow-elevated { box-shadow: 0 8px 40px 0 rgba(0,0,0,0.12) !important; }
+.shadow-xs       { box-shadow: 0 1px 2px 0 rgba(0,0,0,0.05) !important; }
+
+/* Hide browser native password reveal button */
+input[type="password"]::-ms-reveal,
+input[type="password"]::-ms-clear {
+  display: none !important;
+}
+input::-webkit-credentials-auto-fill-button,
+input::-webkit-contacts-auto-fill-button {
+  visibility: hidden;
+  pointer-events: none;
+}
