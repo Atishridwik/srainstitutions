@@ -10,6 +10,9 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "Email and type are required" }, { status: 400 });
     }
 
+    console.log("SMTP_USER:", process.env.SMTP_USER);
+    console.log("SMTP_PASS length:", (process.env.SMTP_PASS || "").replace(/\s/g, "").length);
+
     const otp = generateOTP();
     const expires = Date.now() + 10 * 60 * 1000; // 10 minutes
 
