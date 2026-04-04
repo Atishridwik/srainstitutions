@@ -1,0 +1,6 @@
+﻿{
+  "buildCommand": "npx next build",
+  "outputDirectory": ".next",
+  "installCommand": "npm install",
+  "rootDirectory": "apps/web"
+}
