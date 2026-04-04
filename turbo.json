@@ -1,6 +1,22 @@
-{
+﻿{
   "$schema": "https://turbo.build/schema.json",
   "ui": "tui",
+  "globalEnv": [
+    "BETTER_AUTH_SECRET",
+    "SITE_URL",
+    "NEXT_PUBLIC_SITE_URL",
+    "NEXT_PUBLIC_CONVEX_URL",
+    "NEXT_PUBLIC_CONVEX_SITE_URL",
+    "CONVEX_URL",
+    "CONVEX_SITE_URL",
+    "CONVEX_DEPLOYMENT",
+    "SMTP_HOST",
+    "SMTP_PORT",
+    "SMTP_USER",
+    "SMTP_PASS",
+    "SMTP_FROM",
+    "BREVO_API_KEY"
+  ],
   "tasks": {
     "build": {
       "dependsOn": ["^build"],
