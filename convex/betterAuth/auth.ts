@@ -21,7 +21,7 @@ export const authComponent = createClient<DataModel, typeof schema>(
 export const createAuthOptions = (ctx: GenericCtx<DataModel>) => {
   return {
     appName: "SRA",
-    baseURL: process.env.SITE_URL || "http://localhost:3000",
+    baseURL: process.env.SITE_URL || "http://localhost:3001",
     secret: process.env.BETTER_AUTH_SECRET,
     database: authComponent.adapter(ctx),
     emailAndPassword: {
@@ -31,6 +31,7 @@ export const createAuthOptions = (ctx: GenericCtx<DataModel>) => {
       "http://localhost:3000",
       "http://localhost:3001",
       process.env.SITE_URL,
+      process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : undefined,
     ].filter(Boolean) as string[],
     plugins: [convex({ authConfig })],
   } satisfies BetterAuthOptions;
