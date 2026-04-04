@@ -88,19 +88,18 @@ export function scalePop(selector: string, stagger = 0.1) {
 
 // ── Counter animation ──
 export function animateCounter(el: HTMLElement, target: number, suffix = "") {
-  gsap.fromTo(
-    { val: 0 },
-    { val: target,
-      duration: 2,
-      ease: "power2.out",
-      onUpdate: function () {
-        el.textContent = Math.round((this as any).targets()[0].val) + suffix;
-      },
-      scrollTrigger: {
-        trigger: el,
-        start: "top 85%",
-        toggleActions: "play none none none",
-      },
-    }
-  );
+  const obj = { val: 0 };
+  gsap.to(obj, {
+    val: target,
+    duration: 2,
+    ease: "power2.out",
+    onUpdate: () => {
+      el.textContent = Math.round(obj.val) + suffix;
+    },
+    scrollTrigger: {
+      trigger: el,
+      start: "top 85%",
+      toggleActions: "play none none none",
+    },
+  });
 }

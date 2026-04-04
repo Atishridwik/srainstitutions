@@ -1,23 +1,12 @@
 import { NextRequest, NextResponse } from "next/server";
-import { fetchAuthMutation } from "@/lib/auth-server";
 
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
-    const { userId, name, email, dateOfBirth, phone, address } = body;
-
-    // Save additional user data to Convex
-    await fetchAuthMutation("users:createUserProfile", {
-      userId,
-      name,
-      email,
-      dateOfBirth,
-      phone,
-      address,
-    });
+    const { name, email, phone } = body;
 
     // Send to Brevo
-    if (process.env.BREVO_API_KEY) {
+    if (process.env.BREVO_API_KEY && email) {
       await fetch("https://api.brevo.com/v3/contacts", {
         method: "POST",
         headers: {
@@ -27,11 +16,9 @@ export async function POST(request: NextRequest) {
         body: JSON.stringify({
           email,
           attributes: {
-            FIRSTNAME: name.split(" ")[0],
-            LASTNAME: name.split(" ").slice(1).join(" ") || "",
-            SMS: phone,
-            DATE_OF_BIRTH: dateOfBirth,
-            ADDRESS: address,
+            FIRSTNAME: name?.split(" ")[0] || "",
+            LASTNAME: name?.split(" ").slice(1).join(" ") || "",
+            SMS: phone || "",
           },
           updateEnabled: true,
         }),
@@ -41,9 +28,6 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ success: true });
   } catch (error) {
     console.error("Registration error:", error);
-    return NextResponse.json(
-      { error: "Failed to complete registration" },
-      { status: 500 }
-    );
+    return NextResponse.json({ error: "Failed to complete registration" }, { status: 500 });
   }
 }

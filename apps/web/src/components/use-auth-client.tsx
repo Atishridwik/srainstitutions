@@ -17,16 +17,6 @@ export function useAuthClient() {
       setSession(data.data);
       setIsLoading(false);
     });
-
-    const unsubscribe = authClient.onSessionChange((newSession) => {
-      setSession(newSession);
-    });
-
-    return () => {
-      if (typeof unsubscribe === "function") {
-        unsubscribe();
-      }
-    };
   }, []);
 
   return { session, isLoading, refreshSession };

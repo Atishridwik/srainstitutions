@@ -159,7 +159,7 @@ export default function GallerySection() {
 
             {/* Curtain flash */}
             <div ref={curtainRef} className="absolute inset-0 z-30 pointer-events-none"
-              style={{ background: "linear-gradient(90deg,rgba(255,200,100,0.5),rgba(255,255,255,0.7))", scaleX: 0, transformOrigin: "left center" }} />
+              style={{ background: "linear-gradient(90deg,rgba(255,200,100,0.5),rgba(255,255,255,0.7))", opacity: 0 }} />
 
             {/* Vignette */}
             <div className="absolute inset-0 pointer-events-none z-10"
