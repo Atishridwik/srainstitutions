@@ -1,12 +1,5 @@
 import type { Metadata } from "next";
-
 import "../index.css";
-import Providers from "@/components/providers";
-import { ConvexClientProvider } from "@/components/ConvexClientProvider";
-import { getToken } from "@/lib/auth-server";
-import SchoolHeader from "@/components/school-header";
-import WhatsAppButton from "@/components/whatsapp-button";
-import GsapInit from "@/components/gsap-init";
 
 export const metadata: Metadata = {
   title: "SRA Little Buds Academy | Premium Kindergarten in Sulur, Tamil Nadu",
@@ -16,10 +9,17 @@ export const metadata: Metadata = {
 
 export default async function RootLayout({
   children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
-  const token = await getToken().catch(() => null);
+}: Readonly<{ children: React.ReactNode }>) {
+  // Lazy imports to prevent build-time crashes
+  const { ConvexClientProvider } = await import("@/components/ConvexClientProvider");
+  const { default: Providers } = await import("@/components/providers");
+  const { default: SchoolHeader } = await import("@/components/school-header");
+  const { default: WhatsAppButton } = await import("@/components/whatsapp-button");
+  const { default: GsapInit } = await import("@/components/gsap-init");
+  const { getToken } = await import("@/lib/auth-server");
+
+  let token: string | null = null;
+  try { token = await getToken(); } catch {}
 
   return (
     <html lang="en" suppressHydrationWarning>
