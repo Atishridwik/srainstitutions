@@ -30,6 +30,8 @@ export const createAuthOptions = (ctx: GenericCtx<DataModel>) => {
     trustedOrigins: [
       "http://localhost:3000",
       "http://localhost:3001",
+      "https://srainstitutions.in",
+      "https://www.srainstitutions.in",
       process.env.SITE_URL,
       process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : undefined,
       // Accept all vercel.app subdomains
