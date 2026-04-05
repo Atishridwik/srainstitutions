@@ -17,7 +17,7 @@ export default async function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   let token: string | null = null;
-  try { token = await getToken(); } catch {}
+  try { token = (await getToken()) ?? null; } catch {}
 
   return (
     <html lang="en" suppressHydrationWarning>
