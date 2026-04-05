@@ -1,33 +1,49 @@
 import { NextRequest, NextResponse } from "next/server";
-import { otpStore } from "@/lib/otp-store";
+import { createHmac } from "crypto";
+
+function verifyToken(token: string, email: string, otp: string): { valid: boolean; error?: string } {
+  try {
+    const secret = process.env.BETTER_AUTH_SECRET || "fallback-secret";
+    const decoded = JSON.parse(Buffer.from(token, "base64url").toString());
+
+    if (decoded.email !== email.toLowerCase()) {
+      return { valid: false, error: "Email mismatch" };
+    }
+    if (Date.now() > decoded.expires) {
+      return { valid: false, error: "OTP has expired. Please request a new one." };
+    }
+    if (decoded.otp !== otp.trim()) {
+      return { valid: false, error: "Invalid OTP. Please try again." };
+    }
+
+    // Verify signature
+    const payload = `${decoded.email}:${decoded.otp}:${decoded.expires}`;
+    const expectedSig = createHmac("sha256", secret).update(payload).digest("hex");
+    if (decoded.sig !== expectedSig) {
+      return { valid: false, error: "Invalid token" };
+    }
+
+    return { valid: true };
+  } catch {
+    return { valid: false, error: "Invalid token format" };
+  }
+}
 
 export async function POST(req: NextRequest) {
   try {
-    const { email, otp } = await req.json();
+    const { email, otp, token } = await req.json();
 
-    if (!email || !otp) {
-      return NextResponse.json({ error: "Email and OTP are required" }, { status: 400 });
+    if (!email || !otp || !token) {
+      return NextResponse.json({ error: "Email, OTP and token are required" }, { status: 400 });
     }
 
-    const key = email.toLowerCase();
-    const record = otpStore.get(key);
-
-    if (!record) {
-      return NextResponse.json({ error: "No OTP found. Please request a new one." }, { status: 400 });
+    const result = verifyToken(token, email, otp);
+    if (!result.valid) {
+      return NextResponse.json({ error: result.error }, { status: 400 });
     }
 
-    if (Date.now() > record.expires) {
-      otpStore.delete(key);
-      return NextResponse.json({ error: "OTP has expired. Please request a new one." }, { status: 400 });
-    }
-
-    if (record.otp !== otp.trim()) {
-      return NextResponse.json({ error: "Invalid OTP. Please try again." }, { status: 400 });
-    }
-
-    otpStore.delete(key); // consume — one time use
     return NextResponse.json({ success: true });
-  } catch (error) {
+  } catch {
     return NextResponse.json({ error: "Verification failed" }, { status: 500 });
   }
 }

@@ -21,6 +21,7 @@ export default function AuthModal({ defaultTab = "signin", onClose }: AuthModalP
   const [showNewPass, setShowNewPass] = useState(false);
   const [showConfirmPass, setShowConfirmPass] = useState(false);
   const [otp, setOtp] = useState("");
+  const [otpToken, setOtpToken] = useState("");
   const [pendingEmail, setPendingEmail] = useState("");
   const [forgotEmail, setForgotEmail] = useState("");
   const [newPassword, setNewPassword] = useState("");
@@ -41,6 +42,7 @@ export default function AuthModal({ defaultTab = "signin", onClose }: AuthModalP
     });
     const data = await res.json();
     if (!res.ok) throw new Error(data.error || "Failed to send OTP");
+    setOtpToken(data.token); // store signed token
     return data;
   };
 
@@ -48,7 +50,7 @@ export default function AuthModal({ defaultTab = "signin", onClose }: AuthModalP
     const res = await fetch("/api/otp/verify", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ email, otp: code }),
+      body: JSON.stringify({ email, otp: code, token: otpToken }),
     });
     const data = await res.json();
     if (!res.ok) throw new Error(data.error || "Invalid OTP");
@@ -163,7 +165,7 @@ export default function AuthModal({ defaultTab = "signin", onClose }: AuthModalP
     setIsLoading(false);
   };
 
-  const resetAll = () => { setStep("form"); setOtp(""); setPendingEmail(""); setForgotEmail(""); setNewPassword(""); setConfirmPassword(""); };
+  const resetAll = () => { setStep("form"); setOtp(""); setOtpToken(""); setPendingEmail(""); setForgotEmail(""); setNewPassword(""); setConfirmPassword(""); };
   const switchTab = (t: Tab) => { setTab(t); resetAll(); setIsLoading(false); setShowPass(false); };
   const showTabs = step === "form";
 

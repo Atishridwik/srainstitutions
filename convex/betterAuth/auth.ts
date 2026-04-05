@@ -32,6 +32,8 @@ export const createAuthOptions = (ctx: GenericCtx<DataModel>) => {
       "http://localhost:3001",
       process.env.SITE_URL,
       process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : undefined,
+      // Accept all vercel.app subdomains
+      "https://*.vercel.app",
     ].filter(Boolean) as string[],
     plugins: [convex({ authConfig })],
   } satisfies BetterAuthOptions;
