@@ -89,7 +89,7 @@ export default function SchoolHeader() {
                     </button>
                     <button onClick={() => setModal("signup")}
                       className="px-4 py-2 text-sm font-semibold text-white rounded-full hover:scale-105 transition-transform"
-                      style={{ background: "linear-gradient(135deg, #1e3a8a, #2563eb)" }}>
+                      style={{ background: "linear-gradient(135deg, #c2410c, #f97316)" }}>
                       Sign Up
                     </button>
                   </div>
@@ -122,7 +122,7 @@ export default function SchoolHeader() {
                 </button>
                 <button onClick={() => { setModal("signup"); setOpen(false); }}
                   className="flex-1 py-2.5 text-sm font-semibold text-center text-white rounded-full"
-                  style={{ background: "linear-gradient(135deg, #1e3a8a, #2563eb)" }}>
+                  style={{ background: "linear-gradient(135deg, #c2410c, #f97316)" }}>
                   Sign Up
                 </button>
               </div>

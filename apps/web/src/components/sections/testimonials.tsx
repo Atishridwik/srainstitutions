@@ -64,16 +64,15 @@ export default function TestimonialsSection() {
         <div className="hidden sm:grid sm:grid-cols-3 gap-6 mb-10">
           {desktopCards.map((t, i) => (
             <div key={i} className={`testimonial-card rounded-[1.5rem] p-6 border-t-4 ${t.border} bg-white shadow-card hover:shadow-elevated hover:-translate-y-1 transition-all`}>
-              <div className="text-5xl font-black text-gray-100 leading-none mb-2">"</div>
-              <StarRating count={t.rating} />
-              <p className="mt-3 text-sm text-gray-600 leading-relaxed italic mb-5">"{t.quote}"</p>
-              <div className={`inline-flex items-center gap-2.5 ${t.bg} rounded-full px-3 py-1.5`}>
+              <div className={`inline-flex items-center gap-2.5 ${t.bg} rounded-full px-3 py-1.5 mb-4`}>
                 <div className="w-7 h-7 bg-white rounded-full flex items-center justify-center font-black text-xs text-gray-700">{t.initials}</div>
                 <div>
                   <div className="font-black text-gray-900 text-xs">{t.name}</div>
                   <div className="text-xs text-gray-500">{t.role}</div>
                 </div>
               </div>
+              <StarRating count={t.rating} />
+              <p className="mt-3 text-sm text-gray-600 leading-relaxed italic">"{t.quote}"</p>
             </div>
           ))}
         </div>
@@ -81,16 +80,15 @@ export default function TestimonialsSection() {
         {/* Mobile: single card */}
         <div className="sm:hidden mb-8">
           <div className={`rounded-[1.5rem] p-6 border-t-4 ${mobileCard.border} bg-white shadow-card`}>
-            <div className="text-5xl font-black text-gray-100 leading-none mb-2">"</div>
-            <StarRating count={mobileCard.rating} />
-            <p className="mt-3 text-sm text-gray-600 leading-relaxed italic mb-5">"{mobileCard.quote}"</p>
-            <div className={`inline-flex items-center gap-2.5 ${mobileCard.bg} rounded-full px-3 py-1.5`}>
+            <div className={`inline-flex items-center gap-2.5 ${mobileCard.bg} rounded-full px-3 py-1.5 mb-4`}>
               <div className="w-7 h-7 bg-white rounded-full flex items-center justify-center font-black text-xs text-gray-700">{mobileCard.initials}</div>
               <div>
                 <div className="font-black text-gray-900 text-xs">{mobileCard.name}</div>
                 <div className="text-xs text-gray-500">{mobileCard.role}</div>
               </div>
             </div>
+            <StarRating count={mobileCard.rating} />
+            <p className="mt-3 text-sm text-gray-600 leading-relaxed italic">"{mobileCard.quote}"</p>
           </div>
         </div>
 
