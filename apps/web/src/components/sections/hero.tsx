@@ -86,7 +86,7 @@ export default function HeroSection() {
                 </div>
               </div>
               <div className="hero-badge-kids absolute -top-5 -right-5 z-20 bg-white rounded-2xl shadow-elevated px-4 py-3 text-center">
-                <div className="font-black text-2xl text-gray-900 leading-none">140+</div>
+                <div className="font-black text-2xl text-gray-900 leading-none">170+</div>
                 <div className="text-xs text-gray-500 font-bold mt-0.5">Happy Kids</div>
               </div>
             </div>

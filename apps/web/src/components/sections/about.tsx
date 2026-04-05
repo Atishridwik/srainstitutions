@@ -73,7 +73,7 @@ export default function AboutSection() {
 
             <div className="grid grid-cols-3 gap-4 mb-8">
               {[
-                { value: "140+", label: "Happy Students" },
+                { value: "170+", label: "Happy Students" },
                 { value: "15+", label: "Trained Teachers" },
                 { value: "5", label: "Years of Excellence" },
               ].map(stat => (

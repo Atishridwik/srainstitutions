@@ -92,7 +92,7 @@ export default function DashboardPage() {
           {[
             { icon: "⭐", value: "4.7 / 5.0", label: "Google Rating", bg: "from-yellow-50 to-amber-50", border: "border-yellow-200" },
             { icon: "👨‍👩‍👧", value: "71+", label: "Parent Reviews", bg: "from-pink-50 to-rose-50", border: "border-pink-200" },
-            { icon: "🧒", value: "140+", label: "Happy Kids", bg: "from-blue-50 to-indigo-50", border: "border-blue-200" },
+            { icon: "🧒", value: "170+", label: "Happy Kids", bg: "from-blue-50 to-indigo-50", border: "border-blue-200" },
             { icon: "🏫", value: "Est. 2021", label: "Since", bg: "from-green-50 to-emerald-50", border: "border-green-200" },
           ].map((s) => (
             <div key={s.label} className={`bg-gradient-to-br ${s.bg} border ${s.border} rounded-2xl p-4 text-center hover:shadow-md transition-shadow`}>
@@ -226,7 +226,7 @@ export default function DashboardPage() {
             <div className="text-white text-center sm:text-left">
               <h3 className="text-2xl font-extrabold mb-1">Ready to Enroll Your Child?</h3>
               <p className="text-orange-100 text-sm max-w-md">
-                Join 140+ happy kids at SRA Little Buds Academy. Admissions are open now —
+                Join 170+ happy kids at SRA Little Buds Academy. Admissions are open now —
                 book a free campus visit today!
               </p>
             </div>

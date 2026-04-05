@@ -1,12 +1,12 @@
 const PROGRAMS = [
-  { icon: "🎨", title: "Montessori Learning", age: "Ages 2–6", bg: "bg-yellow-pastel",
-    desc: "Hands-on, child-led discovery with carefully designed Montessori materials that spark curiosity and build independence." },
-  { icon: "🖥️", title: "Audio-Visual Teaching", age: "Ages 3–6", bg: "bg-blue-pastel",
-    desc: "Engaging multimedia lessons that make concepts come alive through interactive screens, videos, and digital storytelling." },
+  { icon: "🧠", title: "Skills Development", age: "Ages 2–6", bg: "bg-green-pastel",
+    desc: "Focused programs nurturing cognitive, social, emotional, and creative skills for holistic child development." },
   { icon: "🎯", title: "Activity-Based Learning", age: "Ages 2–5", bg: "bg-pink-pastel",
     desc: "Structured play activities designed to teach through experience—puzzles, games, art, and group projects." },
-  { icon: "🧠", title: "Skills Development", age: "Ages 3–6", bg: "bg-green-pastel",
-    desc: "Focused programs nurturing cognitive, social, emotional, and creative skills for holistic child development." },
+  { icon: "🖥️", title: "Audio-Visual Teaching", age: "Ages 3–6", bg: "bg-blue-pastel",
+    desc: "Engaging multimedia lessons that make concepts come alive through interactive screens, videos, and digital storytelling." },
+  { icon: "🎨", title: "Montessori Learning", age: "Ages 3–6", bg: "bg-yellow-pastel",
+    desc: "Hands-on, child-led discovery with carefully designed Montessori materials that spark curiosity and build independence." },
 ];
 
 export default function ProgramsSection() {
