@@ -1,4 +1,4 @@
-{
+﻿{
   "$schema": "https://turbo.build/schema.json",
   "ui": "tui",
   "globalEnv": [
@@ -24,7 +24,8 @@
     "build": {
       "dependsOn": ["^build"],
       "inputs": ["$TURBO_DEFAULT$", ".env*"],
-      "outputs": ["dist/**", ".next/**"]
+      "outputs": ["dist/**", ".next/**"],
+      "cache": false
     },
     "lint": {
       "dependsOn": ["^lint"]
@@ -38,4 +39,3 @@
     }
   }
 }
-
