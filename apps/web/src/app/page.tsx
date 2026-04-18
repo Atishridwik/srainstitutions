@@ -10,6 +10,7 @@ import FooterSection from "@/components/sections/footer";
 export default function Home() {
   return (
     <>
+      <h1 className="sr-only">SRA Little Buds Academy - Premium Montessori Kindergarten in Sulur, Tamil Nadu</h1>
       <HeroSection />
       <AboutSection />
       <ProgramsSection />
