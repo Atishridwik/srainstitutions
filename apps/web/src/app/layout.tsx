@@ -8,16 +8,6 @@ import SchoolHeader from "@/components/school-header";
 import WhatsAppButton from "@/components/whatsapp-button";
 import GsapInit from "@/components/gsap-init";
 
-import type { Metadata } from "next";
-// v2
-import "../index.css";
-import Providers from "@/components/providers";
-import { ConvexClientProvider } from "@/components/ConvexClientProvider";
-import { getToken } from "@/lib/auth-server";
-import SchoolHeader from "@/components/school-header";
-import WhatsAppButton from "@/components/whatsapp-button";
-import GsapInit from "@/components/gsap-init";
-
 export const metadata: Metadata = {
   title: "SRA Little Buds Academy | Premium Kindergarten in Sulur, Tamil Nadu",
   description: "SRA Little Buds Academy is a premium play school in Sulur, Tamil Nadu offering Montessori curriculum, audio-visual learning, and holistic child development. Rated 4.7 ⭐ by parents.",
@@ -62,7 +52,7 @@ export const metadata: Metadata = {
     canonical: "https://srainstitutions.in",
   },
   verification: {
-    google: "your-google-verification-code", // Add your Google Search Console verification code
+    google: "your-google-verification-code",
   },
 };
 
@@ -80,7 +70,7 @@ export default async function RootLayout({
         <meta name="geo.placename" content="Sulur, Coimbatore" />
         <meta name="geo.position" content="11.0255;77.1231" />
         <meta name="ICBM" content="11.0255, 77.1231" />
-        
+
         {/* Structured Data - Local Business */}
         <script
           type="application/ld+json"
@@ -109,7 +99,7 @@ export default async function RootLayout({
                 "longitude": "77.1231"
               },
               "telephone": "+919865875567",
-              "priceRange": "$$",
+              "priceRange": "$",
               "aggregateRating": {
                 "@type": "AggregateRating",
                 "ratingValue": "4.7",
