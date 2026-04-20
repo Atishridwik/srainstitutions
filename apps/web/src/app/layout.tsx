@@ -87,10 +87,10 @@ export default async function RootLayout({
               "description": "Premium Montessori play school in Sulur, Tamil Nadu offering audio-visual learning, activity-based education, and holistic child development for children aged 2-6 years.",
               "address": {
                 "@type": "PostalAddress",
-                "streetAddress": "Sulur",
-                "addressLocality": "Coimbatore",
+                "streetAddress": "24CQ+P57, Behind Kongu Mahal, Brindavan Garden",
+                "addressLocality": "Sulur, Coimbatore",
                 "addressRegion": "Tamil Nadu",
-                "postalCode": "641402",
+                "postalCode": "641401",
                 "addressCountry": "IN"
               },
               "geo": {
@@ -99,7 +99,7 @@ export default async function RootLayout({
                 "longitude": "77.1231"
               },
               "telephone": "+919865875567",
-              "priceRange": "$",
+              "priceRange": "$$",
               "aggregateRating": {
                 "@type": "AggregateRating",
                 "ratingValue": "4.7",
@@ -109,15 +109,128 @@ export default async function RootLayout({
               },
               "foundingDate": "2021",
               "numberOfEmployees": "15+",
+              "openingHours": "Mo-Sa 09:00-18:00",
               "sameAs": [
                 "https://www.facebook.com/sralittlebuds",
                 "https://www.instagram.com/sralittlebuds"
+              ],
+              "hasOfferCatalog": {
+                "@type": "OfferCatalog",
+                "name": "Educational Programs",
+                "itemListElement": [
+                  {
+                    "@type": "Offer",
+                    "itemOffered": {
+                      "@type": "EducationalOccupationalProgram",
+                      "name": "Montessori Learning",
+                      "description": "Hands-on, child-led discovery with Montessori materials",
+                      "timeToComplete": "P4Y",
+                      "occupationalCategory": "Early Childhood Education"
+                    }
+                  },
+                  {
+                    "@type": "Offer",
+                    "itemOffered": {
+                      "@type": "EducationalOccupationalProgram",
+                      "name": "Audio-Visual Teaching",
+                      "description": "Interactive multimedia lessons for engaging learning",
+                      "timeToComplete": "P3Y"
+                    }
+                  },
+                  {
+                    "@type": "Offer",
+                    "itemOffered": {
+                      "@type": "EducationalOccupationalProgram",
+                      "name": "Skills Development",
+                      "description": "Cognitive, social, emotional, and creative skills development",
+                      "timeToComplete": "P4Y"
+                    }
+                  }
+                ]
+              }
+            })
+          }}
+        />
+
+        {/* FAQ Schema */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "FAQPage",
+              "mainEntity": [
+                {
+                  "@type": "Question",
+                  "name": "Where is SRA Little Buds Academy located?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "SRA Little Buds Academy is located at 24CQ+P57, Behind Kongu Mahal, Brindavan Garden, Sulur, Tamil Nadu – 641401. We are easily accessible from Sulur town and nearby areas of Coimbatore."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "What is the age group for admission at SRA Little Buds Academy?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "We accept children from 2 to 6 years of age. Our programs include Skills Development (Ages 2–6), Activity-Based Learning (Ages 2–5), Audio-Visual Teaching (Ages 3–6), and Montessori Learning (Ages 3–6)."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "What curriculum does SRA Little Buds Academy follow?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "We follow an integrated Montessori curriculum combined with audio-visual teaching, activity-based learning, and skills development programs. Our approach is child-led, hands-on, and focused on holistic development."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "Is SRA Little Buds Academy a safe environment for children?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Yes, absolutely. Our campus is fully CCTV-monitored, child-proofed, and staffed with trained professionals at all times. Child safety is our top priority."
+                  }
+                },
+                {
+                  "@type": "Question",
+                  "name": "What is the Google rating of SRA Little Buds Academy?",
+                  "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "SRA Little Buds Academy is rated 4.7 out of 5 on Google, based on 71+ parent reviews. We are one of the highest-rated play schools in Sulur, Tamil Nadu."
+                  }
+                }
               ]
             })
           }}
         />
 
-        {/* Structured Data - Breadcrumb */}
+        {/* Review Schema */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "Review",
+              "itemReviewed": {
+                "@type": "EducationalOrganization",
+                "name": "SRA Little Buds Academy"
+              },
+              "reviewRating": {
+                "@type": "Rating",
+                "ratingValue": "5",
+                "bestRating": "5"
+              },
+              "author": {
+                "@type": "Person",
+                "name": "Priya Sharma"
+              },
+              "reviewBody": "The teaching methods here are amazing! My daughter loves going to school every day. The Montessori approach has made her so confident and curious."
+            })
+          }}
+        />
+
+        {/* Breadcrumb Schema */}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

@@ -4,6 +4,7 @@ import ProgramsSection from "@/components/sections/programs";
 import FacilitiesSection from "@/components/sections/facilities";
 import GallerySection from "@/components/sections/gallery";
 import TestimonialsSection from "@/components/sections/testimonials";
+import FAQSection from "@/components/sections/faq";
 import ContactSection from "@/components/sections/contact";
 import FooterSection from "@/components/sections/footer";
 
@@ -17,6 +18,7 @@ export default function Home() {
       <FacilitiesSection />
       <GallerySection />
       <TestimonialsSection />
+      <FAQSection />
       <ContactSection />
       <FooterSection />
     </>
