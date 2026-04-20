@@ -15,6 +15,11 @@ export const metadata: Metadata = {
   authors: [{ name: "SRA Little Buds Academy" }],
   creator: "SRA Little Buds Academy",
   publisher: "Sree Arumugham Valliammal Educational and Charitable Trust",
+  icons: {
+    icon: '/favicon.ico',
+    shortcut: '/favicon.ico',
+    apple: '/favicon.ico',
+  },
   robots: {
     index: true,
     follow: true,
