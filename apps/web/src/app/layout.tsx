@@ -9,12 +9,12 @@ import WhatsAppButton from "@/components/whatsapp-button";
 import GsapInit from "@/components/gsap-init";
 
 export const metadata: Metadata = {
-  title: "SRA Little Buds Academy | Premium Kindergarten in Sulur, Tamil Nadu",
-  description: "SRA Little Buds Academy is a premium play school in Sulur, Tamil Nadu offering Montessori curriculum, audio-visual learning, and holistic child development. Rated 4.7 ⭐ by parents.",
-  keywords: "kindergarten sulur, play school sulur, montessori school tamil nadu, SRA Little Buds Academy, preschool sulur, nursery school sulur, best kindergarten coimbatore, montessori preschool, audio visual learning, activity based learning, skills development for kids",
+  title: "SRA Little Buds Academy | Best Montessori Kindergarten & Play School in Sulur, Coimbatore, Tamil Nadu",
+  description: "SRA Little Buds Academy is the best Montessori play school in Sulur, Coimbatore, Tamil Nadu. We offer premium kindergarten education with audio-visual learning, activity-based teaching, and skills development for children aged 2-6 years. Rated 4.7⭐ by 71+ parents. Established 2021. Enroll your child today!",
+  keywords: "SRA Little Buds Academy, kindergarten sulur, play school sulur, montessori school tamil nadu, best preschool sulur, nursery school sulur, kindergarten coimbatore, montessori preschool sulur, audio visual learning school, activity based learning, skills development for kids, best play school near me, top kindergarten sulur, preschool admission sulur, daycare sulur, early childhood education sulur",
   authors: [{ name: "SRA Little Buds Academy" }],
   creator: "SRA Little Buds Academy",
-  publisher: "SRA Little Buds Academy",
+  publisher: "Sree Arumugham Valliammal Educational and Charitable Trust",
   robots: {
     index: true,
     follow: true,
@@ -31,21 +31,21 @@ export const metadata: Metadata = {
     locale: "en_IN",
     url: "https://srainstitutions.in",
     siteName: "SRA Little Buds Academy",
-    title: "SRA Little Buds Academy | Premium Kindergarten in Sulur, Tamil Nadu",
-    description: "Premium Montessori play school in Sulur offering audio-visual learning, activity-based education, and holistic child development. Rated 4.7⭐ by 71+ parents.",
+    title: "SRA Little Buds Academy | Best Montessori Kindergarten in Sulur, Coimbatore",
+    description: "Premium Montessori play school in Sulur, Coimbatore offering audio-visual learning, activity-based education, and holistic child development for ages 2-6. Rated 4.7⭐ by 71+ parents. Enroll now!",
     images: [
       {
         url: "https://srainstitutions.in/og-image.jpg",
         width: 1200,
         height: 630,
-        alt: "SRA Little Buds Academy - Premium Kindergarten in Sulur",
+        alt: "SRA Little Buds Academy - Best Montessori Kindergarten in Sulur, Coimbatore, Tamil Nadu",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "SRA Little Buds Academy | Premium Kindergarten in Sulur",
-    description: "Premium Montessori play school in Sulur offering audio-visual learning and holistic child development. Rated 4.7⭐",
+    title: "SRA Little Buds Academy | Best Montessori Kindergarten in Sulur",
+    description: "Premium Montessori play school in Sulur offering audio-visual learning and holistic child development. Rated 4.7⭐ by 71+ parents.",
     images: ["https://srainstitutions.in/og-image.jpg"],
   },
   alternates: {
@@ -54,6 +54,8 @@ export const metadata: Metadata = {
   verification: {
     google: "your-google-verification-code",
   },
+  category: "Education",
+  classification: "Early Childhood Education, Kindergarten, Preschool, Montessori School",
 };
 
 export default async function RootLayout({
