@@ -1,0 +1,202 @@
+@import "./reference-fonts.css";
+
+/* PDF reference proportions at a practical browser scale. The existing nine
+   compositions and compact header remain; public styling stays out of admin. */
+:root {
+  --unit: min(.0598086vw, .861244px);
+  --school-content-width: 1440px;
+  --card-shadow: 0 3px 9px #153b680d;
+}
+.school-homepage { font-family: Poppins, Arial, sans-serif; }
+.school-homepage :is(h1,h2,h3,h4) { font-family: Poppins, Arial, sans-serif; font-weight: 600; letter-spacing: -.04em; }
+.school-homepage :is(p,.button,.text-link,.card-kicker,.program-shortcut span,.contact-phone,.gallery-filters button,.enquiry-tabs button,.school-address) { font-family: Poppins, Arial, sans-serif; }
+.school-homepage .hero-section, .school-homepage .school-section, .header-inner { width: 100%; max-width: var(--school-content-width); margin-inline: auto; }
+.school-topbar { width: 100%; max-width: none; padding-inline: max(24px, calc((100vw - var(--school-content-width))/2 + 64px)); }
+.header-inner { padding-inline: clamp(24px,4.4vw,64px); }
+.school-header { box-shadow: 0 1px 0 #0a336b0c, 0 3px 9px #0a336b04; }
+.school-homepage .button { font-weight: 600; border-width: 1px; box-shadow: none; }
+.school-homepage .button:hover { box-shadow: 0 3px 9px #07459b12; }
+.school-homepage .wave-card { box-shadow: var(--card-shadow); }
+.school-homepage .wave-card::after { opacity: .65; }
+.school-homepage .hero-copy h1 { font-weight: 600; line-height: 1.08; letter-spacing: -.045em; }
+.school-homepage .hero-description { font-size: calc(25 * var(--unit)); line-height: 1.45; }
+.school-homepage .hero-main { align-items: center; }
+.school-homepage .hero-collage { border-radius: calc(125 * var(--unit)) calc(130 * var(--unit)) calc(125 * var(--unit)) 0; }
+.school-homepage .hero-collage > .reference-photo { border-radius: calc(12 * var(--unit)); }
+.school-homepage .photo-label { min-width: calc(300 * var(--unit)); min-height: calc(57 * var(--unit)); right: 0; bottom: 0; font: italic 600 calc(22 * var(--unit))/1.2 Poppins,Arial,sans-serif; padding: calc(13 * var(--unit)) calc(24 * var(--unit)); border-radius: calc(18 * var(--unit)) 0 0 calc(18 * var(--unit)); }
+.school-homepage .program-strip-title h2 { font-weight: 600; white-space: normal; }
+.school-homepage .eyebrow { font-weight: 600; letter-spacing: .16em; }
+.school-homepage .difference-copy h3 { font-size: calc(37 * var(--unit)); line-height: 1.2; }
+.school-homepage .difference-copy .text-link { font-size: calc(19 * var(--unit)); }
+.school-homepage .program-copy h3 { font-size: calc(49 * var(--unit)); }
+.school-homepage .program-tagline { font-size: calc(23 * var(--unit)); font-weight: 500; }
+.school-homepage .section-callout { gap: calc(60 * var(--unit)); }
+.school-homepage .section-callout > p { font-size: calc(27 * var(--unit)); font-weight: 400; }
+.school-homepage .section-callout .button { font-size: calc(20 * var(--unit)); padding: calc(10 * var(--unit)) calc(32 * var(--unit)); border-radius: calc(13 * var(--unit)); }
+.school-homepage .lesson-panel h3 { font-size: calc(45 * var(--unit)); }
+.school-homepage .lesson-panel h4 { font-size: calc(42 * var(--unit)); }
+.school-homepage .lesson-panel p { font-size: calc(25 * var(--unit)); }
+.school-homepage .lesson-panel .number-badge { box-shadow: none; border: 0; }
+.school-homepage .day-caption h3 { font-size: calc(30 * var(--unit)); font-weight: 600; }
+.school-homepage .day-caption .line-note { font-size: calc(20 * var(--unit)); }
+.school-homepage .guidance-panel h3 { font-size: calc(45 * var(--unit)); line-height: 1.12; }
+.school-homepage .guidance-actions .button { font-size: calc(22 * var(--unit)); }
+.school-homepage .contact-phone { font-size: calc(25 * var(--unit)); }
+.school-homepage .faq-card h3 { font-size: calc(27 * var(--unit)); font-weight: 600; line-height: 1.2; }
+.school-homepage .faq-card p { font-size: calc(20 * var(--unit)); line-height: 1.4; }
+.school-homepage .faq-card { border-color: #88d8f2; }
+.school-homepage .school-address { font-size: clamp(12px, .92vw, 14px); }
+.school-homepage .contact-bottom a { font-size: calc(21 * var(--unit)); }
+.school-homepage .admissions-steps h3 { font-size: calc(56 * var(--unit)); }
+.school-homepage .admissions-steps h4 { font-size: calc(40 * var(--unit)); }
+.school-homepage .admissions-steps li p { font-size: calc(22 * var(--unit)); }
+.school-homepage .admissions-grid { grid-template-columns: 54% 1fr; align-items: start; }
+.school-homepage .enquiry-panel { border: 1px solid #b3cedb; box-shadow: 0 3px 10px #153b6808; }
+.school-homepage .step-number { box-shadow: 0 2px 8px #00a2ff20; border-color: #e0f2f8; font-family: Poppins,Arial,sans-serif; font-weight: 600; }
+.school-homepage .enquiry-panel :is(input,select,textarea) { font-family: Poppins,Arial,sans-serif; font-weight: 400; }
+.school-homepage .enquiry-field-row { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+.school-homepage .enquiry-field-row .form-field { min-width: 0; }
+.school-homepage .enquiry-field-row select { padding-inline: 10px; }
+
+@media (min-width: 1001px) {
+  .school-homepage .hero-copy h1 { font-size: calc(66 * var(--unit)); }
+  .school-homepage .hero-main { padding-top: calc(24 * var(--unit)); padding-bottom: calc(24 * var(--unit)); }
+  .school-homepage .hero-copy { min-height: auto; padding-block: calc(36 * var(--unit)); }
+  .school-homepage .hero-collage { height: calc(560 * var(--unit)); }
+  .school-homepage .hero-actions .button { font-size: calc(18 * var(--unit)); padding-inline: calc(20 * var(--unit)); }
+  .school-homepage .school-section { padding-top: calc(50 * var(--unit)); }
+  .school-homepage .section-heading { margin-bottom: calc(35 * var(--unit)); }
+  .school-homepage .difference-section .section-heading { margin-bottom: calc(42 * var(--unit)); }
+  .school-homepage .difference-copy { padding-block: calc(18 * var(--unit)) calc(22 * var(--unit)); }
+  .school-homepage .difference-copy .text-link { margin-top: calc(9 * var(--unit)); }
+  .school-homepage .difference-grid { gap: calc(20 * var(--unit)); margin-bottom: calc(32 * var(--unit)); }
+  .school-homepage .philosophy-section .section-heading { margin-bottom: calc(30 * var(--unit)); }
+  .school-homepage .program-card { min-height: calc(288 * var(--unit)); }
+  .school-homepage .program-copy { padding-left: calc(28 * var(--unit)); }
+  .school-homepage .programs-grid { margin-bottom: calc(26 * var(--unit)); }
+  .school-homepage .life-section .section-heading { margin-bottom: calc(75 * var(--unit)); }
+  .school-homepage .day-journey { padding-bottom: calc(42 * var(--unit)); }
+  .school-homepage .campus-section .section-heading { margin-bottom: calc(36 * var(--unit)); }
+  .school-homepage .gallery-section .section-heading { margin-bottom: calc(22 * var(--unit)); }
+  .school-homepage .gallery-filters { margin-bottom: calc(22 * var(--unit)); }
+  .school-homepage .admissions-section .section-heading { margin-bottom: calc(38 * var(--unit)); }
+  .school-homepage .admissions-steps h3 { margin-bottom: calc(45 * var(--unit)); }
+  .school-homepage .admissions-steps li { padding-bottom: calc(55 * var(--unit)); }
+  .school-homepage .admissions-steps li:last-child { padding-bottom: 0; }
+  .school-homepage .enquiry-panel { padding: calc(22 * var(--unit)) calc(42 * var(--unit)); }
+  .school-homepage .enquiry-panel h3 { font-size: calc(45 * var(--unit)); }
+  .school-homepage .enquiry-panel .form-field { margin-bottom: calc(13 * var(--unit)); }
+  .school-homepage .form-field :is(input,select), .school-homepage .phone-input { min-height: 38px; }
+  .school-homepage .form-field textarea { min-height: calc(86 * var(--unit)); }
+  .school-homepage .enquiry-submit { font-size: calc(23 * var(--unit)); }
+  .school-homepage .contact-section { padding-bottom: calc(34 * var(--unit)); }
+  .school-homepage .contact-section .section-heading { margin-bottom: calc(34 * var(--unit)); }
+}
+@media (max-width: 1000px) {
+  :root { --unit: min(.10626993vw,.765143px); --school-content-width:720px; }
+  .school-homepage .admissions-grid { grid-template-columns: 1fr; }
+  .school-homepage .hero-copy h1 { font-size: calc(77 * var(--unit)); }
+  .school-homepage .hero-description { font-size: calc(30 * var(--unit)); }
+  .school-homepage .difference-copy h3 { font-size: calc(40 * var(--unit)); }
+  .school-homepage .difference-copy .text-link { font-size: calc(22 * var(--unit)); }
+  .school-homepage .lesson-panel h3 { font-size: calc(55 * var(--unit)); }
+  .school-homepage .lesson-panel h4 { font-size: calc(49 * var(--unit)); }
+  .school-homepage .lesson-panel p { font-size: calc(30 * var(--unit)); }
+  .school-homepage .program-copy h3 { font-size: calc(53 * var(--unit)); }
+  .school-homepage .program-tagline { font-size: calc(27 * var(--unit)); white-space: normal; }
+  .school-homepage .day-caption h3 { font-size: calc(34 * var(--unit)); }
+  .school-homepage .day-caption .line-note { font-size: calc(23 * var(--unit)); }
+  .school-homepage .guidance-panel h3 { font-size: calc(52 * var(--unit)); }
+  .school-homepage .guidance-actions .button { font-size: calc(30 * var(--unit)); }
+  .school-homepage .contact-phone { font-size: calc(39 * var(--unit)); }
+  .school-homepage .faq-card h3 { font-size: calc(29 * var(--unit)); }
+  .school-homepage .faq-card p { font-size: calc(23 * var(--unit)); }
+  .school-homepage .section-heading .heading-decoration { top: auto; bottom: 0; }
+  .school-homepage .section-heading .brand-dots { gap: calc(10 * var(--unit)); }
+  .school-homepage .section-heading .brand-dots i { width: calc(15 * var(--unit)); height: calc(15 * var(--unit)); }
+  .school-homepage .admissions-steps h3 { font-size: calc(50 * var(--unit)); }
+  .school-homepage .admissions-steps h4 { font-size: calc(39 * var(--unit)); }
+  .school-homepage .admissions-steps li p { font-size: calc(25 * var(--unit)); }
+  .school-homepage .school-address { font-size: clamp(12px,2.5vw,19px); }
+}
+@media (max-width:600px) {
+  .school-homepage .enquiry-field-row { grid-template-columns: 1fr; gap: 0; }
+  :root { --school-content-width:100%; }
+  .school-topbar { padding-inline: 10px; }
+  .header-inner { padding-inline: 14px; }
+  .school-homepage .hero-copy { padding: 18px 26px 22px; }
+  .school-homepage .hero-copy h1 { font-size: clamp(27px,7.7vw,34px); line-height: 1.12; margin-bottom: 13px; }
+  .school-homepage .hero-description { font-size: 13px; line-height: 1.5; margin-bottom: 18px; }
+  .school-homepage .hero-actions .button { font-size: 11px; min-height: 38px; padding: 9px 11px; }
+  .school-homepage .hero-actions { gap: 9px; margin-bottom: 16px; }
+  .school-homepage .hero-collage { width: calc(100% - 32px); height: auto; aspect-ratio: 856/548; }
+  .school-homepage .photo-label { min-width: 40%; min-height: 25px; padding: 6px 12px; font-size: 10px; bottom: 0; right: 0; border-radius: 12px 0 0 12px; }
+  .school-homepage .program-strip { padding: 20px 16px 18px; }
+  .school-homepage .program-strip-title h2 { font-size: clamp(18px,4.75vw,22px); letter-spacing: -.035em; }
+  .school-homepage .school-section { padding-top: 30px; }
+  .school-homepage .section-heading { margin: 0 22px 24px; }
+  .school-homepage .section-heading h2 { font-size: clamp(23px,6.1vw,28px); line-height: 1.18; letter-spacing: -.035em; }
+  .school-homepage .section-heading .eyebrow { font-size: 9px; margin-bottom: 10px; }
+  .school-homepage .section-heading .heading-decoration { top: 0; bottom: auto; }
+  .school-homepage .section-heading .sprout { width: 24px; }
+  .school-homepage .difference-grid { gap: 16px; margin-inline: 18px; margin-bottom: 24px; }
+  .school-homepage .difference-copy { padding: 12px 14px 14px; }
+  .school-homepage .difference-copy h3 { font-size: 20px; margin-bottom: 5px; }
+  .school-homepage .difference-copy .text-link { font-size: 12px; min-height: 30px; }
+  .school-homepage .difference-copy .card-kicker { font-size: 8px; gap: 8px; margin-bottom: 8px; }
+  .school-homepage .section-callout { gap: 9px; padding: 14px 16px; }
+  .school-homepage .section-callout > p { font-size: 12px; line-height: 1.5; }
+  .school-homepage .section-callout .button { min-height: 36px; padding: 8px 16px; font-size: 12px; border-radius: 8px; }
+  .school-homepage .lesson-panel { padding: 20px; }
+  .school-homepage .lesson-panel h3 { font-size: 22px; margin-bottom: 20px; }
+  .school-homepage .lesson-panel h4 { font-size: 21px; }
+  .school-homepage .lesson-panel p { font-size: 12px; white-space: normal; line-height: 1.5; }
+  .school-homepage .lesson-panel .number-badge { width: 32px; height: 32px; font-size: 17px; }
+  .school-homepage .lesson-panel li { gap: 14px; }
+  .school-homepage .program-card { min-height: 144px; }
+  .school-homepage .program-copy { padding: 10px 10px 10px 13px; }
+  .school-homepage .program-copy h3 { font-size: 23px; line-height: 1.2; }
+  .school-homepage .program-copy .card-kicker { font-size: 8px; gap: 6px; margin-bottom: 5px; }
+  .school-homepage .program-copy .number-badge { width: 20px; height: 20px; font-size: 11px; }
+  .school-homepage .program-tagline { font-size: 11px; font-weight: 500; line-height: 1.4; margin-bottom: 3px; }
+  .school-homepage .program-copy .text-link { font-size: 11px; margin-top: 3px; }
+  .school-homepage .life-section .section-heading { margin-bottom: 36px; }
+  .school-homepage .day-caption h3 { font-size: 14px; line-height: 1.3; }
+  .school-homepage .day-caption .line-note { font-size: 10px; line-height: 1.5; }
+  .school-homepage .day-image::before, .school-homepage .day-image::after { right: -6%; width: 64%; }
+  .school-homepage .care-item h3 { font-size: 12px; }
+  .school-homepage .care-item p { font-size: 11px; }
+  .school-homepage .gallery-filters { gap: 5px; margin-inline: 12px; }
+  .school-homepage .gallery-filters button { font-size: 9px; padding: 6px 8px; min-height: 32px; }
+  .school-homepage .gallery-view { font-size: 11px; }
+  .school-homepage .admissions-grid { gap: 24px; }
+  .school-homepage .admissions-steps { padding-block: 0; }
+  .school-homepage .admissions-steps h3 { font-size: 25px; margin-bottom: 24px; }
+  .school-homepage .admissions-steps h4 { font-size: 18px; }
+  .school-homepage .admissions-steps li p { font-size: 12px; line-height: 1.5; }
+  .school-homepage .admissions-steps li { gap: 14px; padding-bottom: 24px; }
+  .school-homepage .enquiry-panel { padding: 18px 16px; }
+  .school-homepage .enquiry-panel h3 { font-size: 25px; }
+  .school-homepage .enquiry-panel .form-field { margin-bottom: 14px; }
+  .school-homepage .enquiry-tabs button { font-size: 10px; }
+  .school-homepage .enquiry-submit { font-size: 13px; min-height: 44px; gap: 9px; }
+  .school-homepage .faq-card h3 { font-size: 13px; line-height: 1.3; }
+  .school-homepage .faq-card p { font-size: 11px; line-height: 1.5; }
+  .school-homepage .faq-card { padding: 12px 10px; gap: 8px; }
+  .school-homepage .faq-card .number-badge { width: 22px; height: 22px; font-size: 13px; }
+  .school-homepage .guidance-panel h3 { font-size: 21px; line-height: 1.2; }
+  .school-homepage .guidance-actions .button { font-size: 11px; }
+  .school-homepage .contact-phone { font-size: 13px; padding-left: 8px; }
+  .school-homepage .find-us-panel h3 { font-size: 24px; }
+  .school-homepage .school-address { font-size: 11px; }
+  .school-homepage .contact-bottom a { font-size: 11px; line-height: 1.5; }
+}
+@media (max-width:360px) {
+  .school-homepage .enquiry-field-row { grid-template-columns: 1fr; gap: 0; }
+  .school-homepage .hero-copy { padding-inline: 22px; }
+  .school-homepage .hero-actions .button { font-size: 10px; padding-inline: 8px; }
+  .school-homepage .hero-actions .button svg { width: 17px; }
+  .school-homepage .program-strip-title h2 { font-size: 17px; }
+  .school-homepage .guidance-actions .button { font-size: 10px; padding-inline: 8px; gap: 6px; }
+  .school-homepage .contact-phone { font-size: 11px; }
+}

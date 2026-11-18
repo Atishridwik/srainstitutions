@@ -1,14 +1,12 @@
-import type { MetadataRoute } from 'next'
- 
-export default function robots(): MetadataRoute.Robots {
+import { PUBLIC_ORIGIN } from "@sra/platform/content";
+export default function robots() {
   return {
-    rules: [
-      {
-        userAgent: '*',
-        allow: '/',
-        disallow: ['/api/', '/dashboard/', '/auth/'],
-      },
-    ],
-    sitemap: 'https://srainstitutions.in/sitemap.xml',
-  }
+    rules: {
+      userAgent: "*",
+      ...(process.env.INDEXING_ENABLED === "true"
+        ? { allow: "/", disallow: ["/api/", "/preview/"] }
+        : { disallow: "/" }),
+    },
+    sitemap: PUBLIC_ORIGIN + "/sitemap.xml",
+  };
 }

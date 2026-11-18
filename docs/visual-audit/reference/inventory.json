@@ -1,0 +1,492 @@
+[
+  {
+    "kind": "individual",
+    "mode": "desktop",
+    "name": "1.png",
+    "path": "E:/Axion/sra/sra international/preview/desktop/1.png",
+    "width": 1672,
+    "height": 941
+  },
+  {
+    "kind": "individual",
+    "mode": "desktop",
+    "name": "2.png",
+    "path": "E:/Axion/sra/sra international/preview/desktop/2.png",
+    "width": 1672,
+    "height": 941
+  },
+  {
+    "kind": "individual",
+    "mode": "desktop",
+    "name": "3.png",
+    "path": "E:/Axion/sra/sra international/preview/desktop/3.png",
+    "width": 1672,
+    "height": 941
+  },
+  {
+    "kind": "individual",
+    "mode": "desktop",
+    "name": "4.png",
+    "path": "E:/Axion/sra/sra international/preview/desktop/4.png",
+    "width": 1672,
+    "height": 941
+  },
+  {
+    "kind": "individual",
+    "mode": "desktop",
+    "name": "5.png",
+    "path": "E:/Axion/sra/sra international/preview/desktop/5.png",
+    "width": 1671,
+    "height": 941
+  },
+  {
+    "kind": "individual",
+    "mode": "desktop",
+    "name": "6.png",
+    "path": "E:/Axion/sra/sra international/preview/desktop/6.png",
+    "width": 1648,
+    "height": 928
+  },
+  {
+    "kind": "individual",
+    "mode": "desktop",
+    "name": "7.png",
+    "path": "E:/Axion/sra/sra international/preview/desktop/7.png",
+    "width": 1672,
+    "height": 941
+  },
+  {
+    "kind": "individual",
+    "mode": "desktop",
+    "name": "8.png",
+    "path": "E:/Axion/sra/sra international/preview/desktop/8.png",
+    "width": 1648,
+    "height": 928
+  },
+  {
+    "kind": "individual",
+    "mode": "desktop",
+    "name": "9.png",
+    "path": "E:/Axion/sra/sra international/preview/desktop/9.png",
+    "width": 1672,
+    "height": 941
+  },
+  {
+    "kind": "individual",
+    "mode": "desktop",
+    "name": "10.png",
+    "path": "E:/Axion/sra/sra international/preview/desktop/10.png",
+    "width": 1648,
+    "height": 984
+  },
+  {
+    "kind": "individual",
+    "mode": "desktop",
+    "name": "admin  panel.png",
+    "path": "E:/Axion/sra/sra international/preview/desktop/admin  panel.png",
+    "width": 1600,
+    "height": 960
+  },
+  {
+    "kind": "pdf-page",
+    "mode": "desktop",
+    "source": "E:/Axion/sra/sra international/preview/desktop/sra international website desktop pdf.pdf",
+    "page": 1,
+    "width": 1672,
+    "height": 941,
+    "imageIds": [
+      4
+    ],
+    "dictionary": "<<\n/Type /Page\n/MediaBox [0 0 842 595]\n/Resources <<\n/XObject <<\n/X0 4 0 R\n>>\n>>\n/Contents 5 0 R\n/Parent 2 0 R\n>>\n",
+    "file": "docs/visual-audit/reference/desktop-pdf-1.png"
+  },
+  {
+    "kind": "pdf-page",
+    "mode": "desktop",
+    "source": "E:/Axion/sra/sra international/preview/desktop/sra international website desktop pdf.pdf",
+    "page": 2,
+    "width": 1672,
+    "height": 941,
+    "imageIds": [
+      7
+    ],
+    "dictionary": "<<\n/Type /Page\n/MediaBox [0 0 842 595]\n/Resources <<\n/XObject <<\n/X0 7 0 R\n>>\n>>\n/Contents 8 0 R\n/Parent 2 0 R\n>>\n",
+    "file": "docs/visual-audit/reference/desktop-pdf-2.png"
+  },
+  {
+    "kind": "pdf-page",
+    "mode": "desktop",
+    "source": "E:/Axion/sra/sra international/preview/desktop/sra international website desktop pdf.pdf",
+    "page": 3,
+    "width": 1672,
+    "height": 941,
+    "imageIds": [
+      10
+    ],
+    "dictionary": "<<\n/Type /Page\n/MediaBox [0 0 842 595]\n/Resources <<\n/XObject <<\n/X0 10 0 R\n>>\n>>\n/Contents 11 0 R\n/Parent 2 0 R\n>>\n",
+    "file": "docs/visual-audit/reference/desktop-pdf-3.png"
+  },
+  {
+    "kind": "pdf-page",
+    "mode": "desktop",
+    "source": "E:/Axion/sra/sra international/preview/desktop/sra international website desktop pdf.pdf",
+    "page": 4,
+    "width": 1672,
+    "height": 941,
+    "imageIds": [
+      13
+    ],
+    "dictionary": "<<\n/Type /Page\n/MediaBox [0 0 842 595]\n/Resources <<\n/XObject <<\n/X0 13 0 R\n>>\n>>\n/Contents 14 0 R\n/Parent 2 0 R\n>>\n",
+    "file": "docs/visual-audit/reference/desktop-pdf-4.png"
+  },
+  {
+    "kind": "pdf-page",
+    "mode": "desktop",
+    "source": "E:/Axion/sra/sra international/preview/desktop/sra international website desktop pdf.pdf",
+    "page": 5,
+    "width": 1671,
+    "height": 941,
+    "imageIds": [
+      16
+    ],
+    "dictionary": "<<\n/Type /Page\n/MediaBox [0 0 842 595]\n/Resources <<\n/XObject <<\n/X0 16 0 R\n>>\n>>\n/Contents 17 0 R\n/Parent 2 0 R\n>>\n",
+    "file": "docs/visual-audit/reference/desktop-pdf-5.png"
+  },
+  {
+    "kind": "pdf-page",
+    "mode": "desktop",
+    "source": "E:/Axion/sra/sra international/preview/desktop/sra international website desktop pdf.pdf",
+    "page": 6,
+    "width": 1648,
+    "height": 928,
+    "imageIds": [
+      19
+    ],
+    "dictionary": "<<\n/Type /Page\n/MediaBox [0 0 842 595]\n/Resources <<\n/XObject <<\n/X0 19 0 R\n>>\n>>\n/Contents 20 0 R\n/Parent 2 0 R\n>>\n",
+    "file": "docs/visual-audit/reference/desktop-pdf-6.png"
+  },
+  {
+    "kind": "pdf-page",
+    "mode": "desktop",
+    "source": "E:/Axion/sra/sra international/preview/desktop/sra international website desktop pdf.pdf",
+    "page": 7,
+    "width": 1672,
+    "height": 941,
+    "imageIds": [
+      22
+    ],
+    "dictionary": "<<\n/Type /Page\n/MediaBox [0 0 842 595]\n/Resources <<\n/XObject <<\n/X0 22 0 R\n>>\n>>\n/Contents 23 0 R\n/Parent 2 0 R\n>>\n",
+    "file": "docs/visual-audit/reference/desktop-pdf-7.png"
+  },
+  {
+    "kind": "pdf-page",
+    "mode": "desktop",
+    "source": "E:/Axion/sra/sra international/preview/desktop/sra international website desktop pdf.pdf",
+    "page": 8,
+    "width": 1648,
+    "height": 928,
+    "imageIds": [
+      25
+    ],
+    "dictionary": "<<\n/Type /Page\n/MediaBox [0 0 842 595]\n/Resources <<\n/XObject <<\n/X0 25 0 R\n>>\n>>\n/Contents 26 0 R\n/Parent 2 0 R\n>>\n",
+    "file": "docs/visual-audit/reference/desktop-pdf-8.png"
+  },
+  {
+    "kind": "pdf-page",
+    "mode": "desktop",
+    "source": "E:/Axion/sra/sra international/preview/desktop/sra international website desktop pdf.pdf",
+    "page": 9,
+    "width": 1672,
+    "height": 941,
+    "imageIds": [
+      28
+    ],
+    "dictionary": "<<\n/Type /Page\n/MediaBox [0 0 842 595]\n/Resources <<\n/XObject <<\n/X0 28 0 R\n>>\n>>\n/Contents 29 0 R\n/Parent 2 0 R\n>>\n",
+    "file": "docs/visual-audit/reference/desktop-pdf-9.png"
+  },
+  {
+    "kind": "pdf-page",
+    "mode": "desktop",
+    "source": "E:/Axion/sra/sra international/preview/desktop/sra international website desktop pdf.pdf",
+    "page": 10,
+    "width": 1648,
+    "height": 984,
+    "imageIds": [
+      31
+    ],
+    "dictionary": "<<\n/Type /Page\n/MediaBox [0 0 842 595]\n/Resources <<\n/XObject <<\n/X0 31 0 R\n>>\n>>\n/Contents 32 0 R\n/Parent 2 0 R\n>>\n",
+    "file": "docs/visual-audit/reference/desktop-pdf-10.png"
+  },
+  {
+    "kind": "pdf-page",
+    "mode": "desktop",
+    "source": "E:/Axion/sra/sra international/preview/desktop/sra international website desktop pdf.pdf",
+    "page": 11,
+    "width": 1600,
+    "height": 960,
+    "imageIds": [
+      34
+    ],
+    "dictionary": "<<\n/Type /Page\n/MediaBox [0 0 842 595]\n/Resources <<\n/XObject <<\n/X0 34 0 R\n>>\n>>\n/Contents 35 0 R\n/Parent 2 0 R\n>>\n",
+    "file": "docs/visual-audit/reference/desktop-pdf-11.png"
+  },
+  {
+    "kind": "individual",
+    "mode": "mobile",
+    "name": "1.png",
+    "path": "E:/Axion/sra/sra international/preview/mobile/1.png",
+    "width": 941,
+    "height": 1672
+  },
+  {
+    "kind": "individual",
+    "mode": "mobile",
+    "name": "2.png",
+    "path": "E:/Axion/sra/sra international/preview/mobile/2.png",
+    "width": 941,
+    "height": 1672
+  },
+  {
+    "kind": "individual",
+    "mode": "mobile",
+    "name": "3.png",
+    "path": "E:/Axion/sra/sra international/preview/mobile/3.png",
+    "width": 941,
+    "height": 1672
+  },
+  {
+    "kind": "individual",
+    "mode": "mobile",
+    "name": "4.png",
+    "path": "E:/Axion/sra/sra international/preview/mobile/4.png",
+    "width": 941,
+    "height": 1672
+  },
+  {
+    "kind": "individual",
+    "mode": "mobile",
+    "name": "5.png",
+    "path": "E:/Axion/sra/sra international/preview/mobile/5.png",
+    "width": 941,
+    "height": 1672
+  },
+  {
+    "kind": "individual",
+    "mode": "mobile",
+    "name": "6.png",
+    "path": "E:/Axion/sra/sra international/preview/mobile/6.png",
+    "width": 941,
+    "height": 1672
+  },
+  {
+    "kind": "individual",
+    "mode": "mobile",
+    "name": "7.png",
+    "path": "E:/Axion/sra/sra international/preview/mobile/7.png",
+    "width": 941,
+    "height": 1672
+  },
+  {
+    "kind": "individual",
+    "mode": "mobile",
+    "name": "8.png",
+    "path": "E:/Axion/sra/sra international/preview/mobile/8.png",
+    "width": 941,
+    "height": 1671
+  },
+  {
+    "kind": "individual",
+    "mode": "mobile",
+    "name": "9.png",
+    "path": "E:/Axion/sra/sra international/preview/mobile/9.png",
+    "width": 941,
+    "height": 1672
+  },
+  {
+    "kind": "individual",
+    "mode": "mobile",
+    "name": "10.png",
+    "path": "E:/Axion/sra/sra international/preview/mobile/10.png",
+    "width": 941,
+    "height": 1672
+  },
+  {
+    "kind": "individual",
+    "mode": "mobile",
+    "name": "admin panel.png",
+    "path": "E:/Axion/sra/sra international/preview/mobile/admin panel.png",
+    "width": 941,
+    "height": 1672
+  },
+  {
+    "kind": "pdf-page",
+    "mode": "mobile",
+    "source": "E:/Axion/sra/sra international/preview/mobile/sra international website mobile pdf.pdf",
+    "page": 1,
+    "width": 941,
+    "height": 1672,
+    "imageIds": [
+      4
+    ],
+    "dictionary": "<<\n/Type /Page\n/MediaBox [0 0 595 842]\n/Resources <<\n/XObject <<\n/X0 4 0 R\n>>\n>>\n/Contents 5 0 R\n/Parent 2 0 R\n>>\n",
+    "file": "docs/visual-audit/reference/mobile-pdf-1.png"
+  },
+  {
+    "kind": "pdf-page",
+    "mode": "mobile",
+    "source": "E:/Axion/sra/sra international/preview/mobile/sra international website mobile pdf.pdf",
+    "page": 2,
+    "width": 941,
+    "height": 1672,
+    "imageIds": [
+      7
+    ],
+    "dictionary": "<<\n/Type /Page\n/MediaBox [0 0 595 842]\n/Resources <<\n/XObject <<\n/X0 7 0 R\n>>\n>>\n/Contents 8 0 R\n/Parent 2 0 R\n>>\n",
+    "file": "docs/visual-audit/reference/mobile-pdf-2.png"
+  },
+  {
+    "kind": "pdf-page",
+    "mode": "mobile",
+    "source": "E:/Axion/sra/sra international/preview/mobile/sra international website mobile pdf.pdf",
+    "page": 3,
+    "width": 941,
+    "height": 1672,
+    "imageIds": [
+      10
+    ],
+    "dictionary": "<<\n/Type /Page\n/MediaBox [0 0 595 842]\n/Resources <<\n/XObject <<\n/X0 10 0 R\n>>\n>>\n/Contents 11 0 R\n/Parent 2 0 R\n>>\n",
+    "file": "docs/visual-audit/reference/mobile-pdf-3.png"
+  },
+  {
+    "kind": "pdf-page",
+    "mode": "mobile",
+    "source": "E:/Axion/sra/sra international/preview/mobile/sra international website mobile pdf.pdf",
+    "page": 4,
+    "width": 941,
+    "height": 1672,
+    "imageIds": [
+      13
+    ],
+    "dictionary": "<<\n/Type /Page\n/MediaBox [0 0 595 842]\n/Resources <<\n/XObject <<\n/X0 13 0 R\n>>\n>>\n/Contents 14 0 R\n/Parent 2 0 R\n>>\n",
+    "file": "docs/visual-audit/reference/mobile-pdf-4.png"
+  },
+  {
+    "kind": "pdf-page",
+    "mode": "mobile",
+    "source": "E:/Axion/sra/sra international/preview/mobile/sra international website mobile pdf.pdf",
+    "page": 5,
+    "width": 941,
+    "height": 1672,
+    "imageIds": [
+      16
+    ],
+    "dictionary": "<<\n/Type /Page\n/MediaBox [0 0 595 842]\n/Resources <<\n/XObject <<\n/X0 16 0 R\n>>\n>>\n/Contents 17 0 R\n/Parent 2 0 R\n>>\n",
+    "file": "docs/visual-audit/reference/mobile-pdf-5.png"
+  },
+  {
+    "kind": "pdf-page",
+    "mode": "mobile",
+    "source": "E:/Axion/sra/sra international/preview/mobile/sra international website mobile pdf.pdf",
+    "page": 6,
+    "width": 941,
+    "height": 1672,
+    "imageIds": [
+      19
+    ],
+    "dictionary": "<<\n/Type /Page\n/MediaBox [0 0 595 842]\n/Resources <<\n/XObject <<\n/X0 19 0 R\n>>\n>>\n/Contents 20 0 R\n/Parent 2 0 R\n>>\n",
+    "file": "docs/visual-audit/reference/mobile-pdf-6.png"
+  },
+  {
+    "kind": "pdf-page",
+    "mode": "mobile",
+    "source": "E:/Axion/sra/sra international/preview/mobile/sra international website mobile pdf.pdf",
+    "page": 7,
+    "width": 941,
+    "height": 1672,
+    "imageIds": [
+      22
+    ],
+    "dictionary": "<<\n/Type /Page\n/MediaBox [0 0 595 842]\n/Resources <<\n/XObject <<\n/X0 22 0 R\n>>\n>>\n/Contents 23 0 R\n/Parent 2 0 R\n>>\n",
+    "file": "docs/visual-audit/reference/mobile-pdf-7.png"
+  },
+  {
+    "kind": "pdf-page",
+    "mode": "mobile",
+    "source": "E:/Axion/sra/sra international/preview/mobile/sra international website mobile pdf.pdf",
+    "page": 8,
+    "width": 941,
+    "height": 1671,
+    "imageIds": [
+      25
+    ],
+    "dictionary": "<<\n/Type /Page\n/MediaBox [0 0 595 842]\n/Resources <<\n/XObject <<\n/X0 25 0 R\n>>\n>>\n/Contents 26 0 R\n/Parent 2 0 R\n>>\n",
+    "file": "docs/visual-audit/reference/mobile-pdf-8.png"
+  },
+  {
+    "kind": "pdf-page",
+    "mode": "mobile",
+    "source": "E:/Axion/sra/sra international/preview/mobile/sra international website mobile pdf.pdf",
+    "page": 9,
+    "width": 941,
+    "height": 1672,
+    "imageIds": [
+      28
+    ],
+    "dictionary": "<<\n/Type /Page\n/MediaBox [0 0 595 842]\n/Resources <<\n/XObject <<\n/X0 28 0 R\n>>\n>>\n/Contents 29 0 R\n/Parent 2 0 R\n>>\n",
+    "file": "docs/visual-audit/reference/mobile-pdf-9.png"
+  },
+  {
+    "kind": "pdf-page",
+    "mode": "mobile",
+    "source": "E:/Axion/sra/sra international/preview/mobile/sra international website mobile pdf.pdf",
+    "page": 10,
+    "width": 941,
+    "height": 1672,
+    "imageIds": [
+      31
+    ],
+    "dictionary": "<<\n/Type /Page\n/MediaBox [0 0 595 842]\n/Resources <<\n/XObject <<\n/X0 31 0 R\n>>\n>>\n/Contents 32 0 R\n/Parent 2 0 R\n>>\n",
+    "file": "docs/visual-audit/reference/mobile-pdf-10.png"
+  },
+  {
+    "kind": "pdf-page",
+    "mode": "mobile",
+    "source": "E:/Axion/sra/sra international/preview/mobile/sra international website mobile pdf.pdf",
+    "page": 11,
+    "width": 941,
+    "height": 1672,
+    "imageIds": [
+      34
+    ],
+    "dictionary": "<<\n/Type /Page\n/MediaBox [0 0 595 842]\n/Resources <<\n/XObject <<\n/X0 34 0 R\n>>\n>>\n/Contents 35 0 R\n/Parent 2 0 R\n>>\n",
+    "file": "docs/visual-audit/reference/mobile-pdf-11.png"
+  },
+  {
+    "kind": "source-asset",
+    "name": "LOGO.jpeg",
+    "path": "E:/Axion/sra/sra international/LOGO.jpeg",
+    "width": 1060,
+    "height": 1061
+  },
+  {
+    "kind": "source-asset",
+    "name": "campus/enhanced image/front.png",
+    "path": "E:/Axion/sra/sra international/campus/enhanced image/front.png",
+    "width": 1672,
+    "height": 941
+  },
+  {
+    "kind": "source-asset",
+    "name": "campus/enhanced image/side.png",
+    "path": "E:/Axion/sra/sra international/campus/enhanced image/side.png",
+    "width": 1672,
+    "height": 941
+  },
+  {
+    "kind": "source-asset",
+    "name": "campus/enhanced image/areal.png",
+    "path": "E:/Axion/sra/sra international/campus/enhanced image/areal.png",
+    "width": 1672,
+    "height": 941
+  }
+]

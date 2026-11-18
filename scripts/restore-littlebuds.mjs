@@ -1,0 +1,12 @@
+import fs from 'node:fs/promises';
+import path from 'node:path';
+const src='.cache/pre-international',dest='apps/littlebuds';
+for(const folder of ['src/components/sections','src/lib/media','public/images/school','public/fonts']) {await fs.mkdir(path.join(dest,folder),{recursive:true});await fs.cp(path.join(src,folder),path.join(dest,folder),{recursive:true});}
+for(const file of ['src/index.css','src/fonts.css','src/reference-refinements.css','src/reference-fonts.css','src/compact-navigation.css','src/reference-polish.css','src/components/school-homepage.tsx','src/components/school-header.tsx','src/components/school-ui.tsx','src/components/enquiry-link.tsx','src/components/media/managed-image.tsx','src/lib/site.ts','src/lib/seo.ts','public/images/logo.jpeg']) {await fs.mkdir(path.dirname(path.join(dest,file)),{recursive:true});await fs.copyFile(path.join(src,file),path.join(dest,file));}
+await fs.mkdir(dest+'/src/app',{recursive:true});
+for(const file of ['page.tsx','robots.ts','sitemap.ts','not-found.tsx'])await fs.copyFile(src+'/src/app/'+file,dest+'/src/app/'+file);
+let css=await fs.readFile(dest+'/src/index.css','utf8');css=css.replace('@import "@sra/ui/globals.css";','');await fs.writeFile(dest+'/src/index.css',css);
+await fs.writeFile(dest+'/package.json',JSON.stringify({name:'littlebuds',version:'1.0.0',private:true,scripts:{dev:'next dev --port 3008',build:'next build',start:'next start --port 3008'},dependencies:{'@sra/platform':'*',next:'^16.4.6',react:'^19.2.3','react-dom':'^19.2.3','lucide-react':'^0.546.0'}},null,2));
+await fs.writeFile(dest+'/tsconfig.json',JSON.stringify({compilerOptions:{target:'ES2017',lib:['dom','dom.iterable','esnext'],strict:true,noEmit:true,skipLibCheck:true,esModuleInterop:true,module:'esnext',moduleResolution:'bundler',resolveJsonModule:true,isolatedModules:true,jsx:'react-jsx',plugins:[{name:'next'}],baseUrl:'.',paths:{'@/*':['./src/*']},incremental:true},include:['next-env.d.ts','**/*.ts','**/*.tsx','.next/types/**/*.ts','.next/dev/types/**/*.ts'],exclude:['node_modules']},null,2));
+await fs.writeFile(dest+'/next.config.ts','import type {NextConfig} from "next"; const config:NextConfig={transpilePackages:["@sra/platform"],serverExternalPackages:["better-sqlite3","pg","sharp"],poweredByHeader:false};export default config;');
+console.log('Restored Little Buds public components and photograph assets; excluded previous auth, local enquiries and screenshot directories.');

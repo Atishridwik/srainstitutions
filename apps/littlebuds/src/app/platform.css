@@ -1,0 +1,40 @@
+.honeypot {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.consent-label {
+  display: block;
+  margin: 16px 0;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.consent-label input {
+  width: auto !important;
+  margin-right: 8px;
+}
+.littlebuds-footer {
+  padding: 40px 6vw;
+  color: white;
+  background: #073263;
+  font-size: 16px;
+  line-height: 1.8;
+}
+.privacy-content {
+  max-width: 900px;
+  margin: 60px auto;
+  padding: 24px;
+  font-size: 17px;
+  line-height: 1.8;
+}
+.privacy-content p {
+  margin: 24px 0;
+}
+.enquiry-panel input,
+.enquiry-panel select,
+.enquiry-panel textarea {
+  font-size: max(16px, 1em);
+}
+.school-homepage #philosophy .eyebrow { color: #086681; }

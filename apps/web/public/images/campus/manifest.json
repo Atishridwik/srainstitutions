@@ -1,0 +1,85 @@
+{
+  "campus": [
+    {
+      "name": "front",
+      "sourceWidth": 1672,
+      "sourceHeight": 941
+    },
+    {
+      "name": "side",
+      "sourceWidth": 1672,
+      "sourceHeight": 941
+    },
+    {
+      "name": "aerial",
+      "sourceWidth": 1672,
+      "sourceHeight": 941
+    }
+  ],
+  "illustrativeCrops": [
+    [
+      "classroom",
+      4,
+      680,
+      94,
+      992,
+      466
+    ],
+    [
+      "student",
+      5,
+      640,
+      450,
+      540,
+      390
+    ],
+    [
+      "learning",
+      5,
+      410,
+      355,
+      235,
+      135
+    ],
+    [
+      "activities",
+      5,
+      690,
+      150,
+      245,
+      115
+    ],
+    [
+      "play",
+      5,
+      1060,
+      170,
+      225,
+      110
+    ],
+    [
+      "lunch",
+      5,
+      1330,
+      425,
+      230,
+      100
+    ],
+    [
+      "arrival",
+      5,
+      160,
+      620,
+      240,
+      145
+    ],
+    [
+      "home-time",
+      5,
+      1320,
+      675,
+      240,
+      100
+    ]
+  ]
+}

@@ -1,0 +1,474 @@
+{
+  "reports": [
+    {
+      "width": 1920,
+      "height": 1080,
+      "overflow": false,
+      "sections": [
+        {
+          "id": "home",
+          "width": 1920,
+          "fontSize": "16px",
+          "height": 1080
+        },
+        {
+          "id": "campus",
+          "width": 1920,
+          "fontSize": "16px",
+          "height": 1000.25
+        },
+        {
+          "id": "why-sra",
+          "width": 1920,
+          "fontSize": "16px",
+          "height": 1193.03125
+        },
+        {
+          "id": "academics",
+          "width": 1920,
+          "fontSize": "16px",
+          "height": 1208
+        },
+        {
+          "id": "student-life",
+          "width": 1920,
+          "fontSize": "16px",
+          "height": 1335.859375
+        },
+        {
+          "id": "care",
+          "width": 1920,
+          "fontSize": "16px",
+          "height": 1219.109375
+        },
+        {
+          "id": "vision",
+          "width": 1920,
+          "fontSize": "16px",
+          "height": 1196.15625
+        },
+        {
+          "id": "school-day",
+          "width": 1920,
+          "fontSize": "16px",
+          "height": 2057.640625
+        },
+        {
+          "id": "admission-enquiry",
+          "width": 1920,
+          "fontSize": "16px",
+          "height": 1190.046875
+        },
+        {
+          "id": "contact",
+          "width": 1920,
+          "fontSize": "16px",
+          "height": 1785.734375
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "overflow": false,
+      "sections": [
+        {
+          "id": "home",
+          "width": 1440,
+          "fontSize": "16px",
+          "height": 900
+        },
+        {
+          "id": "campus",
+          "width": 1440,
+          "fontSize": "16px",
+          "height": 757.203125
+        },
+        {
+          "id": "why-sra",
+          "width": 1440,
+          "fontSize": "16px",
+          "height": 946.625
+        },
+        {
+          "id": "academics",
+          "width": 1440,
+          "fontSize": "16px",
+          "height": 1010.390625
+        },
+        {
+          "id": "student-life",
+          "width": 1440,
+          "fontSize": "16px",
+          "height": 1081.828125
+        },
+        {
+          "id": "care",
+          "width": 1440,
+          "fontSize": "16px",
+          "height": 1092.03125
+        },
+        {
+          "id": "vision",
+          "width": 1440,
+          "fontSize": "16px",
+          "height": 1107.65625
+        },
+        {
+          "id": "school-day",
+          "width": 1440,
+          "fontSize": "16px",
+          "height": 1727.65625
+        },
+        {
+          "id": "admission-enquiry",
+          "width": 1440,
+          "fontSize": "16px",
+          "height": 1071.96875
+        },
+        {
+          "id": "contact",
+          "width": 1440,
+          "fontSize": "16px",
+          "height": 1734.234375
+        }
+      ]
+    },
+    {
+      "width": 2560,
+      "height": 1440,
+      "overflow": false,
+      "sections": [
+        {
+          "id": "home",
+          "width": 2560,
+          "fontSize": "20px",
+          "height": 1440
+        },
+        {
+          "id": "campus",
+          "width": 2560,
+          "fontSize": "20px",
+          "height": 1324.328125
+        },
+        {
+          "id": "why-sra",
+          "width": 2560,
+          "fontSize": "20px",
+          "height": 1448.203125
+        },
+        {
+          "id": "academics",
+          "width": 2560,
+          "fontSize": "20px",
+          "height": 1425.53125
+        },
+        {
+          "id": "student-life",
+          "width": 2560,
+          "fontSize": "20px",
+          "height": 1588.484375
+        },
+        {
+          "id": "care",
+          "width": 2560,
+          "fontSize": "20px",
+          "height": 1440.421875
+        },
+        {
+          "id": "vision",
+          "width": 2560,
+          "fontSize": "20px",
+          "height": 1383.3125
+        },
+        {
+          "id": "school-day",
+          "width": 2560,
+          "fontSize": "20px",
+          "height": 2444.125
+        },
+        {
+          "id": "admission-enquiry",
+          "width": 2560,
+          "fontSize": "20px",
+          "height": 1413.046875
+        },
+        {
+          "id": "contact",
+          "width": 2560,
+          "fontSize": "20px",
+          "height": 1827.078125
+        }
+      ]
+    },
+    {
+      "width": 3840,
+      "height": 2160,
+      "overflow": false,
+      "sections": [
+        {
+          "id": "home",
+          "width": 3840,
+          "fontSize": "20px",
+          "height": 2160
+        },
+        {
+          "id": "campus",
+          "width": 3840,
+          "fontSize": "20px",
+          "height": 1974.796875
+        },
+        {
+          "id": "why-sra",
+          "width": 3840,
+          "fontSize": "20px",
+          "height": 1920.8125
+        },
+        {
+          "id": "academics",
+          "width": 3840,
+          "fontSize": "20px",
+          "height": 1794.296875
+        },
+        {
+          "id": "student-life",
+          "width": 3840,
+          "fontSize": "20px",
+          "height": 1980.65625
+        },
+        {
+          "id": "care",
+          "width": 3840,
+          "fontSize": "20px",
+          "height": 1757.546875
+        },
+        {
+          "id": "vision",
+          "width": 3840,
+          "fontSize": "20px",
+          "height": 1735.3125
+        },
+        {
+          "id": "school-day",
+          "width": 3840,
+          "fontSize": "20px",
+          "height": 3025.328125
+        },
+        {
+          "id": "admission-enquiry",
+          "width": 3840,
+          "fontSize": "20px",
+          "height": 1725.9375
+        },
+        {
+          "id": "contact",
+          "width": 3840,
+          "fontSize": "20px",
+          "height": 1827.078125
+        }
+      ]
+    },
+    {
+      "width": 820,
+      "height": 1180,
+      "overflow": false,
+      "sections": [
+        {
+          "id": "home",
+          "width": 820,
+          "fontSize": "16px",
+          "height": 850
+        },
+        {
+          "id": "campus",
+          "width": 820,
+          "fontSize": "16px",
+          "height": 443.234375
+        },
+        {
+          "id": "why-sra",
+          "width": 820,
+          "fontSize": "16px",
+          "height": 750.4375
+        },
+        {
+          "id": "academics",
+          "width": 820,
+          "fontSize": "16px",
+          "height": 926.34375
+        },
+        {
+          "id": "student-life",
+          "width": 820,
+          "fontSize": "16px",
+          "height": 857.34375
+        },
+        {
+          "id": "care",
+          "width": 820,
+          "fontSize": "16px",
+          "height": 1021.421875
+        },
+        {
+          "id": "vision",
+          "width": 820,
+          "fontSize": "16px",
+          "height": 1206.03125
+        },
+        {
+          "id": "school-day",
+          "width": 820,
+          "fontSize": "16px",
+          "height": 1992.140625
+        },
+        {
+          "id": "admission-enquiry",
+          "width": 820,
+          "fontSize": "16px",
+          "height": 1835.109375
+        },
+        {
+          "id": "contact",
+          "width": 820,
+          "fontSize": "16px",
+          "height": 1823.921875
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "overflow": false,
+      "sections": [
+        {
+          "id": "home",
+          "width": 390,
+          "fontSize": "16px",
+          "height": 1051.53125
+        },
+        {
+          "id": "campus",
+          "width": 390,
+          "fontSize": "16px",
+          "height": 758
+        },
+        {
+          "id": "why-sra",
+          "width": 390,
+          "fontSize": "16px",
+          "height": 1487.765625
+        },
+        {
+          "id": "academics",
+          "width": 390,
+          "fontSize": "16px",
+          "height": 1381.3125
+        },
+        {
+          "id": "student-life",
+          "width": 390,
+          "fontSize": "16px",
+          "height": 1202.53125
+        },
+        {
+          "id": "care",
+          "width": 390,
+          "fontSize": "16px",
+          "height": 1458.296875
+        },
+        {
+          "id": "vision",
+          "width": 390,
+          "fontSize": "16px",
+          "height": 1967.84375
+        },
+        {
+          "id": "school-day",
+          "width": 390,
+          "fontSize": "16px",
+          "height": 1649.734375
+        },
+        {
+          "id": "admission-enquiry",
+          "width": 390,
+          "fontSize": "16px",
+          "height": 2051.046875
+        },
+        {
+          "id": "contact",
+          "width": 390,
+          "fontSize": "16px",
+          "height": 2538.15625
+        }
+      ]
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "overflow": false,
+      "sections": [
+        {
+          "id": "home",
+          "width": 320,
+          "fontSize": "16px",
+          "height": 1103.625
+        },
+        {
+          "id": "campus",
+          "width": 320,
+          "fontSize": "16px",
+          "height": 758
+        },
+        {
+          "id": "why-sra",
+          "width": 320,
+          "fontSize": "16px",
+          "height": 1505.1875
+        },
+        {
+          "id": "academics",
+          "width": 320,
+          "fontSize": "16px",
+          "height": 1560.28125
+        },
+        {
+          "id": "student-life",
+          "width": 320,
+          "fontSize": "16px",
+          "height": 1243.15625
+        },
+        {
+          "id": "care",
+          "width": 320,
+          "fontSize": "16px",
+          "height": 1454.296875
+        },
+        {
+          "id": "vision",
+          "width": 320,
+          "fontSize": "16px",
+          "height": 2093.578125
+        },
+        {
+          "id": "school-day",
+          "width": 320,
+          "fontSize": "16px",
+          "height": 1508.390625
+        },
+        {
+          "id": "admission-enquiry",
+          "width": 320,
+          "fontSize": "16px",
+          "height": 2235.203125
+        },
+        {
+          "id": "contact",
+          "width": 320,
+          "fontSize": "16px",
+          "height": 2786.90625
+        }
+      ]
+    }
+  ],
+  "errors": []
+}

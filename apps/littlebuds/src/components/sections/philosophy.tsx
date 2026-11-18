@@ -1,0 +1,5 @@
+import { NumberBadge, ReferencePhoto, SectionHeading, TextLink } from "../school-ui";
+const lessons = [["Focus", "Following each step with care."], ["Coordination", "Learning to guide little hands."], ["Independence", "The joy of doing it themselves."]];
+export default function PhilosophySection() {
+  return <section id="philosophy" className="school-section philosophy-section"><SectionHeading eyebrow="Our philosophy" title="Learning through doing." className="heading-stacked" /><div className="philosophy-grid"><ReferencePhoto section={3} desktop={[22, 306, 944, 538]} mobile={[20, 398, 900, 509]} alt="Real activity: pouring water. A child carefully pours water into a glass with her teacher." /><div className="lesson-panel"><h3>What does this teach?</h3><ol>{lessons.map(([title, description], index) => <li key={title}><NumberBadge number={index + 1} /><div><h4>{title}</h4><p>{description}</p></div></li>)}</ol></div></div><div className="section-end-link"><span /><TextLink href="#school-life">Explore School Life</TextLink></div></section>;
+}

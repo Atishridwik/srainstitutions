@@ -1,0 +1,184 @@
+{
+  "hosts": [
+    {
+      "port": 3001,
+      "title": "SRA International School | Planned CBSE Curriculum | Sulur, Coimbatore",
+      "status": 200,
+      "privateRouteDenied": true
+    },
+    {
+      "port": 3008,
+      "title": "SRA Little Buds Academy | Kindergarten in Sulur, Coimbatore",
+      "status": 200,
+      "privateRouteDenied": true
+    },
+    {
+      "port": 3002,
+      "title": "SRA International School Administration",
+      "status": 200,
+      "privateRouteDenied": true
+    },
+    {
+      "port": 3007,
+      "title": "SRA Little Buds Academy Administration",
+      "status": 200,
+      "privateRouteDenied": true
+    },
+    {
+      "port": 3006,
+      "title": "SRA Super Admin",
+      "status": 200,
+      "privateRouteDenied": true
+    }
+  ],
+  "responsive": [
+    {
+      "port": 3001,
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "port": 3001,
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "port": 3001,
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "port": 3001,
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "port": 3001,
+      "width": 1920,
+      "overflow": false
+    },
+    {
+      "port": 3008,
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "port": 3008,
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "port": 3008,
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "port": 3008,
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "port": 3008,
+      "width": 1920,
+      "overflow": false
+    },
+    {
+      "port": 3002,
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "port": 3002,
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "port": 3002,
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "port": 3002,
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "port": 3002,
+      "width": 1920,
+      "overflow": false
+    },
+    {
+      "port": 3007,
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "port": 3007,
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "port": 3007,
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "port": 3007,
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "port": 3007,
+      "width": 1920,
+      "overflow": false
+    },
+    {
+      "port": 3006,
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "port": 3006,
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "port": 3006,
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "port": 3006,
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "port": 3006,
+      "width": 1920,
+      "overflow": false
+    }
+  ],
+  "accessibility": [
+    {
+      "port": 3001,
+      "violations": []
+    },
+    {
+      "port": 3008,
+      "violations": []
+    },
+    {
+      "port": 3002,
+      "violations": []
+    },
+    {
+      "port": 3007,
+      "violations": []
+    },
+    {
+      "port": 3006,
+      "violations": []
+    }
+  ],
+  "errors": []
+}

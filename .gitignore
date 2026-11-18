@@ -49,3 +49,17 @@ coverage
 .cache
 tmp
 temp
+
+.env
+.env.*
+!.env.example
+.data/
+.next/
+playwright-report/
+test-results/
+# Generated portal copies; prebuild recreates these from school assets.
+apps/portal/public/
+# High-resolution local comparison evidence is retained on disk.
+docs/visual-audit/**/*.png
+docs/visual-audit/**/*.jpg
+scripts/retired-multi-project-hosting.txt

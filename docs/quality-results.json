@@ -1,0 +1,39 @@
+{
+  "environment": "Local production build on port 3005, Chrome, no network or CPU throttling. These are lab observations, not field Core Web Vitals or Lighthouse scores.",
+  "pages": [
+    {
+      "app": "public",
+      "width": 1440,
+      "height": 900,
+      "measurements": {
+        "lcp": 648,
+        "cls": 0.0010793079266332305,
+        "resourceBytes": 692057
+      },
+      "violations": []
+    },
+    {
+      "app": "admin",
+      "width": 1440,
+      "height": 900,
+      "violations": []
+    },
+    {
+      "app": "public",
+      "width": 390,
+      "height": 844,
+      "measurements": {
+        "lcp": 164,
+        "cls": 0.00036308492275900913,
+        "resourceBytes": 342221
+      },
+      "violations": []
+    },
+    {
+      "app": "admin",
+      "width": 390,
+      "height": 844,
+      "violations": []
+    }
+  ]
+}

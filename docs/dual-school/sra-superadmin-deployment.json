@@ -1,0 +1,41 @@
+{
+  "status": "ok",
+  "deployment": {
+    "id": "dpl_J8xxYqZLuCjptfJNJyQLxueK9zjh",
+    "url": "https://sra-superadmin-1w1091nqf-atishridwiks-projects.vercel.app",
+    "productionUrl": null,
+    "inspectorUrl": "https://vercel.com/atishridwiks-projects/sra-superadmin/J8xxYqZLuCjptfJNJyQLxueK9zjh",
+    "readyState": "INITIALIZING",
+    "target": "production",
+    "deploymentApiUrl": "https://api.vercel.com/v13/deployments/dpl_J8xxYqZLuCjptfJNJyQLxueK9zjh",
+    "buildMachine": {
+      "cores": 2,
+      "memory": 8192,
+      "machine": "basic",
+      "selectionType": "fixed",
+      "selectionSource": "plan-default"
+    },
+    "deploymentProtection": [
+      "vercel_authentication"
+    ]
+  },
+  "message": "Deployment sra-superadmin-1w1091nqf-atishridwiks-projects.vercel.app ready.",
+  "next": [
+    {
+      "command": "vercel git connect --scope atishridwiks-projects --project sra-superadmin",
+      "when": "Automatically deploy changes on every push"
+    },
+    {
+      "command": "vercel curl https://sra-superadmin-1w1091nqf-atishridwiks-projects.vercel.app",
+      "when": "Verify deployment, including when Deployment Protection is enabled"
+    },
+    {
+      "command": "vercel inspect sra-superadmin-1w1091nqf-atishridwiks-projects.vercel.app --scope atishridwiks-projects",
+      "when": "Inspect deployment"
+    },
+    {
+      "command": "vercel deploy --prod --scope atishridwiks-projects",
+      "when": "Promote to production"
+    }
+  ]
+}

@@ -1,0 +1,403 @@
+/* Measured reference corrections. Keep natural content height at small widths. */
+:root {
+  --ink: #080e40;
+  --navy: #083163;
+  --blue: #0054ef;
+  --cyan: #00bfee;
+  --powder: #e3f4fd;
+  --card-radius: calc(30 * var(--unit));
+  --card-shadow: 0 4px 10px #153b6814;
+}
+.reference-photo img {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.hero-collage {
+  display: grid;
+  grid-template-columns: 55.5% 1fr;
+  grid-template-rows: 2fr 1fr;
+  gap: calc(8 * var(--unit));
+  height: calc(598 * var(--unit));
+  border-radius: calc(125 * var(--unit)) calc(130 * var(--unit)) calc(125 * var(--unit)) calc(15 * var(--unit));
+  overflow: hidden;
+  align-self: center;
+}
+.hero-collage .reference-photo { height: 100%; aspect-ratio: auto; }
+.hero-main-photo { grid-column: 1 / -1; position: relative; min-height: 0; }
+.hero-main-photo > .reference-photo { border-bottom-left-radius: calc(12 * var(--unit)); }
+.hero-collage > .reference-photo { border-radius: calc(15 * var(--unit)); }
+.photo-label {
+  position: absolute;
+  right: 0;
+  bottom: calc(3 * var(--unit));
+  background: #075ca9;
+  color: white;
+  padding: calc(12 * var(--unit)) calc(23 * var(--unit));
+  border-radius: calc(20 * var(--unit)) 0 0 calc(20 * var(--unit));
+  font-family: Inter, Arial, sans-serif;
+  font-size: calc(24 * var(--unit));
+  font-style: italic;
+  font-weight: 600;
+  line-height: 1.2;
+}
+.hero-copy { padding-top: calc(54 * var(--unit)); padding-bottom: calc(45 * var(--unit)); }
+.hero-description { font-family: Inter, Arial, sans-serif; font-size: calc(27 * var(--unit)); }
+.hero-actions .button { font-family: Inter, Arial, sans-serif; font-size: calc(19 * var(--unit)); }
+.program-strip { gap: calc(34 * var(--unit)); }
+.program-strip-title { flex-basis: calc(368 * var(--unit)); min-width: 0; }
+.program-strip-title .line-note { font-family: Inter, Arial, sans-serif; font-size: calc(17 * var(--unit)); }
+.program-shortcuts { min-width: 0; }
+.program-shortcut { gap: calc(12 * var(--unit)); }
+.program-shortcut .reference-photo { flex: 0 0 calc(81 * var(--unit)); }
+.program-shortcut .reference-photo img { object-fit: contain; }
+.program-shortcut span { font-family: Inter, Arial, sans-serif; font-size: calc(25 * var(--unit)); padding-left: calc(18 * var(--unit)); }
+.section-heading > *, .program-copy, .lesson-panel, .guidance-panel, .find-us-panel > div,
+.faq-card > div, .admissions-steps, .enquiry-panel, .day-caption { min-width: 0; }
+.heading-copy { flex-shrink: 0; }
+.section-description { font-family: Inter, Arial, sans-serif; min-width: 0; }
+.section-heading h2 { letter-spacing: -.04em; }
+.wave-card { box-shadow: var(--card-shadow); }
+.difference-copy { padding-inline: calc(38 * var(--unit)); }
+.difference-copy h3 { font-size: calc(39 * var(--unit)); }
+.difference-copy > p:not(.card-kicker), .program-description { font-family: Inter, Arial, sans-serif; }
+.card-kicker { font-family: Inter, Arial, sans-serif; font-size: calc(17 * var(--unit)); }
+.program-copy .card-kicker { font-size: calc(17 * var(--unit)); }
+.program-description { line-height: 1.25; }
+.lesson-panel { padding-inline: calc(57 * var(--unit)); }
+.lesson-panel h3 { font-size: calc(46 * var(--unit)); }
+.lesson-panel p { font-family: Inter, Arial, sans-serif; }
+.day-caption h3 { font-size: calc(31 * var(--unit)); }
+.day-journey::before { display: none; }
+.journey-line { position: absolute; left: 6%; top: calc(-35 * var(--unit)); width: 88%; height: calc(100 * var(--unit)); overflow: visible; color: var(--cyan); }
+.guidance-actions { gap: calc(18 * var(--unit)); }
+.guidance-actions .button { font-family: Inter, Arial, sans-serif; font-size: calc(24 * var(--unit)); }
+.contact-phone { font-family: Inter, Arial, sans-serif; font-size: calc(27 * var(--unit)); }
+.gallery-tile { position: relative; }
+.gallery-caption { position: absolute; inset: auto 0 0; color: white; background: #26352ee8; text-align: left; padding: calc(9 * var(--unit)) calc(23 * var(--unit)); font: 500 calc(23 * var(--unit))/1.2 Inter, Arial, sans-serif; }
+.admissions-section .section-heading { display: block; }
+.admissions-section .section-description { padding: 0; border: 0; margin-top: calc(12 * var(--unit)); }
+.admissions-section .heading-decoration { position: absolute; right: 0; bottom: 0; }
+.admissions-steps h3 { font-size: calc(48 * var(--unit)); }
+.admissions-steps h4 { font-size: calc(35 * var(--unit)); }
+.admissions-steps li p { font-family: Inter, Arial, sans-serif; line-height: 1.45; max-width: 32ch; }
+.admissions-steps .line-note { white-space: normal; }
+.form-field input, .form-field select, .form-field textarea { border-color: #9cb6d4; }
+.phone-input { border-color: #9cb6d4; }
+.phone-input:focus-within { outline: 3px solid var(--blue); outline-offset: 3px; }
+.phone-input input:focus-visible { outline: 0; }
+.enquiry-tabs button { flex: 1; padding-inline: calc(16 * var(--unit)); }
+.section-callout p, .care-item p, .faq-card p { font-family: Inter, Arial, sans-serif; }
+.school-topbar { font-family: Inter, Arial, sans-serif; }
+.school-topbar a { font-size: calc(20 * var(--unit)); }
+.desktop-nav { font-family: Inter, Arial, sans-serif; }
+.header-contact .button { font-family: Inter, Arial, sans-serif; font-size: calc(18 * var(--unit)); }
+.button:hover { transform: none; }
+.photo-label { min-width: calc(300 * var(--unit)); min-height: calc(57 * var(--unit)); bottom: 0; text-align: center; }
+.school-section .section-callout p, .care-item p { font-family: Poppins, Arial, sans-serif; font-weight: 400; }
+.gallery-tile { margin: 0; }
+/* The supplied crops already contain their approved gradient captions.
+   Keep an accessible HTML equivalent without drawing a second dark band. */
+.gallery-caption { position: absolute !important; width: 1px; height: 1px; padding: 0 !important; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+
+@media (min-width: 1001px) {
+  .hero-copy { min-height: calc(598 * var(--unit)); padding-bottom: calc(31 * var(--unit)); }
+  .hero-copy h1 { font-size: calc(73 * var(--unit)); }
+  .hero-main { grid-template-columns: 38.15% 61.85%; }
+  .hero-actions { gap: calc(21 * var(--unit)); }
+  .hero-actions .button { padding-inline: calc(24 * var(--unit)); }
+  .program-strip { padding-top: calc(40 * var(--unit)); padding-bottom: calc(52 * var(--unit)); }
+  .programs-section .section-heading { gap: calc(35 * var(--unit)); margin-bottom: calc(18 * var(--unit)); }
+  .programs-section .section-description { font-size: calc(21 * var(--unit)); padding-left: calc(36 * var(--unit)); }
+  .program-copy h3 { font-size: calc(50 * var(--unit)); }
+  .care-items { gap: calc(23 * var(--unit)); }
+  .care-item h3 { font-family: Inter, Arial, sans-serif; }
+  .life-section .section-description, .campus-section .section-description { font-size: calc(21 * var(--unit)); padding-left: calc(35 * var(--unit)); }
+  .life-section .heading-decoration, .campus-section .heading-decoration { gap: calc(14 * var(--unit)); }
+  .life-section .sprout, .campus-section .sprout { width: calc(100 * var(--unit)); }
+  .program-strip-title .line-note { font-size: calc(15 * var(--unit)); }
+  .section-callout { min-height: calc(84 * var(--unit)); padding-block: calc(15 * var(--unit)); }
+  .difference-section .section-heading { margin-bottom: calc(20 * var(--unit)); }
+  .difference-copy { padding-bottom: calc(12 * var(--unit)); }
+  .philosophy-section .section-heading { margin-bottom: calc(13 * var(--unit)); }
+  .program-copy { padding-bottom: calc(14 * var(--unit)); }
+  .program-tagline { font-size: calc(24 * var(--unit)); }
+  .life-section .section-heading { margin-bottom: calc(57 * var(--unit)); }
+  .campus-section .section-heading { margin-bottom: calc(24 * var(--unit)); }
+  .everyday-care { padding-bottom: calc(24 * var(--unit)); }
+  .gallery-section .section-heading { margin-bottom: calc(12 * var(--unit)); }
+  .gallery-filters { margin-bottom: calc(12 * var(--unit)); }
+  .contact-section .section-heading { margin-bottom: calc(20 * var(--unit)); }
+  .faq-card { padding: calc(18 * var(--unit)) calc(20 * var(--unit)); gap: calc(16 * var(--unit)); }
+  .faq-card h3 { font-size: calc(28 * var(--unit)); }
+  .faq-card p { font-size: calc(21 * var(--unit)); }
+  .contact-bottom { margin-top: calc(25 * var(--unit)); }
+  .contact-section { padding-bottom: calc(24 * var(--unit)); }
+  .programs-section { padding-top: calc(24 * var(--unit)); }
+  .programs-grid { margin-bottom: calc(17 * var(--unit)); }
+  .campus-grid { margin-bottom: calc(11 * var(--unit)); }
+  .gallery-section { padding-top: calc(10 * var(--unit)); }
+  .admissions-section .section-heading { margin-bottom: calc(14 * var(--unit)); }
+  .admissions-steps { padding-block: calc(16 * var(--unit)); }
+  .admissions-steps h3 { margin-bottom: calc(30 * var(--unit)); }
+  .admissions-steps li { padding-bottom: calc(42 * var(--unit)); }
+  .admissions-steps li:last-child { padding-bottom: 0; }
+  .admissions-steps ol { margin-bottom: calc(40 * var(--unit)); }
+  .admissions-steps li p { max-width: none; font-size: calc(22 * var(--unit)); line-height: 1.35; }
+  .enquiry-panel .form-field { margin-bottom: calc(6 * var(--unit)); }
+  .enquiry-panel textarea { min-height: calc(70 * var(--unit)); }
+  .enquiry-panel { padding-block: calc(16 * var(--unit)); }
+  .enquiry-panel h3 { font-size: calc(43 * var(--unit)); }
+  .contact-section { padding-bottom: calc(19 * var(--unit)); }
+}
+@media (max-width: 1000px) {
+  .hero-collage { height: calc(548 * var(--unit)); width: calc(100% - 80 * var(--unit)); align-self: center; }
+  .hero-copy { padding: calc(20 * var(--unit)) calc(64 * var(--unit)) calc(28 * var(--unit)); }
+  .hero-description { font-size: calc(31 * var(--unit)); }
+  .hero-actions .button { font-size: calc(26 * var(--unit)); }
+  .photo-label { font-size: calc(24 * var(--unit)); }
+  .photo-label { min-width: calc(340 * var(--unit)); }
+  .program-strip-title .line-note { font-size: calc(28 * var(--unit)); }
+  .program-shortcut .reference-photo { flex-basis: calc(120 * var(--unit)); }
+  .program-shortcut span { font-size: calc(33 * var(--unit)); }
+  .difference-copy { padding: calc(8 * var(--unit)) calc(34 * var(--unit)) calc(16 * var(--unit)); }
+  .difference-copy h3 { font-size: calc(41 * var(--unit)); }
+  .lesson-panel h3 { font-size: calc(57 * var(--unit)); }
+  .program-copy .card-kicker { font-size: calc(24 * var(--unit)); }
+  .journey-line { display: none; }
+  .day-caption h3 { font-size: calc(38 * var(--unit)); }
+  .gallery-caption { font-size: calc(28 * var(--unit)); padding: calc(12 * var(--unit)) calc(20 * var(--unit)); }
+  .guidance-actions .button { font-size: calc(30 * var(--unit)); }
+  .contact-phone { font-size: calc(41 * var(--unit)); }
+  .school-topbar a { font-size: calc(23 * var(--unit)); }
+  .header-contact .button { font-size: calc(23 * var(--unit)); }
+  .day-caption .line-note { white-space: normal; }
+  .callout-light { gap: calc(20 * var(--unit)); }
+  .callout-light p { font-size: calc(21 * var(--unit)); white-space: normal; }
+  .callout-light .button { font-size: calc(22 * var(--unit)); padding-inline: calc(23 * var(--unit)); flex-shrink: 0; }
+  .find-us-panel p { white-space: normal; }
+}
+
+@media (min-width: 601px) and (max-width: 1000px) {
+  .school-section { padding-top: calc(20 * var(--unit)); }
+  .hero-copy { padding-top: calc(12 * var(--unit)); padding-bottom: calc(15 * var(--unit)); }
+  .program-strip { padding-top: calc(28 * var(--unit)); padding-bottom: calc(20 * var(--unit)); }
+  .program-strip-title { margin-bottom: calc(20 * var(--unit)); }
+  .section-callout { padding-block: calc(9 * var(--unit)) calc(10 * var(--unit)); gap: calc(7 * var(--unit)); }
+  .section-callout > p, .programs-section .section-callout > p, .life-section .section-callout > p { font-size: calc(27 * var(--unit)); }
+  .section-callout .button { font-size: calc(26 * var(--unit)); padding-block: calc(6 * var(--unit)); }
+  .difference-grid { gap: calc(18 * var(--unit)); }
+  .difference-section .section-heading { margin-bottom: calc(14 * var(--unit)); }
+  .philosophy-section { padding-top: calc(40 * var(--unit)); }
+  .section-end-link { margin-top: calc(30 * var(--unit)); padding-bottom: calc(20 * var(--unit)); }
+  .programs-section .section-heading { margin-bottom: calc(24 * var(--unit)); }
+  .life-section .section-heading { margin-bottom: calc(52 * var(--unit)); }
+  .campus-section .section-heading { margin-bottom: calc(12 * var(--unit)); }
+  .gallery-section { padding-top: calc(36 * var(--unit)); }
+  .gallery-section .callout-light { padding-block: calc(31 * var(--unit)) calc(47 * var(--unit)); }
+  .gallery-section .callout-light p { font-size: calc(21 * var(--unit)); }
+  .gallery-section .callout-light .button { font-size: calc(22 * var(--unit)); }
+  .contact-section .section-heading { margin-bottom: calc(24 * var(--unit)); }
+  .contact-bottom { margin-top: calc(20 * var(--unit)); }
+  .contact-section { padding-bottom: calc(32 * var(--unit)); }
+  .difference-section .section-description { font-size: calc(24 * var(--unit)); }
+  .difference-section .section-heading { margin-bottom: calc(24 * var(--unit)); }
+  .difference-copy { padding-block: calc(5 * var(--unit)) calc(10 * var(--unit)); }
+  .difference-copy .card-kicker { margin-bottom: 0; }
+  .difference-copy .number-badge { width: calc(35 * var(--unit)); height: calc(35 * var(--unit)); font-size: calc(22 * var(--unit)); }
+  .difference-copy > p:not(.card-kicker) { font-size: calc(21 * var(--unit)); }
+  .difference-copy .text-link { font-family: Inter, Arial, sans-serif; font-size: calc(21 * var(--unit)); }
+  .program-copy { padding-bottom: calc(12 * var(--unit)); }
+  .program-copy .card-kicker { font-size: calc(22 * var(--unit)); padding-top: calc(8 * var(--unit)); }
+  .program-copy .number-badge { width: calc(42 * var(--unit)); height: calc(42 * var(--unit)); }
+  .program-tagline { font-size: calc(27 * var(--unit)); }
+  .program-description { font-size: calc(24 * var(--unit)); margin-bottom: calc(8 * var(--unit)); }
+  .program-copy .text-link { font-family: Inter, Arial, sans-serif; font-size: calc(23 * var(--unit)); }
+  .faq-card { padding: calc(20 * var(--unit)); gap: calc(16 * var(--unit)); }
+  .faq-card h3 { font-size: calc(30 * var(--unit)); }
+  .faq-card p { font-size: calc(24 * var(--unit)); }
+  .admissions-steps li { padding-bottom: calc(30 * var(--unit)); }
+  .admissions-steps ol { margin-bottom: calc(25 * var(--unit)); }
+  .admissions-section .section-heading { margin-bottom: calc(24 * var(--unit)); }
+  .admissions-grid { gap: calc(25 * var(--unit)); }
+  .admissions-steps h3 { font-size: calc(45 * var(--unit)); }
+  .admissions-steps h4 { font-size: calc(38 * var(--unit)); }
+  .admissions-steps li p { font-size: calc(22 * var(--unit)); }
+  .enquiry-panel { padding-bottom: calc(24 * var(--unit)); }
+  .enquiry-panel h3 { font-size: calc(46 * var(--unit)); }
+  .enquiry-tabs button { font-size: calc(23 * var(--unit)); }
+  .form-field { margin-bottom: calc(10 * var(--unit)); }
+  .form-field textarea { min-height: calc(90 * var(--unit)); }
+  .enquiry-submit { font-size: calc(28 * var(--unit)); }
+  .form-note { font-size: calc(20 * var(--unit)); }
+  .admissions-steps li { padding-bottom: calc(20 * var(--unit)); }
+  .admissions-steps li:last-child { padding-bottom: 0; }
+  .admissions-steps h3 { margin-bottom: calc(18 * var(--unit)); }
+  .admissions-steps ol { margin-bottom: calc(15 * var(--unit)); }
+  .admissions-grid { margin-bottom: calc(20 * var(--unit)); }
+  .admission-footnote { padding-bottom: calc(20 * var(--unit)); }
+  .admissions-steps li p { max-width: none; }
+  .difference-section .section-heading { margin-bottom: calc(14 * var(--unit)); }
+  .day-caption .line-note { font-size: calc(22 * var(--unit)); }
+  .campus-section .section-heading h2 { max-width: calc(650 * var(--unit)); }
+  .gallery-section .section-description { font-size: calc(19 * var(--unit)); max-width: 59%; padding-left: calc(22 * var(--unit)); }
+  .find-us-panel p { font-family: Inter, Arial, sans-serif; font-size: calc(28 * var(--unit)); }
+}
+
+/* Real phone widths: preserve the portrait composition with readable controls.
+   These sections grow vertically instead of scaling all text below 12px. */
+@media (max-width: 600px) {
+  .school-topbar { font-size: 7px; min-height: 23px; padding-inline: 10px; }
+  .school-topbar a { font-size: 9px; }
+  .header-inner { height: 64px; min-height: 64px; gap: 10px; }
+  .school-logo { width: 90px; height: 49px; }
+  .header-contact { padding-left: 10px; }
+  .header-contact .button { font-size: 10px; min-height: 36px; padding: 6px 8px; }
+  .header-contact .button svg { width: 19px; height: 19px; }
+  .menu-toggle { min-width: 36px; padding: 4px; }
+  .hero-copy { padding-top: 22px; padding-bottom: 22px; }
+  .hero-eyebrow { font-family: Inter, Arial, sans-serif; font-size: 8px; letter-spacing: .12em; gap: 9px; }
+  .hero-copy h1 { font-size: clamp(28px,8.2vw,49px); letter-spacing: -.045em; margin-bottom: 12px; }
+  .hero-description { font-size: 14px; line-height: 1.4; margin-bottom: 18px; }
+  .hero-actions { gap: 10px; margin-bottom: 16px; }
+  .hero-actions .button { font-size: 11px; min-height: 38px; padding: 8px 10px; }
+  .hero-actions .button-outline { padding-inline: 10px; }
+  .hero-copy .line-note { font-size: 11px; }
+  .hero-confetti { right: 22px; bottom: 20px; }
+  .photo-label { font-size: max(10px,calc(24 * var(--unit))); padding: 5px 9px; bottom: 1px; }
+  .program-strip-title h2 { font-size: clamp(17px,5.3vw,30px); letter-spacing: -.04em; }
+  .program-strip-title .line-note { font-size: 11px; }
+  .program-shortcut { min-height: 62px; }
+  .program-shortcut span { font-size: 13px; padding-left: 9px; }
+  .program-shortcut .reference-photo { flex-basis: 40px; }
+  .school-section { padding-top: 28px; }
+  .section-heading, .difference-section .section-heading, .philosophy-section .section-heading,
+  .programs-section .section-heading, .life-section .section-heading, .campus-section .section-heading,
+  .gallery-section .section-heading, .admissions-section .section-heading, .contact-section .section-heading { margin: 0 22px 22px; }
+  .eyebrow, .section-heading .eyebrow, .heading-stacked .eyebrow { font-size: 10px; letter-spacing: .14em; margin-bottom: 10px; }
+  .section-heading h2, .difference-section .section-heading h2, .heading-stacked h2,
+  .programs-section .section-heading h2, .life-section .section-heading h2,
+  .campus-section .section-heading h2, .gallery-section h2, .admissions-section h2,
+  .contact-section .section-heading h2 { font-size: clamp(24px,6.6vw,37px); white-space: normal; margin-right: 0; line-height: 1.1; }
+  .section-description, .difference-section .section-description, .heading-stacked .section-description,
+  .programs-section .section-description, .life-section .section-description,
+  .campus-section .section-description, .gallery-section .section-description,
+  .admissions-section .section-description, .contact-section .section-description { font-size: 13px; line-height: 1.4; margin-top: 10px; white-space: normal; }
+  .heading-decoration { bottom: 4px; }
+  .difference-section .section-description { max-width: 82%; }
+  .difference-grid { margin-inline: 18px; gap: 16px; margin-bottom: 22px; }
+  .difference-copy { padding: 10px 14px 12px; }
+  .difference-copy h3 { font-size: 21px; margin-bottom: 7px; }
+  .difference-copy > p:not(.card-kicker) { font-size: 13px; line-height: 1.4; margin-bottom: 4px; }
+  .difference-copy .card-kicker { font-size: 8px; letter-spacing: .1em; margin-bottom: 7px; }
+  .text-link { min-height: 32px; font-size: 12px; }
+  .section-callout { padding: 14px 16px; gap: 10px; }
+  .section-callout > p, .programs-section .section-callout > p, .life-section .section-callout > p { font-size: 14px; line-height: 1.4; }
+  .section-callout .button { font-size: 13px; min-height: 38px; }
+  .philosophy-grid { padding-inline: 12px; gap: 14px; }
+  .lesson-panel { padding: 20px; margin: 0; border-radius: 20px; }
+  .lesson-panel h3 { font-size: 24px; margin-bottom: 18px; }
+  .lesson-panel h4 { font-size: 22px; margin-bottom: 6px; }
+  .lesson-panel li { gap: 15px; }
+  .lesson-panel p { font-size: 14px; }
+  .lesson-panel .number-badge { width: 37px; height: 37px; font-size: 19px; }
+  .lesson-panel li > div { padding-bottom: 15px; }
+  .lesson-panel li + li { margin-top: 15px; }
+  .section-end-link { margin-top: 24px; padding-bottom: 20px; }
+  .programs-grid { margin-inline: 12px; gap: 14px; }
+  .program-copy { padding: 8px 10px 9px 12px; }
+  .program-copy .card-kicker { font-size: 9px; margin-bottom: 7px; }
+  .program-copy h3 { font-size: 25px; margin-bottom: 5px; }
+  .program-tagline, .program-card:last-child .program-tagline { font-size: 12px; white-space: normal; }
+  .program-description { font-size: 12px; line-height: 1.4; margin-bottom: 3px; }
+  .program-copy .text-link { min-height: 30px; }
+  .life-section .section-heading { margin-bottom: 35px; }
+  .life-section .section-description { max-width: 62%; }
+  .sprout { width: 45px; }
+  .day-journey { padding-inline: 18px; padding-bottom: 22px; gap: 28px; }
+  .day-moment, .day-moment:nth-child(even) { grid-template-columns: 51% 1fr; gap: 14px; }
+  .day-caption h3 { font-size: 16px; white-space: normal; }
+  .day-caption .line-note { font-size: 11px; line-height: 1.4; }
+  .campus-section .section-description { max-width: 64%; }
+  .everyday-care { padding: 18px; }
+  .everyday-care .eyebrow { font-size: 12px; }
+  .care-items { padding: 0; }
+  .care-item, .care-item + .care-item { padding: 12px 8px; }
+  .care-item h3 { font-size: 13px; }
+  .care-item p { font-size: 12px; line-height: 1.4; }
+  .care-items .button { font-size: 13px; min-height: 38px; margin-top: 14px; }
+  .gallery-section h2 { margin-bottom: 0; }
+  .gallery-section .section-description { max-width: none; padding-left: 0; border: 0; }
+  .gallery-view { position: static; font-size: 12px; margin-top: 10px; }
+  .gallery-filters { margin-inline: 16px; gap: 6px; }
+  .gallery-filters button { font-size: 10px; min-height: 34px; padding: 6px 9px; }
+  .gallery-grid { margin-inline: 10px; gap: 10px; margin-bottom: 20px; }
+  .gallery-caption { font-size: 11px; padding: 7px 8px; }
+  .callout-light { gap: 10px; }
+  .callout-light p { white-space: normal; }
+  .admissions-section .section-description { max-width: none; }
+  .admissions-section .heading-decoration { display: none; }
+  .admissions-grid { margin-inline: 16px; gap: 26px; }
+  .admissions-steps h3 { font-size: 26px; margin-bottom: 24px; }
+  .admissions-steps h4 { font-size: 19px; margin-bottom: 6px; }
+  .admissions-steps li p { font-size: 13px; }
+  .admissions-steps li { padding-bottom: 26px; gap: 16px; }
+  .admissions-steps ol { margin-left: 0; margin-bottom: 22px; }
+  .step-number { width: 36px; height: 36px; font-size: 19px; }
+  .admissions-steps li:not(:last-child)::before { left: 17px; top: 36px; width: 2px; }
+  .admissions-steps .line-note { font-size: 12px; margin-left: 0; }
+  .enquiry-panel { padding: 20px 16px; border-radius: 18px; }
+  .enquiry-panel h3 { font-size: 26px; margin-bottom: 18px; }
+  .enquiry-tabs { margin-bottom: 20px; }
+  .enquiry-tabs button { font-size: 11px; padding: 8px; min-height: 38px; }
+  .form-field label { font-size: 12px; }
+  .form-field { margin-bottom: 16px; }
+  .admission-footnote { margin-inline: 18px; padding-block: 16px; }
+  .admission-footnote p { font-size: 11px; max-width: 65%; line-height: 1.4; }
+  .faq-grid { gap: 10px; }
+  .faq-card { padding: 13px 10px; gap: 8px; border-radius: 12px; }
+  .faq-card h3 { font-size: 14px; line-height: 1.2; }
+  .faq-card p { font-size: 12px; line-height: 1.4; }
+  .faq-card .number-badge { width: 24px; height: 24px; font-size: 15px; }
+  .contact-grid { margin-inline: 12px; gap: 20px; }
+  .guidance-panel { padding: 18px 16px; }
+  .guidance-panel h3 { font-size: 24px; }
+  .guidance-panel > p { font-family: Inter, Arial, sans-serif; font-size: 14px; line-height: 1.4; }
+  .guidance-actions .button { font-size: 12px; gap: 8px; padding-right: 12px; }
+  .contact-phone { font-size: 15px; padding-left: 10px; }
+  .find-us-panel { padding: 14px; grid-template-columns: 43% 1fr; }
+  .find-us-panel h3 { font-size: 25px; }
+  .find-us-panel p { font-family: Inter, Arial, sans-serif; font-size: 12px; }
+  .find-us-panel .button { font-family: Inter, Arial, sans-serif; font-size: 12px; padding: 8px; min-height: 36px; }
+  .contact-bottom { margin: 22px 18px 0; }
+}
+@media (max-width: 360px) {
+  .header-inner { padding-inline: 10px; gap: 6px; }
+  .hero-actions { gap: 7px; }
+  .hero-actions .button { font-size: 10px; padding-inline: 8px; }
+  .hero-actions .button svg { width: 18px; }
+  .program-shortcut { padding-inline: 9px; gap: 9px; }
+  .program-shortcut span { font-size: 11px; }
+  .guidance-actions { gap: 7px; }
+  .contact-phone { font-size: 12px; padding-left: 7px; }
+  .guidance-actions .button { font-size: 11px; }
+  .faq-card { flex-direction: column; }
+}
+
+/* Lighter copy, with the same grids, image frames and visual hierarchy. */
+.program-card { min-height: calc(288 * var(--unit)); }
+.program-copy { display: flex; flex-direction: column; justify-content: center; }
+.program-copy .text-link { align-self: flex-start; margin-top: calc(8 * var(--unit)); }
+.difference-copy .text-link { margin-top: 4px; }
+.school-address { display: flex; align-items: flex-start; gap: 8px; font-family: Inter, Arial, sans-serif; font-size: clamp(12px,1vw,18px); line-height: 1.45; font-style: normal; margin: 10px 0 14px; }
+.school-address svg { width: 18px; height: 18px; flex: 0 0 18px; margin-top: 2px; color: var(--blue); }
+@media (max-width: 1000px) {
+  .program-card { min-height: calc(295 * var(--unit)); }
+  .school-section .section-heading .heading-decoration { top: 0; bottom: auto; padding-bottom: 0; align-items: center; }
+  .school-section .section-heading .sprout { width: 28px; height: 24px; }
+  .gallery-view { position: static; display: inline-flex; margin-top: 12px; }
+}
+@media (max-width: 600px) {
+  .program-card { min-height: 167px; }
+}

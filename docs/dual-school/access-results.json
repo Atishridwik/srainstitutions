@@ -1,0 +1,9 @@
+{
+  "ownerLogin": true,
+  "waitlistDeniesAccess": true,
+  "approvalGrantsSchool": true,
+  "crossSchoolAndRoleEscalationDenied": true,
+  "internationalPersistenceAndIsolation": true,
+  "littlebudsPersistenceAndIsolation": true,
+  "suspensionImmediate": true
+}

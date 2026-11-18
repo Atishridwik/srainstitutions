@@ -1,0 +1,215 @@
+[
+  {
+    "domain": "sralittlebuds.srainstitutions.in",
+    "config": {
+      "configuredBy": null,
+      "nameservers": [
+        "ns20.domaincontrol.com",
+        "ns19.domaincontrol.com"
+      ],
+      "serviceType": "external",
+      "cnames": [],
+      "aValues": [
+        "3.33.251.168",
+        "15.197.225.128"
+      ],
+      "conflicts": [],
+      "acceptedChallenges": [],
+      "recommendedIPv4": [
+        {
+          "rank": 1,
+          "value": [
+            "216.198.79.1",
+            "64.29.17.1"
+          ]
+        },
+        {
+          "rank": 2,
+          "value": [
+            "76.76.21.21"
+          ]
+        }
+      ],
+      "recommendedCNAME": [
+        {
+          "rank": 1,
+          "value": "dc09bf0632712211.vercel-dns-017.com."
+        },
+        {
+          "rank": 2,
+          "value": "cname.vercel-dns.com."
+        }
+      ],
+      "ipStatus": null,
+      "misconfigured": true
+    }
+  },
+  {
+    "domain": "srainternational.srainstitutions.in",
+    "config": {
+      "configuredBy": null,
+      "nameservers": [
+        "ns20.domaincontrol.com",
+        "ns19.domaincontrol.com"
+      ],
+      "serviceType": "external",
+      "cnames": [],
+      "aValues": [],
+      "conflicts": [],
+      "acceptedChallenges": [],
+      "recommendedIPv4": [
+        {
+          "rank": 1,
+          "value": [
+            "216.198.79.1",
+            "64.29.17.1"
+          ]
+        },
+        {
+          "rank": 2,
+          "value": [
+            "76.76.21.21"
+          ]
+        }
+      ],
+      "recommendedCNAME": [
+        {
+          "rank": 1,
+          "value": "dc09bf0632712211.vercel-dns-017.com."
+        },
+        {
+          "rank": 2,
+          "value": "cname.vercel-dns.com."
+        }
+      ],
+      "ipStatus": null,
+      "misconfigured": true
+    }
+  },
+  {
+    "domain": "admin.sralittlebuds.srainstitutions.in",
+    "config": {
+      "configuredBy": null,
+      "nameservers": [
+        "ns20.domaincontrol.com",
+        "ns19.domaincontrol.com"
+      ],
+      "serviceType": "external",
+      "cnames": [],
+      "aValues": [],
+      "conflicts": [],
+      "acceptedChallenges": [],
+      "recommendedIPv4": [
+        {
+          "rank": 1,
+          "value": [
+            "216.198.79.1",
+            "64.29.17.1"
+          ]
+        },
+        {
+          "rank": 2,
+          "value": [
+            "76.76.21.21"
+          ]
+        }
+      ],
+      "recommendedCNAME": [
+        {
+          "rank": 1,
+          "value": "dc09bf0632712211.vercel-dns-017.com."
+        },
+        {
+          "rank": 2,
+          "value": "cname.vercel-dns.com."
+        }
+      ],
+      "ipStatus": null,
+      "misconfigured": true
+    }
+  },
+  {
+    "domain": "admin.srainternational.srainstitutions.in",
+    "config": {
+      "configuredBy": null,
+      "nameservers": [
+        "ns19.domaincontrol.com",
+        "ns20.domaincontrol.com"
+      ],
+      "serviceType": "external",
+      "cnames": [],
+      "aValues": [],
+      "conflicts": [],
+      "acceptedChallenges": [],
+      "recommendedIPv4": [
+        {
+          "rank": 1,
+          "value": [
+            "216.198.79.1",
+            "64.29.17.1"
+          ]
+        },
+        {
+          "rank": 2,
+          "value": [
+            "76.76.21.21"
+          ]
+        }
+      ],
+      "recommendedCNAME": [
+        {
+          "rank": 1,
+          "value": "dc09bf0632712211.vercel-dns-017.com."
+        },
+        {
+          "rank": 2,
+          "value": "cname.vercel-dns.com."
+        }
+      ],
+      "ipStatus": null,
+      "misconfigured": true
+    }
+  },
+  {
+    "domain": "superadmin.srainstitutions.in",
+    "config": {
+      "configuredBy": null,
+      "nameservers": [
+        "ns19.domaincontrol.com",
+        "ns20.domaincontrol.com"
+      ],
+      "serviceType": "external",
+      "cnames": [],
+      "aValues": [],
+      "conflicts": [],
+      "acceptedChallenges": [],
+      "recommendedIPv4": [
+        {
+          "rank": 1,
+          "value": [
+            "216.198.79.1",
+            "64.29.17.1"
+          ]
+        },
+        {
+          "rank": 2,
+          "value": [
+            "76.76.21.21"
+          ]
+        }
+      ],
+      "recommendedCNAME": [
+        {
+          "rank": 1,
+          "value": "dc09bf0632712211.vercel-dns-017.com."
+        },
+        {
+          "rank": 2,
+          "value": "cname.vercel-dns.com."
+        }
+      ],
+      "ipStatus": null,
+      "misconfigured": true
+    }
+  }
+]

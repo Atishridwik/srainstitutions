@@ -1,0 +1,13 @@
+{
+  "name": "sra-web",
+  "id": "prj_F28mG1QoRJSdDxzIuFNLrBrGHUns",
+  "rootDirectory": "apps/portal",
+  "repository": "https://github.com/Atishridwik/sra",
+  "domains": [
+    "sralittlebuds.srainstitutions.in",
+    "srainternational.srainstitutions.in",
+    "admin.sralittlebuds.srainstitutions.in",
+    "admin.srainternational.srainstitutions.in",
+    "superadmin.srainstitutions.in"
+  ]
+}

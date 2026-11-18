@@ -8,22 +8,49 @@
   "type": "module",
   "scripts": {
     "dev": "turbo dev",
-    "build": "turbo build",
-    "check-types": "turbo check-types",
-    "dev:web": "turbo -F web dev"
+    "dev:web": "npm run dev --workspace web",
+    "dev:admin": "npm run dev --workspace admin",
+    "build": "npm run build --workspace portal",
+    "typecheck": "tsc --noEmit -p apps/web && tsc --noEmit -p apps/admin && tsc --noEmit -p apps/littlebuds && tsc --noEmit -p convex && tsc --noEmit -p apps/portal",
+    "lint": "eslint apps/portal/src apps/web/src apps/admin/src apps/littlebuds/src packages/platform/src convex --ignore-pattern \"convex/_generated/**\"",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "db:migrate": "tsx scripts/database.ts migrate",
+    "db:admin": "tsx scripts/database.ts admin",
+    "db:seed": "tsx scripts/database.ts seed",
+    "convex:push": "convex dev --once --typecheck enable",
+    "dev:littlebuds": "npm run dev --workspace littlebuds",
+    "dev:portal": "npm run dev --workspace portal"
   },
   "dependencies": {
-    "@convex-dev/better-auth": "^0.11.4",
+    "@aws-sdk/client-s3": "^3.1169.0",
+    "@convex-dev/better-auth": "^0.13.0",
+    "@fontsource/manrope": "^5.3.0",
+    "@fontsource/playfair-display": "^5.3.0",
     "@sra/env": "*",
-    "better-auth": "^1.5.6",
-    "convex": "^1.34.1",
+    "better-auth": "^1.7.25",
+    "better-sqlite3": "^13.2.0",
+    "convex": "^1.50.0",
     "dotenv": "^17.2.2",
+    "kysely": "^0.29.9",
+    "pg": "^8.23.1",
+    "sharp": "^0.35.5",
     "zod": "^4.1.13"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.0",
+    "@playwright/test": "^1.65.0",
     "@sra/config": "*",
+    "@types/better-sqlite3": "^9.6.0",
+    "@types/pg": "^8.23.1",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.4.6",
+    "prettier": "^3.10.1",
+    "tsx": "^4.23.15",
     "turbo": "^2.8.12",
-    "typescript": "^5"
+    "typescript": "^5",
+    "vitest": "^5.1.0",
+    "convex-test": "^0.0.71"
   },
   "packageManager": "npm@10.8.2"
 }

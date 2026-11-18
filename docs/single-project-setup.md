@@ -1,0 +1,71 @@
+# One project, one repository
+
+The 18 November instruction replaces the earlier five-project deployment. The sole Vercel project is **sra-web** (`prj_F28mG1QoRJSdDxzIuFNLrBrGHUns`) in `atishridwiks-projects`. Its existing GitHub connection is **Atishridwik/sra**, production branch `master`. Root directory: `apps/portal`. Install: `npm ci --prefix ../..`. Build: `npm run build`.
+
+| Host | Application |
+|---|---|
+| www.srainstitutions.in / srainstitutions.in | School selection page; apex redirect retained |
+| sralittlebuds.srainstitutions.in | Little Buds public website |
+| srainternational.srainstitutions.in | International public website |
+| admin.sralittlebuds.srainstitutions.in | Little Buds administration |
+| admin.srainternational.srainstitutions.in | International administration |
+| superadmin.srainstitutions.in | Account approvals and school links |
+
+`apps/portal` reuses the original components in `apps/web`, `apps/littlebuds`, and `apps/admin`. These source folders do not require separate hosting projects. Next.js route groups isolate layouts and CSS; a host allowlist selects the internal route tree. Direct access to internal route prefixes is denied, and incoming school/portal headers are overwritten. Convex independently enforces school authorization on every private query and mutation. Host routing is not the authentication boundary.
+
+## Backend and accounts
+
+The supplied Convex deployment, `honorable-ladybug-976`, is connected. Convex labels it **development**; it has not been silently replaced with a different production deployment. `sraInternational` and `sraLittleBuds` hold their respective school records. Better Auth component tables store hashed credentials and sessions; `accountAccess` stores approval and role assignments, and `accessAudit` records changes. Media binaries use Convex file storage.
+
+Create account requires a unique, case-normalized username and a password of at least 12 characters. New accounts remain pending with no private access. Only an approved Super Admin can approve/reject/suspend accounts and choose Super Admin or the administrator of one school. The last active Super Admin cannot be removed. Super Admin credentials work on both school portals, with separate host-only login cookies. School administrators cannot promote themselves.
+
+First owner: `sra_owner`. The generated password is saved only in ignored `.data/superadmin-account.json`, not documentation, Git or deployment assets. Use a password manager for ongoing storage. `scripts/bootstrap-superadmin.mjs` is a one-time provisioning script; normal signup never bootstraps permissions. Better Auth uses an internal `username@accounts.invalid` identifier; this is not an email address collected from the user and cannot receive password-reset email. Email-based account recovery is not configured. TOTP endpoints are available, but the new central role model does not yet mandate MFA for every privileged account.
+
+Both enquiry APIs confirm success only after Convex commits. They enforce validation, consent, idempotency, duplicate detection, mobile and HMAC-protected IP rate limits. `ENQUIRY_GATEWAY_SECRET` must match in the Next.js project and Convex. The browser never receives it. Deployment-backed form requests cannot bypass the gateway by calling the public Convex mutation without this secret.
+
+## Local commands
+
+```powershell
+npm ci
+npm run build
+npm run typecheck
+npm run lint
+npm test
+```
+
+Run each command in a separate terminal for host-routing verification. These all run the **same portal build** on local test ports:
+
+```powershell
+node scripts/school-local.mjs international
+node scripts/school-local.mjs international-admin
+node scripts/school-local.mjs littlebuds
+node scripts/school-local.mjs littlebuds-admin
+node scripts/school-local.mjs superadmin
+node scripts/test-school-access.mjs
+node scripts/test-connected-cms.mjs
+node scripts/verify-unified-hosts.mjs
+```
+
+The scripts use fictional test records. Use a dedicated testing deployment before rerunning them against a site with real admissions data. The original SQLite demo remains available with `node scripts/local.mjs init`; it explicitly sets `DATA_BACKEND=sql` and is separate from connected Convex mode.
+
+## DNS still required at GoDaddy
+
+Vercel reports authoritative nameservers `ns19.domaincontrol.com` / `ns20.domaincontrol.com`. Attaching a hostname in Vercel does not change those external DNS records. The following values were returned by Vercel for the actual project, not guessed:
+
+| Type | Host/name in the srainstitutions.in zone | Target |
+|---|---|---|
+| CNAME | sralittlebuds | dc09bf0632712211.vercel-dns-017.com |
+| CNAME | srainternational | dc09bf0632712211.vercel-dns-017.com |
+| CNAME | admin.sralittlebuds | dc09bf0632712211.vercel-dns-017.com |
+| CNAME | admin.srainternational | dc09bf0632712211.vercel-dns-017.com |
+| CNAME | superadmin | dc09bf0632712211.vercel-dns-017.com |
+
+Replace conflicting records for those exact hostnames only. Preserve unrelated apex/www, email, TXT and MX records. Recheck with `node scripts/school-hosting.mjs domains`; HTTPS on each hostname must be verified after propagation. Each nested admin name needs its own valid certificate; an apex wildcard is not assumed to cover it.
+
+## Deploy and roll back
+
+`node scripts/school-hosting.mjs prepare` updates **only sra-web**. `dry` checks excluded files. `deploy` stages one production build without moving domains; `status` checks its actual build result; `promote` assigns the tested ready build. These commands use the existing authenticated Vercel CLI, not credentials committed to source. Keep development/preview origins explicitly restricted in Convex. Never enable `ALLOW_LOCAL_ROUTING` in Vercel.
+
+The pre-consolidation production URL and project settings are retained privately in `.data/previous-sra-web.json`. To roll back, promote a known ready previous deployment with Vercel and restore its compatible project configuration. Do not run old five-project scripts. Historical JSON files/screenshots in `docs/dual-school` referring to deleted projects are historical evidence only; `hosting-projects.json` and `deployment-status.json` describe the current target.
+
+Public indexing remains disabled pending contact verification and launch review. International phone, WhatsApp, email and map links remain withheld until verified. This integration does not remove the documented content, visual and broader workflow limitations in `known-limitations.md`.

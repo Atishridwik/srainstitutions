@@ -1,0 +1,7 @@
+import fs from'node:fs/promises';
+import{execFileSync}from'node:child_process';
+const files=execFileSync('git',['ls-files','--cached','--others','--exclude-standard','-z'],{encoding:'utf8'}).split('\0').filter(Boolean);const secrets=[];
+for(const file of ['.data/convex-gateway.env','.data/convex-auth.env']){try{const body=await fs.readFile(file,'utf8');for(const line of body.split(/\r?\n/)){const value=line.slice(line.indexOf('=')+1);if(value.length>20)secrets.push(value)}}catch{}}
+for(const file of ['.data/superadmin-account.json','.data/local-config.json']){try{const data=JSON.parse(await fs.readFile(file,'utf8'));for(const key of ['password','secret'])if(data[key])secrets.push(data[key])}catch{}}
+const findings=[];for(const file of files){if(/(^|\/)\.env(?:\.|$)/.test(file)&&!file.endsWith('.env.example')){findings.push(file+' environment file tracked');continue}if(!/\.(?:ts|tsx|js|mjs|json|md|yml|yaml|txt|toml|css)$/.test(file))continue;let source;try{source=await fs.readFile(file,'utf8')}catch{continue}if(secrets.some(secret=>source.includes(secret)))findings.push(file+' contains a generated private credential');if(/-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----/.test(source))findings.push(file+' contains a private key');}
+if(findings.length){console.error(findings.join('\n'));process.exit(1)}console.log(`Scanned ${files.length} repository candidates; generated credentials and private environment files are excluded.`);

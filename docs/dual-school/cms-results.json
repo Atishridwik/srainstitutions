@@ -1,0 +1,12 @@
+{
+  "draftAndPreview": true,
+  "publish": true,
+  "restore": true,
+  "crmEditAndNote": true,
+  "followUp": true,
+  "consultation": true,
+  "mediaUpload": true,
+  "littlebudsImagePublication": true,
+  "maliciousUploadRejected": true,
+  "lastSuperAdminProtected": true
+}

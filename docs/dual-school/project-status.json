@@ -1,0 +1,60 @@
+{
+  "name": "sra-web",
+  "id": "prj_F28mG1QoRJSdDxzIuFNLrBrGHUns",
+  "rootDirectory": "apps/portal",
+  "buildCommand": "npm run build",
+  "installCommand": "npm ci --prefix ../..",
+  "git": {
+    "type": "github",
+    "owner": "Atishridwik",
+    "repo": "sra",
+    "productionBranch": "master"
+  },
+  "production": {
+    "id": "dpl_EeC9BEo7mNj855GvPwqh9jDCu8DN",
+    "url": "sra-j3dpz7ncn-atishridwiks-projects.vercel.app",
+    "state": "READY"
+  },
+  "domains": [
+    {
+      "name": "superadmin.srainstitutions.in",
+      "verified": true,
+      "redirect": null
+    },
+    {
+      "name": "admin.srainternational.srainstitutions.in",
+      "verified": true,
+      "redirect": null
+    },
+    {
+      "name": "admin.sralittlebuds.srainstitutions.in",
+      "verified": true,
+      "redirect": null
+    },
+    {
+      "name": "srainternational.srainstitutions.in",
+      "verified": true,
+      "redirect": null
+    },
+    {
+      "name": "sralittlebuds.srainstitutions.in",
+      "verified": true,
+      "redirect": null
+    },
+    {
+      "name": "srainstitutions.in",
+      "verified": true,
+      "redirect": "www.srainstitutions.in"
+    },
+    {
+      "name": "www.srainstitutions.in",
+      "verified": true,
+      "redirect": null
+    },
+    {
+      "name": "sra-web.vercel.app",
+      "verified": true,
+      "redirect": null
+    }
+  ]
+}

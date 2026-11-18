@@ -1,32 +1,19 @@
-import type { MetadataRoute } from 'next'
- 
-export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://srainstitutions.in'
-  
+import { PUBLIC_ORIGIN } from "@sra/platform/content";
+export default function sitemap() {
   return [
-    {
-      url: baseUrl,
-      lastModified: new Date(),
-      changeFrequency: 'weekly',
-      priority: 1,
-    },
-    {
-      url: `${baseUrl}/dashboard`,
-      lastModified: new Date(),
-      changeFrequency: 'weekly',
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/auth/signin`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.5,
-    },
-    {
-      url: `${baseUrl}/auth/signup`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.5,
-    },
-  ]
+    "",
+    "about",
+    "academics",
+    "campus",
+    "student-life",
+    "admissions",
+    "admission-enquiry",
+    "contact",
+    "faq",
+    "privacy-policy",
+  ].map((p) => ({
+    url: `${PUBLIC_ORIGIN}/${p}`,
+    changeFrequency: "monthly" as const,
+    priority: p ? 0.7 : 1,
+  }));
 }

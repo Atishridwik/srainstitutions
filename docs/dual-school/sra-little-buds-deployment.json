@@ -1,0 +1,41 @@
+{
+  "status": "ok",
+  "deployment": {
+    "id": "dpl_34eopB79oNfGi1eM2tsDgtzeQf9M",
+    "url": "https://sra-little-buds-7dxm09fjj-atishridwiks-projects.vercel.app",
+    "productionUrl": null,
+    "inspectorUrl": "https://vercel.com/atishridwiks-projects/sra-little-buds/34eopB79oNfGi1eM2tsDgtzeQf9M",
+    "readyState": "INITIALIZING",
+    "target": "production",
+    "deploymentApiUrl": "https://api.vercel.com/v13/deployments/dpl_34eopB79oNfGi1eM2tsDgtzeQf9M",
+    "buildMachine": {
+      "cores": 2,
+      "memory": 8192,
+      "machine": "basic",
+      "selectionType": "fixed",
+      "selectionSource": "plan-default"
+    },
+    "deploymentProtection": [
+      "vercel_authentication"
+    ]
+  },
+  "message": "Deployment sra-little-buds-7dxm09fjj-atishridwiks-projects.vercel.app ready.",
+  "next": [
+    {
+      "command": "vercel git connect --scope atishridwiks-projects --project sra-little-buds",
+      "when": "Automatically deploy changes on every push"
+    },
+    {
+      "command": "vercel curl https://sra-little-buds-7dxm09fjj-atishridwiks-projects.vercel.app",
+      "when": "Verify deployment, including when Deployment Protection is enabled"
+    },
+    {
+      "command": "vercel inspect sra-little-buds-7dxm09fjj-atishridwiks-projects.vercel.app --scope atishridwiks-projects",
+      "when": "Inspect deployment"
+    },
+    {
+      "command": "vercel deploy --prod --scope atishridwiks-projects",
+      "when": "Promote to production"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "status": "ok",
+  "deployment": {
+    "id": "dpl_BbfHKRkcZ6j2BYmiWioctfqyAEK1",
+    "url": "https://sra-international-admin-4zz4cni7p-atishridwiks-projects.vercel.app",
+    "productionUrl": null,
+    "inspectorUrl": "https://vercel.com/atishridwiks-projects/sra-international-admin/BbfHKRkcZ6j2BYmiWioctfqyAEK1",
+    "readyState": "INITIALIZING",
+    "target": "production",
+    "deploymentApiUrl": "https://api.vercel.com/v13/deployments/dpl_BbfHKRkcZ6j2BYmiWioctfqyAEK1",
+    "buildMachine": {
+      "cores": 2,
+      "memory": 8192,
+      "machine": "basic",
+      "selectionType": "fixed",
+      "selectionSource": "plan-default"
+    },
+    "deploymentProtection": [
+      "vercel_authentication"
+    ]
+  },
+  "message": "Deployment sra-international-admin-4zz4cni7p-atishridwiks-projects.vercel.app ready.",
+  "next": [
+    {
+      "command": "vercel git connect --scope atishridwiks-projects --project sra-international-admin",
+      "when": "Automatically deploy changes on every push"
+    },
+    {
+      "command": "vercel curl https://sra-international-admin-4zz4cni7p-atishridwiks-projects.vercel.app",
+      "when": "Verify deployment, including when Deployment Protection is enabled"
+    },
+    {
+      "command": "vercel inspect sra-international-admin-4zz4cni7p-atishridwiks-projects.vercel.app --scope atishridwiks-projects",
+      "when": "Inspect deployment"
+    },
+    {
+      "command": "vercel deploy --prod --scope atishridwiks-projects",
+      "when": "Promote to production"
+    }
+  ]
+}

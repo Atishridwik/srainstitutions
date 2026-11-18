@@ -1,8 +1,0 @@
-# robots.txt for srainstitutions.in
-User-agent: *
-Allow: /
-Disallow: /api/
-Disallow: /dashboard/
-Disallow: /auth/
-
-Sitemap: https://srainstitutions.in/sitemap.xml

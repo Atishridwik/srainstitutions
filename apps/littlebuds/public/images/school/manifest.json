@@ -1,0 +1,542 @@
+[
+  {
+    "name": "s1-d-489-788-77-91.webp",
+    "source": "desktop-1.png",
+    "crop": [
+      489,
+      788,
+      77,
+      91
+    ]
+  },
+  {
+    "name": "s1-d-778-796-88-77.webp",
+    "source": "desktop-1.png",
+    "crop": [
+      778,
+      796,
+      88,
+      77
+    ]
+  },
+  {
+    "name": "s1-d-1065-802-113-69.webp",
+    "source": "desktop-1.png",
+    "crop": [
+      1065,
+      802,
+      113,
+      69
+    ]
+  },
+  {
+    "name": "s1-d-1367-793-88-83.webp",
+    "source": "desktop-1.png",
+    "crop": [
+      1367,
+      793,
+      88,
+      83
+    ]
+  },
+  {
+    "name": "s1-d-660-132-942-394.webp",
+    "source": "desktop-1.png",
+    "crop": [
+      660,
+      132,
+      942,
+      394
+    ]
+  },
+  {
+    "name": "s1-m-40-632-856-354.webp",
+    "source": "mobile-1.png",
+    "crop": [
+      40,
+      632,
+      856,
+      354
+    ]
+  },
+  {
+    "name": "s1-d-659-537-520-192.webp",
+    "source": "desktop-1.png",
+    "crop": [
+      659,
+      537,
+      520,
+      192
+    ]
+  },
+  {
+    "name": "s1-m-41-998-446-180.webp",
+    "source": "mobile-1.png",
+    "crop": [
+      41,
+      998,
+      446,
+      180
+    ]
+  },
+  {
+    "name": "s1-d-1185-537-416-192.webp",
+    "source": "desktop-1.png",
+    "crop": [
+      1185,
+      537,
+      416,
+      192
+    ]
+  },
+  {
+    "name": "s1-m-497-998-399-180.webp",
+    "source": "mobile-1.png",
+    "crop": [
+      497,
+      998,
+      399,
+      180
+    ]
+  },
+  {
+    "name": "s2-d-61-278-508-313.webp",
+    "source": "desktop-2.png",
+    "crop": [
+      61,
+      278,
+      508,
+      313
+    ]
+  },
+  {
+    "name": "s2-m-56-338-829-241.webp",
+    "source": "mobile-2.png",
+    "crop": [
+      56,
+      338,
+      829,
+      241
+    ]
+  },
+  {
+    "name": "s2-d-585-278-507-313.webp",
+    "source": "desktop-2.png",
+    "crop": [
+      585,
+      278,
+      507,
+      313
+    ]
+  },
+  {
+    "name": "s2-m-57-771-828-226.webp",
+    "source": "mobile-2.png",
+    "crop": [
+      57,
+      771,
+      828,
+      226
+    ]
+  },
+  {
+    "name": "s2-d-1107-278-508-313.webp",
+    "source": "desktop-2.png",
+    "crop": [
+      1107,
+      278,
+      508,
+      313
+    ]
+  },
+  {
+    "name": "s2-m-56-1183-829-199.webp",
+    "source": "mobile-2.png",
+    "crop": [
+      56,
+      1183,
+      829,
+      199
+    ]
+  },
+  {
+    "name": "s3-d-22-306-944-538.webp",
+    "source": "desktop-3.png",
+    "crop": [
+      22,
+      306,
+      944,
+      538
+    ]
+  },
+  {
+    "name": "s3-m-20-398-900-509.webp",
+    "source": "mobile-3.png",
+    "crop": [
+      20,
+      398,
+      900,
+      509
+    ]
+  },
+  {
+    "name": "s4-d-31-247-411-291.webp",
+    "source": "desktop-4.png",
+    "crop": [
+      31,
+      247,
+      411,
+      291
+    ]
+  },
+  {
+    "name": "s4-m-30-310-405-295.webp",
+    "source": "mobile-4.png",
+    "crop": [
+      30,
+      310,
+      405,
+      295
+    ]
+  },
+  {
+    "name": "s4-d-844-247-409-291.webp",
+    "source": "desktop-4.png",
+    "crop": [
+      844,
+      247,
+      409,
+      291
+    ]
+  },
+  {
+    "name": "s4-m-30-632-405-289.webp",
+    "source": "mobile-4.png",
+    "crop": [
+      30,
+      632,
+      405,
+      289
+    ]
+  },
+  {
+    "name": "s4-d-31-559-411-277.webp",
+    "source": "desktop-4.png",
+    "crop": [
+      31,
+      559,
+      411,
+      277
+    ]
+  },
+  {
+    "name": "s4-m-30-945-405-269.webp",
+    "source": "mobile-4.png",
+    "crop": [
+      30,
+      945,
+      405,
+      269
+    ]
+  },
+  {
+    "name": "s4-d-845-559-408-277.webp",
+    "source": "desktop-4.png",
+    "crop": [
+      845,
+      559,
+      408,
+      277
+    ]
+  },
+  {
+    "name": "s4-m-30-1239-405-272.webp",
+    "source": "mobile-4.png",
+    "crop": [
+      30,
+      1239,
+      405,
+      272
+    ]
+  },
+  {
+    "name": "s5-d-30-294-413-426.webp",
+    "source": "desktop-5.png",
+    "crop": [
+      30,
+      294,
+      413,
+      426
+    ]
+  },
+  {
+    "name": "s5-m-51-370-449-273.webp",
+    "source": "mobile-5.png",
+    "crop": [
+      51,
+      370,
+      449,
+      273
+    ]
+  },
+  {
+    "name": "s5-d-452-345-380-379.webp",
+    "source": "desktop-5.png",
+    "crop": [
+      452,
+      345,
+      380,
+      379
+    ]
+  },
+  {
+    "name": "s5-m-51-683-449-270.webp",
+    "source": "mobile-5.png",
+    "crop": [
+      51,
+      683,
+      449,
+      270
+    ]
+  },
+  {
+    "name": "s5-d-847-293-387-420.webp",
+    "source": "desktop-5.png",
+    "crop": [
+      847,
+      293,
+      387,
+      420
+    ]
+  },
+  {
+    "name": "s5-m-50-992-450-237.webp",
+    "source": "mobile-5.png",
+    "crop": [
+      50,
+      992,
+      450,
+      237
+    ]
+  },
+  {
+    "name": "s5-d-1241-324-402-400.webp",
+    "source": "desktop-5.png",
+    "crop": [
+      1241,
+      324,
+      402,
+      400
+    ]
+  },
+  {
+    "name": "s5-m-51-1268-449-257.webp",
+    "source": "mobile-5.png",
+    "crop": [
+      51,
+      1268,
+      449,
+      257
+    ]
+  },
+  {
+    "name": "s6-d-13-249-1004-518.webp",
+    "source": "desktop-6.png",
+    "crop": [
+      13,
+      249,
+      1004,
+      518
+    ]
+  },
+  {
+    "name": "s6-m-20-443-903-449.webp",
+    "source": "mobile-6.png",
+    "crop": [
+      20,
+      443,
+      903,
+      449
+    ]
+  },
+  {
+    "name": "s6-d-1024-249-636-241.webp",
+    "source": "desktop-6.png",
+    "crop": [
+      1024,
+      249,
+      636,
+      241
+    ]
+  },
+  {
+    "name": "s6-m-20-908-443-255.webp",
+    "source": "mobile-6.png",
+    "crop": [
+      20,
+      908,
+      443,
+      255
+    ]
+  },
+  {
+    "name": "s6-d-1024-497-636-270.webp",
+    "source": "desktop-6.png",
+    "crop": [
+      1024,
+      497,
+      636,
+      270
+    ]
+  },
+  {
+    "name": "s6-m-477-908-446-255.webp",
+    "source": "mobile-6.png",
+    "crop": [
+      477,
+      908,
+      446,
+      255
+    ]
+  },
+  {
+    "name": "s7-d-13-273-721-297.webp",
+    "source": "desktop-7.png",
+    "crop": [
+      13,
+      273,
+      721,
+      297
+    ]
+  },
+  {
+    "name": "s7-m-23-454-439-345.webp",
+    "source": "mobile-7.png",
+    "crop": [
+      23,
+      454,
+      439,
+      345
+    ]
+  },
+  {
+    "name": "s7-d-749-272-352-298.webp",
+    "source": "desktop-7.png",
+    "crop": [
+      749,
+      272,
+      352,
+      298
+    ]
+  },
+  {
+    "name": "s7-m-481-454-437-345.webp",
+    "source": "mobile-7.png",
+    "crop": [
+      481,
+      454,
+      437,
+      345
+    ]
+  },
+  {
+    "name": "s7-d-1115-272-544-298.webp",
+    "source": "desktop-7.png",
+    "crop": [
+      1115,
+      272,
+      544,
+      298
+    ]
+  },
+  {
+    "name": "s7-m-23-820-439-319.webp",
+    "source": "mobile-7.png",
+    "crop": [
+      23,
+      820,
+      439,
+      319
+    ]
+  },
+  {
+    "name": "s7-d-13-584-510-260.webp",
+    "source": "desktop-7.png",
+    "crop": [
+      13,
+      584,
+      510,
+      260
+    ]
+  },
+  {
+    "name": "s7-m-481-820-437-319.webp",
+    "source": "mobile-7.png",
+    "crop": [
+      481,
+      820,
+      437,
+      319
+    ]
+  },
+  {
+    "name": "s7-d-538-584-671-260.webp",
+    "source": "desktop-7.png",
+    "crop": [
+      538,
+      584,
+      671,
+      260
+    ]
+  },
+  {
+    "name": "s7-m-23-1159-439-327.webp",
+    "source": "mobile-7.png",
+    "crop": [
+      23,
+      1159,
+      439,
+      327
+    ]
+  },
+  {
+    "name": "s7-d-1225-584-434-260.webp",
+    "source": "desktop-7.png",
+    "crop": [
+      1225,
+      584,
+      434,
+      260
+    ]
+  },
+  {
+    "name": "s7-m-481-1159-437-327.webp",
+    "source": "mobile-7.png",
+    "crop": [
+      481,
+      1159,
+      437,
+      327
+    ]
+  },
+  {
+    "name": "s9-d-1278-590-350-214.webp",
+    "source": "desktop-9.png",
+    "crop": [
+      1278,
+      590,
+      350,
+      214
+    ]
+  },
+  {
+    "name": "s9-m-400-1250-492-277.webp",
+    "source": "mobile-9.png",
+    "crop": [
+      400,
+      1250,
+      492,
+      277
+    ]
+  }
+]

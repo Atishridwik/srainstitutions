@@ -1,0 +1,15 @@
+> **18 November update:** The owner changed deployment to one **sra-web** project and one **Atishridwik/sra** repository. The connected backend is Convex with separate school tables and centralized Better Auth account approval. See [current setup](single-project-setup.md). Earlier SQL/separate-deployment descriptions below are retained as historical or optional-adapter documentation.
+
+# Administrator guide
+
+Sign in at the separate admin host. Demo is local only. `/account` provides authenticator setup and password-reset access; recovery requires configured email delivery. Sign-out ends the authenticated session.
+
+Overview metrics come from stored enquiries and active tasks, including the due-task list and configured academic year/admission status. Enquiries offer search, status/class/source/assigned-staff/date filters, date sorting, pagination, details, editing, assignment and internal notes. Dates use Asia/Kolkata. Admissions staff see only assigned records. Administrators export the current filtered page as formula-safe CSV. Archive is soft deletion. Marketing provides aggregate source/class/status, campaign and date summaries without sharing lead identities with analysts.
+
+Follow-ups and visits use enquiry/staff IDs, due times, priorities, notes and status. Display is Asia/Kolkata; storage is UTC. Visits cannot be scheduled when availability is disabled; duplicate staff/time bookings are rejected. Manual enquiry creation requires contact consent.
+
+Website editing supports draft, protected full-layout preview, publish, revision history, restoration as draft and reset to bundled content. Save a draft before selecting **Preview saved draft in full layout**. The preview opens in a separate authenticated tab and displays the latest saved revision in the actual public responsive layout. Navigation and enquiry submission are disabled there. Review and publish restored drafts explicitly. FAQs/resources have publication flags and ordering. Upload images, then add alt text/captions before publishing.
+
+Only Super Administrators create staff accounts and change roles. Use Staff access → Add record to enter a name, email, unique initial password and role. Share credentials through an approved secure channel. The command-line bootstrap is for the first administrator. Public registration and the authentication library's direct administration endpoints are disabled. Access changes revoke sessions. Audit logs are read-only through the app. Roles are Super Administrator, School Administrator, Admissions Staff, Content Editor, Marketing Analyst and Read-only Viewer; restrictions are enforced server-side.
+
+Visits & consultations distinguishes campus visits from consultations and validates overlapping staff appointments using the configured duration. Campus visits require the availability setting. All intermediate school-day steps must fall within opening/dismissal times; the display hours are calculated from those times. MFA login accepts authenticator or single-use recovery codes. Store recovery codes securely when setting up the authenticator.

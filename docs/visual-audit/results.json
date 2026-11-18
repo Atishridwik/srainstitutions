@@ -1,0 +1,310 @@
+{
+  "responsive": [
+    {
+      "width": 1280,
+      "height": 720,
+      "scrollWidth": 1280,
+      "overflow": false
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "scrollWidth": 1366,
+      "overflow": false
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scrollWidth": 1440,
+      "overflow": false
+    },
+    {
+      "width": 1600,
+      "height": 900,
+      "scrollWidth": 1600,
+      "overflow": false
+    },
+    {
+      "width": 1648,
+      "height": 928,
+      "scrollWidth": 1648,
+      "overflow": false
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scrollWidth": 1920,
+      "overflow": false
+    },
+    {
+      "width": 2560,
+      "height": 1440,
+      "scrollWidth": 2560,
+      "overflow": false
+    },
+    {
+      "width": 3840,
+      "height": 2160,
+      "scrollWidth": 3840,
+      "overflow": false
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "scrollWidth": 768,
+      "overflow": false
+    },
+    {
+      "width": 820,
+      "height": 1180,
+      "scrollWidth": 820,
+      "overflow": false
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "scrollWidth": 1024,
+      "overflow": false
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "scrollWidth": 320,
+      "overflow": false
+    },
+    {
+      "width": 360,
+      "height": 640,
+      "scrollWidth": 360,
+      "overflow": false
+    },
+    {
+      "width": 375,
+      "height": 667,
+      "scrollWidth": 375,
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "overflow": false
+    },
+    {
+      "width": 414,
+      "height": 896,
+      "scrollWidth": 414,
+      "overflow": false
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "scrollWidth": 430,
+      "overflow": false
+    }
+  ],
+  "comparison": [
+    {
+      "mode": "desktop",
+      "section": "home",
+      "meanAbsoluteChannelDifference": 59.31,
+      "referenceDimensions": [
+        1672,
+        941
+      ],
+      "note": "Matching desktop viewport, cropped to visible section start."
+    },
+    {
+      "mode": "desktop",
+      "section": "campus",
+      "meanAbsoluteChannelDifference": 60.03,
+      "referenceDimensions": [
+        1672,
+        941
+      ],
+      "note": "Matching desktop viewport, cropped to visible section start."
+    },
+    {
+      "mode": "desktop",
+      "section": "why-sra",
+      "meanAbsoluteChannelDifference": 40.36,
+      "referenceDimensions": [
+        1672,
+        941
+      ],
+      "note": "Matching desktop viewport, cropped to visible section start."
+    },
+    {
+      "mode": "desktop",
+      "section": "academics",
+      "meanAbsoluteChannelDifference": 71.45,
+      "referenceDimensions": [
+        1672,
+        941
+      ],
+      "note": "Matching desktop viewport, cropped to visible section start."
+    },
+    {
+      "mode": "desktop",
+      "section": "care",
+      "meanAbsoluteChannelDifference": 37.13,
+      "referenceDimensions": [
+        1648,
+        928
+      ],
+      "note": "Matching desktop viewport, cropped to visible section start."
+    },
+    {
+      "mode": "desktop",
+      "section": "vision",
+      "meanAbsoluteChannelDifference": 38.2,
+      "referenceDimensions": [
+        1672,
+        941
+      ],
+      "note": "Matching desktop viewport, cropped to visible section start."
+    },
+    {
+      "mode": "desktop",
+      "section": "school-day",
+      "meanAbsoluteChannelDifference": 54.43,
+      "referenceDimensions": [
+        1671,
+        941
+      ],
+      "note": "Matching desktop viewport, cropped to visible section start."
+    },
+    {
+      "mode": "desktop",
+      "section": "admission-enquiry",
+      "meanAbsoluteChannelDifference": 29.05,
+      "referenceDimensions": [
+        1672,
+        941
+      ],
+      "note": "Matching desktop viewport, cropped to visible section start."
+    },
+    {
+      "mode": "desktop",
+      "section": "contact",
+      "meanAbsoluteChannelDifference": 54.76,
+      "referenceDimensions": [
+        1648,
+        984
+      ],
+      "note": "Matching desktop viewport, cropped to visible section start."
+    },
+    {
+      "mode": "mobile",
+      "section": "home",
+      "meanAbsoluteChannelDifference": 69.59,
+      "referenceDimensions": [
+        941,
+        1672
+      ],
+      "note": "392×697 logical viewport scaled to source raster; natural scrolling retained."
+    },
+    {
+      "mode": "mobile",
+      "section": "campus",
+      "meanAbsoluteChannelDifference": 62.18,
+      "referenceDimensions": [
+        941,
+        1672
+      ],
+      "note": "392×697 logical viewport scaled to source raster; natural scrolling retained."
+    },
+    {
+      "mode": "mobile",
+      "section": "why-sra",
+      "meanAbsoluteChannelDifference": 61.64,
+      "referenceDimensions": [
+        941,
+        1672
+      ],
+      "note": "392×697 logical viewport scaled to source raster; natural scrolling retained."
+    },
+    {
+      "mode": "mobile",
+      "section": "academics",
+      "meanAbsoluteChannelDifference": 79.86,
+      "referenceDimensions": [
+        941,
+        1672
+      ],
+      "note": "392×697 logical viewport scaled to source raster; natural scrolling retained."
+    },
+    {
+      "mode": "mobile",
+      "section": "care",
+      "meanAbsoluteChannelDifference": 69.11,
+      "referenceDimensions": [
+        941,
+        1672
+      ],
+      "note": "392×697 logical viewport scaled to source raster; natural scrolling retained."
+    },
+    {
+      "mode": "mobile",
+      "section": "vision",
+      "meanAbsoluteChannelDifference": 57.66,
+      "referenceDimensions": [
+        941,
+        1672
+      ],
+      "note": "392×697 logical viewport scaled to source raster; natural scrolling retained."
+    },
+    {
+      "mode": "mobile",
+      "section": "school-day",
+      "meanAbsoluteChannelDifference": 60.57,
+      "referenceDimensions": [
+        941,
+        1672
+      ],
+      "note": "392×697 logical viewport scaled to source raster; natural scrolling retained."
+    },
+    {
+      "mode": "mobile",
+      "section": "admission-enquiry",
+      "meanAbsoluteChannelDifference": 47.8,
+      "referenceDimensions": [
+        941,
+        1672
+      ],
+      "note": "392×697 logical viewport scaled to source raster; natural scrolling retained."
+    },
+    {
+      "mode": "mobile",
+      "section": "contact",
+      "meanAbsoluteChannelDifference": 62,
+      "referenceDimensions": [
+        941,
+        1672
+      ],
+      "note": "392×697 logical viewport scaled to source raster; natural scrolling retained."
+    },
+    {
+      "mode": "desktop",
+      "section": "admin",
+      "referenceDimensions": [
+        1600,
+        960
+      ],
+      "meanAbsoluteChannelDifference": 9.25,
+      "note": "Actual local records differ from reference demonstration values. Mobile raster scaled from logical viewport; original square logo preserved."
+    },
+    {
+      "mode": "mobile",
+      "section": "admin",
+      "referenceDimensions": [
+        941,
+        1672
+      ],
+      "meanAbsoluteChannelDifference": 16.19,
+      "note": "Actual local records differ from reference demonstration values. Mobile raster scaled from logical viewport; original square logo preserved."
+    }
+  ],
+  "accessibility": [],
+  "errors": []
+}

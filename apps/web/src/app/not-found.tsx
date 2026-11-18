@@ -1,9 +1,10 @@
+import Link from "next/link";
 export default function NotFound() {
   return (
-    <div style={{ textAlign: "center", padding: "80px 20px", fontFamily: "Arial, sans-serif" }}>
-      <h1 style={{ fontSize: "48px", color: "#ea580c" }}>404</h1>
-      <p style={{ color: "#6b7280" }}>Page not found</p>
-      <a href="/" style={{ color: "#ea580c" }}>Go home</a>
-    </div>
+    <main id="main-content" className="page-content">
+      <h1>Page not found</h1>
+      <p>This page is unavailable.</p>
+      <Link prefetch={false} href="/">Return to SRA International School</Link>
+    </main>
   );
 }

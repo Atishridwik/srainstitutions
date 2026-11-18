@@ -1,0 +1,19 @@
+{
+  "name": "portal",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "prebuild": "node ../../scripts/sync-portal-assets.mjs",
+    "build": "next build",
+    "predev": "node ../../scripts/sync-portal-assets.mjs",
+    "dev": "next dev --port 3000",
+    "start": "next start --port 3000"
+  },
+  "dependencies": {
+    "@sra/platform": "*",
+    "next": "^16.4.6",
+    "react": "^19.2.3",
+    "react-dom": "^19.2.3",
+    "lucide-react": "^0.546.0"
+  }
+}

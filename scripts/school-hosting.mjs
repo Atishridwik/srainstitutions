@@ -1,0 +1,39 @@
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import {spawn} from 'node:child_process';
+const team='team_5nqEtvVXOXntc4IYAGFYOEzV',scope='atishridwiks-projects',project='prj_F28mG1QoRJSdDxzIuFNLrBrGHUns';
+const cli=path.join(process.env.APPDATA,'npm/node_modules/vercel/dist/vc.js');
+const domains=['sralittlebuds.srainstitutions.in','srainternational.srainstitutions.in','admin.sralittlebuds.srainstitutions.in','admin.srainternational.srainstitutions.in','superadmin.srainstitutions.in'];
+async function run(args){return new Promise((resolve,reject)=>{const p=spawn(process.execPath,[cli,...args,'--scope',scope],{windowsHide:true,stdio:['ignore','pipe','pipe']});let out='',error='';p.stdout.on('data',d=>out+=d);p.stderr.on('data',d=>error+=d);p.on('error',reject);p.on('close',code=>code===0?resolve(out):reject(new Error(`Vercel ${args[0]} failed (${code}): ${error.slice(-1800)}`)));});}
+async function api(route,method='GET',body){const args=['api',route+(route.includes('?')?'&':'?')+'teamId='+team,'--method',method,'--raw'];let file;if(body){file=path.resolve('.data/hosting-request.json');await fs.writeFile(file,JSON.stringify(body),{mode:0o600});args.push('--input',file)}try{return JSON.parse(await run(args))}finally{if(file)await fs.rm(file,{force:true})}}
+await fs.mkdir('.data',{recursive:true});await fs.mkdir('docs/dual-school',{recursive:true});
+const action=process.argv[2];
+if(action==='prepare'){
+ const old=await api('/v9/projects/'+project);if(old.name!=='sra-web'||old.accountId!==team)throw new Error('Project ownership mismatch.');
+ await fs.writeFile('.data/previous-sra-web.json',JSON.stringify({rootDirectory:old.rootDirectory,buildCommand:old.buildCommand,installCommand:old.installCommand,production:old.targets?.production?.url,link:old.link},null,2),{mode:0o600});
+ await api('/v9/projects/'+project,'PATCH',{framework:'nextjs',rootDirectory:'apps/portal',buildCommand:'npm run build',installCommand:'npm ci --prefix ../..',nodeVersion:'24.x',sourceFilesOutsideRootDirectory:true});
+ const gateway=(await fs.readFile('.data/convex-gateway.env','utf8')).trim().split('=').slice(1).join('=');
+ const values={APP_MODE:'production',DATA_BACKEND:'convex',UNIFIED_PORTAL:'true',ALLOW_LOCAL_ROUTING:'false',CONVEX_URL:'https://honorable-ladybug-976.convex.cloud',CONVEX_SITE_URL:'https://honorable-ladybug-976.convex.site',SUPERADMIN_URL:'https://superadmin.srainstitutions.in',INTERNATIONAL_ADMIN_URL:'https://admin.srainternational.srainstitutions.in',LITTLEBUDS_ADMIN_URL:'https://admin.sralittlebuds.srainstitutions.in',INDEXING_ENABLED:'false',HTTPS_VERIFIED:'true',ENQUIRY_GATEWAY_SECRET:gateway};
+ for(const [key,value]of Object.entries(values))await api('/v10/projects/'+project+'/env?upsert=true','POST',{key,value,type:key.endsWith('SECRET')?'sensitive':'plain',target:['production','preview']});
+ const assigned=(await api('/v9/projects/'+project+'/domains')).domains;
+ for(const name of domains)if(!assigned.some(d=>d.name===name))await api('/v10/projects/'+project+'/domains','POST',{name});
+ await fs.writeFile('docs/dual-school/hosting-projects.json',JSON.stringify({name:'sra-web',id:project,rootDirectory:'apps/portal',repository:'https://github.com/Atishridwik/sra',domains},null,2));console.log('Configured one sra-web project with all five school subdomains.');
+}else if(action==='dry'){
+ const output=await run(['deploy','--project',project,'--dry','--json']);const report=JSON.parse(output);if(report.files.some(f=>/(^|\/)(\.env[^/]*|\.data|\.cache|\.git|preview)(\/|$)|\.pdf$/i.test(f.path)))throw new Error('Private files in deployment inventory.');await fs.writeFile('.data/deployment-dry.json',output);console.log(`Verified ${report.fileCount} deployment files; private inputs excluded.`);
+}else if(action==='deploy'){
+ const result=await run(['deploy','--project',project,'--prod','--skip-domain','--yes','--no-wait','--json']);await fs.writeFile('docs/dual-school/sra-web-deployment.json',result);const data=JSON.parse(result);console.log(JSON.stringify({id:data.deployment.id,url:data.deployment.url,state:data.deployment.readyState}));
+}else if(action==='smoke'){
+ const record=JSON.parse(await fs.readFile('docs/dual-school/sra-web-deployment.json','utf8'));
+ const html=await run(['curl',record.deployment.url]);if(!html.includes('SRA Institutions')||!html.includes('SRA Little Buds Academy')||!html.includes('SRA International School'))throw new Error('Hosted school selection page did not render.');
+ console.log('Hosted unified application rendered both school links successfully.');
+}else if(action==='status'){
+ const record=JSON.parse(await fs.readFile('docs/dual-school/sra-web-deployment.json','utf8'));const d=await api('/v13/deployments/'+record.deployment.id);const result={project:'sra-web',id:d.id,url:d.url,state:d.readyState,error:d.errorMessage||null};await fs.writeFile('docs/dual-school/deployment-status.json',JSON.stringify(result,null,2));console.log(JSON.stringify(result));
+}else if(action==='inspect'){
+ const p=await api('/v9/projects/'+project);const assigned=(await api('/v9/projects/'+project+'/domains')).domains;
+ const result={name:p.name,id:p.id,rootDirectory:p.rootDirectory,buildCommand:p.buildCommand,installCommand:p.installCommand,git:{type:p.link?.type,owner:p.link?.org,repo:p.link?.repo,productionBranch:p.link?.productionBranch},production:p.targets?.production?{id:p.targets.production.id,url:p.targets.production.url,state:p.targets.production.readyState}:null,domains:assigned.map(d=>({name:d.name,verified:d.verified,redirect:d.redirect||null}))};
+ await fs.writeFile('docs/dual-school/project-status.json',JSON.stringify(result,null,2));console.log(JSON.stringify(result));
+}else if(action==='domains'){
+ const result=[];for(const name of domains){const config=await api('/v6/domains/'+name+'/config');result.push({domain:name,config});console.log(name+': misconfigured='+config.misconfigured)}await fs.writeFile('docs/dual-school/domain-status.json',JSON.stringify(result,null,2));
+}else if(action==='promote'){
+ const record=JSON.parse(await fs.readFile('docs/dual-school/sra-web-deployment.json','utf8'));const d=await api('/v13/deployments/'+record.deployment.id);if(d.readyState!=='READY'||d.projectId!==project)throw new Error('Deployment is not ready for this project.');console.log(await run(['promote',record.deployment.url,'--yes']));
+}else throw new Error('Use prepare, dry, deploy, smoke, status, inspect, domains, or promote.');
