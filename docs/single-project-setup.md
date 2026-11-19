@@ -1,6 +1,6 @@
 # One project, one repository
 
-The 18 November instruction replaces the earlier five-project deployment. The sole Vercel project is **sra-web** (`prj_F28mG1QoRJSdDxzIuFNLrBrGHUns`) in `atishridwiks-projects`. Its existing GitHub connection is **Atishridwik/sra**, production branch `master`. Root directory: `apps/portal`. Install: `npm ci --prefix ../..`. Build: `npm run build`.
+The 18 November instruction replaces the earlier five-project deployment. The sole Vercel project is **sra-web** (`prj_F28mG1QoRJSdDxzIuFNLrBrGHUns`) in `atishridwiks-projects`. Its existing GitHub connection is **Atishridwik/srainstitutions**, production branch `master`. Root directory: `apps/portal`. Install: `npm ci --prefix ../..`. Build: `npm run build`.
 
 | Host | Application |
 |---|---|

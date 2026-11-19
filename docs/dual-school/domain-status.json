@@ -4,8 +4,8 @@
     "config": {
       "configuredBy": null,
       "nameservers": [
-        "ns20.domaincontrol.com",
-        "ns19.domaincontrol.com"
+        "ns19.domaincontrol.com",
+        "ns20.domaincontrol.com"
       ],
       "serviceType": "external",
       "cnames": [],
@@ -49,8 +49,8 @@
     "config": {
       "configuredBy": null,
       "nameservers": [
-        "ns20.domaincontrol.com",
-        "ns19.domaincontrol.com"
+        "ns19.domaincontrol.com",
+        "ns20.domaincontrol.com"
       ],
       "serviceType": "external",
       "cnames": [],
@@ -91,8 +91,8 @@
     "config": {
       "configuredBy": null,
       "nameservers": [
-        "ns20.domaincontrol.com",
-        "ns19.domaincontrol.com"
+        "ns19.domaincontrol.com",
+        "ns20.domaincontrol.com"
       ],
       "serviceType": "external",
       "cnames": [],
@@ -175,8 +175,8 @@
     "config": {
       "configuredBy": null,
       "nameservers": [
-        "ns19.domaincontrol.com",
-        "ns20.domaincontrol.com"
+        "ns20.domaincontrol.com",
+        "ns19.domaincontrol.com"
       ],
       "serviceType": "external",
       "cnames": [],

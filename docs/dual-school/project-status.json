@@ -7,12 +7,12 @@
   "git": {
     "type": "github",
     "owner": "Atishridwik",
-    "repo": "sra",
+    "repo": "srainstitutions",
     "productionBranch": "master"
   },
   "production": {
-    "id": "dpl_EeC9BEo7mNj855GvPwqh9jDCu8DN",
-    "url": "sra-j3dpz7ncn-atishridwiks-projects.vercel.app",
+    "id": "dpl_J7bB1DBTuTNdkVZf6Jc85a3jGAZS",
+    "url": "sra-hspbuh1jc-atishridwiks-projects.vercel.app",
     "state": "READY"
   },
   "domains": [

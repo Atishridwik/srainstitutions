@@ -17,14 +17,16 @@ if(action==='prepare'){
  for(const [key,value]of Object.entries(values))await api('/v10/projects/'+project+'/env?upsert=true','POST',{key,value,type:key.endsWith('SECRET')?'sensitive':'plain',target:['production','preview']});
  const assigned=(await api('/v9/projects/'+project+'/domains')).domains;
  for(const name of domains)if(!assigned.some(d=>d.name===name))await api('/v10/projects/'+project+'/domains','POST',{name});
- await fs.writeFile('docs/dual-school/hosting-projects.json',JSON.stringify({name:'sra-web',id:project,rootDirectory:'apps/portal',repository:'https://github.com/Atishridwik/sra',domains},null,2));console.log('Configured one sra-web project with all five school subdomains.');
+ await fs.writeFile('docs/dual-school/hosting-projects.json',JSON.stringify({name:'sra-web',id:project,rootDirectory:'apps/portal',repository:'https://github.com/Atishridwik/srainstitutions',domains},null,2));console.log('Configured one sra-web project with all five school subdomains.');
 }else if(action==='dry'){
  const output=await run(['deploy','--project',project,'--dry','--json']);const report=JSON.parse(output);if(report.files.some(f=>/(^|\/)(\.env[^/]*|\.data|\.cache|\.git|preview)(\/|$)|\.pdf$/i.test(f.path)))throw new Error('Private files in deployment inventory.');await fs.writeFile('.data/deployment-dry.json',output);console.log(`Verified ${report.fileCount} deployment files; private inputs excluded.`);
 }else if(action==='deploy'){
  const result=await run(['deploy','--project',project,'--prod','--skip-domain','--yes','--no-wait','--json']);await fs.writeFile('docs/dual-school/sra-web-deployment.json',result);const data=JSON.parse(result);console.log(JSON.stringify({id:data.deployment.id,url:data.deployment.url,state:data.deployment.readyState}));
-}else if(action==='smoke'){
+}else if(action==='smoke'||action==='smoke-live'){
  const record=JSON.parse(await fs.readFile('docs/dual-school/sra-web-deployment.json','utf8'));
- const html=await run(['curl',record.deployment.url]);if(!html.includes('SRA Institutions')||!html.includes('SRA Little Buds Academy')||!html.includes('SRA International School'))throw new Error('Hosted school selection page did not render.');
+ const url=action==='smoke-live'?(await api('/v9/projects/'+project)).targets?.production?.url:record.deployment.url;
+ if(!url)throw new Error('No production deployment available.');
+ const html=await run(['curl',url,'--max-time','30']);if(!html.includes('SRA Institutions')||!html.includes('SRA Little Buds Academy')||!html.includes('SRA International School'))throw new Error('Hosted school selection page did not render.');
  console.log('Hosted unified application rendered both school links successfully.');
 }else if(action==='status'){
  const record=JSON.parse(await fs.readFile('docs/dual-school/sra-web-deployment.json','utf8'));const d=await api('/v13/deployments/'+record.deployment.id);const result={project:'sra-web',id:d.id,url:d.url,state:d.readyState,error:d.errorMessage||null};await fs.writeFile('docs/dual-school/deployment-status.json',JSON.stringify(result,null,2));console.log(JSON.stringify(result));
@@ -36,4 +38,4 @@ if(action==='prepare'){
  const result=[];for(const name of domains){const config=await api('/v6/domains/'+name+'/config');result.push({domain:name,config});console.log(name+': misconfigured='+config.misconfigured)}await fs.writeFile('docs/dual-school/domain-status.json',JSON.stringify(result,null,2));
 }else if(action==='promote'){
  const record=JSON.parse(await fs.readFile('docs/dual-school/sra-web-deployment.json','utf8'));const d=await api('/v13/deployments/'+record.deployment.id);if(d.readyState!=='READY'||d.projectId!==project)throw new Error('Deployment is not ready for this project.');console.log(await run(['promote',record.deployment.url,'--yes']));
-}else throw new Error('Use prepare, dry, deploy, smoke, status, inspect, domains, or promote.');
+}else throw new Error('Use prepare, dry, deploy, smoke, smoke-live, status, inspect, domains, or promote.');

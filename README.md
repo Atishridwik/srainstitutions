@@ -1,6 +1,6 @@
 # SRA schools — one application and deployment
 
-One Vercel project, **sra-web**, and one GitHub repository, **Atishridwik/sra**. `apps/portal` routes both school websites, their separate admin portals and Super Admin by hostname. Shared Convex persistence and Better Auth username/password accounts include a pending-account approval workflow and school isolation. The original school UI source remains in `apps/web`, `apps/littlebuds` and `apps/admin`.
+One Vercel project, **sra-web**, and one GitHub repository, **Atishridwik/srainstitutions**. `apps/portal` routes both school websites, their separate admin portals and Super Admin by hostname. Shared Convex persistence and Better Auth username/password accounts include a pending-account approval workflow and school isolation. The original school UI source remains in `apps/web`, `apps/littlebuds` and `apps/admin`.
 
 Start with [single-project setup and exact DNS records](docs/single-project-setup.md). `npm run build` builds the unified application. `node scripts/school-local.mjs international`, `international-admin`, `littlebuds`, `littlebuds-admin`, and `superadmin` run that same build on local test ports. The original SQL demo commands below remain optional development tools.
 

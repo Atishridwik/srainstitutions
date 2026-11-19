@@ -1,10 +1,10 @@
-﻿# Delivery report — unified SRA platform
+# Delivery report — unified SRA platform
 
 ## Current deployment
 
-The owner's latest instruction is implemented as **one Vercel project, sra-web, and one GitHub repository, Atishridwik/sra**. The project builds apps/portal, which serves both school websites, both school administration portals and Super Admin by validated hostname. The earlier five projects are not required or recreated. The existing apex-to-www redirect remains.
+The owner's latest instruction is implemented as **one Vercel project, sra-web, and one GitHub repository, Atishridwik/srainstitutions**. The project builds apps/portal, which serves both school websites, both school administration portals and Super Admin by validated hostname. The earlier five projects are not required or recreated. The existing apex-to-www redirect remains.
 
-Deployment dpl_EeC9BEo7mNj855GvPwqh9jDCu8DN built successfully, passed an authenticated hosted-page smoke check, and was promoted. The project API confirmed it as the READY production target. See dual-school/project-status.json for the verified Git connection, build settings and domains.
+Initial consolidated deployment dpl_EeC9BEo7mNj855GvPwqh9jDCu8DN built successfully, passed an authenticated hosted-page smoke check, and was promoted. Commit b0d00a6 then triggered the connected GitHub build, dpl_J7bB1DBTuTNdkVZf6Jc85a3jGAZS, which was confirmed READY in production and passed the same hosted smoke check on 19 November. GitHub reported the repository rename from sra to srainstitutions; Vercel recognized it automatically and the local remote now uses the canonical name. See dual-school/project-status.json for the verified connection, build settings and domains.
 
 All five requested subdomains are attached to this project. **They are not yet live at their custom URLs**: authoritative DNS remains at GoDaddy and Vercel reports each name as misconfigured. Exact CNAME records are in [single-project-setup.md](single-project-setup.md). No external DNS modification or certificate issuance is claimed. Browser access to DNS settings could not be inspected reliably.
 
