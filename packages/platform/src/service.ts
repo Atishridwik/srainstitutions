@@ -333,7 +333,8 @@ export async function createEnquiry(raw: unknown, creator?: Actor) {
       );
     const id = randomUUID(),
       at = now();
-    const { website, startedAt, elapsedMs, consent, ...data } = input;
+      const { website, startedAt, elapsedMs, consent, ageGroup, ...data } = input;
+      void ageGroup;
     void elapsedMs;
     void website;
     void startedAt;
@@ -1030,8 +1031,17 @@ export async function adminWrite(
 export async function exportLeads(url: URL, user: Actor) {
   if (!["Super Administrator", "School Administrator"].includes(user.role))
     throw new HttpError(403, "Export permission required.");
+  if (convexEnabled()) {
+    await remoteExportAudit();
+    const report: { rows: Record<string, unknown>[]; breakdown: Record<string, { label: string; count: number }[]> } = await remoteRead("enquiries", "export", url);
+    if (url.searchParams.get("aggregate") === "1") {
+      return ["dimension,group,count", ...Object.entries(report.breakdown).flatMap(([dimension, groups]) => groups.map(({label, count}) => [dimension, label, count].map(csvCell).join(",")))].join("\r\n");
+    }
+    const fields = ["id", "parentName", "mobile", "classRequested", "residentialArea", "ageGroup", "source", "campaign", "status", "createdAt"];
+    return [fields.join(","), ...report.rows.map((row) => fields.map((field) => csvCell(row[field])).join(","))].join("\r\n");
+  }
   const { rows } = await listLeads(url, user);
-  if(convexEnabled()) await remoteExportAudit(); else await audit(getDb(), user.id, "export", "enquiries");
+  await audit(getDb(), user.id, "export", "enquiries");
   const keys: [
     "id",
     "parentName",

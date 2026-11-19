@@ -1,5 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
-export function secureProxy(request: NextRequest, admin = false, routing?:{destination:URL;headers:Record<string,string>}) {
+export function secureProxy(request: NextRequest, admin = false, routing?:{destination:URL;headers:Record<string,string>;index?: boolean}) {
   const nonce = Buffer.from(crypto.randomUUID()).toString("base64");
   const dev = process.env.NODE_ENV === "development";
   const csp = `default-src 'self'; script-src 'self' 'nonce-${nonce}' 'strict-dynamic'${dev ? " 'unsafe-eval'" : ""}; style-src 'self' 'nonce-${nonce}'; img-src 'self' data:; font-src 'self'; connect-src 'self'${dev ? " ws:" : ""}; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'`;
@@ -18,7 +18,7 @@ export function secureProxy(request: NextRequest, admin = false, routing?:{desti
   response.headers.set("X-Frame-Options", "DENY");
   if (process.env.HTTPS_VERIFIED === "true")
     response.headers.set("Strict-Transport-Security", "max-age=31536000");
-  if (admin || process.env.INDEXING_ENABLED !== "true")
+  if (admin || request.nextUrl.pathname.startsWith("/api/") || !(routing?.index ?? process.env.INDEXING_ENABLED === "true"))
     response.headers.set("X-Robots-Tag", "noindex, nofollow");
   if (admin || request.nextUrl.pathname.startsWith("/api/"))
     response.headers.set("Cache-Control", "private, no-store");

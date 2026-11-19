@@ -7,9 +7,12 @@ import "@fontsource/playfair-display/400.css";
 import "@fontsource/playfair-display/500-italic.css";
 import "./styles.css";
 import { PUBLIC_ORIGIN } from "@sra/platform/content";
+import { getSnapshot } from "@sra/platform/service";
+import { SiteImages } from "../components/site-image";
+import { schoolIndexing } from "@sra/platform/indexing";
 export const metadata: Metadata = {
   verification: {
-    google: process.env.GOOGLE_SITE_VERIFICATION,
+    google: process.env.GOOGLE_VERIFICATION_INTERNATIONAL || process.env.GOOGLE_SITE_VERIFICATION,
     ...(process.env.BING_SITE_VERIFICATION
       ? { other: { "msvalidate.01": process.env.BING_SITE_VERIFICATION } }
       : {}),
@@ -20,16 +23,17 @@ export const metadata: Metadata = {
     template: "%s | SRA International School",
   },
   icons: { icon: "/images/campus/logo.webp" },
-  robots: { index: process.env.INDEXING_ENABLED === "true", follow: true },
+  robots: { index: schoolIndexing("international"), follow: true, googleBot: { index: schoolIndexing("international"), follow: true, "max-image-preview": "large", "max-snippet": -1 } },
 };
-export default function Layout({ children }: { children: React.ReactNode }) {
+export default async function Layout({ children }: { children: React.ReactNode }) {
+  const { media } = await getSnapshot();
   return (
     <html lang="en-IN">
       <body>
         <Link prefetch={false} href="#main-content" className="skip-link">
           Skip to content
         </Link>
-        {children}
+        <SiteImages images={media || []}>{children}</SiteImages>
       </body>
     </html>
   );

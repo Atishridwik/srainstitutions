@@ -83,7 +83,7 @@ export const categories = [
   {
     title: "Sports & Fitness",
     items: "Sports · Yoga · Karate · Skating",
-    image: "play",
+    image: "international-sports",
     description:
       "Planned opportunities for movement, teamwork and confidence, supported by separate dedicated sports grounds.",
   },
@@ -97,7 +97,7 @@ export const categories = [
   {
     title: "Technology & Skills",
     items: "Robotics · Coding · Chess",
-    image: "learning",
+    image: "international-robotics",
     description:
       "Planned opportunities for problem solving, logical thinking and hands-on discovery.",
   },
@@ -340,8 +340,8 @@ export const sections: Section[] = [
     eyebrow: "Why SRA International?",
     title: "Built Around\nEvery Child.",
     body: "A learning environment where individual attention, strong values and modern resources come together to help every child grow with confidence.",
-    image: "/images/campus/classroom.webp",
-    alt: "Illustrative classroom learning image",
+    image: "/images/campus/international-classroom.webp",
+    alt: "Illustrative image of guided classroom learning with place-value counters",
     buttonLabel: "Learn More",
     buttonHref: "/about",
   },
@@ -479,6 +479,7 @@ export type Snapshot = {
   faqs: typeof faqs;
   schedule: typeof schedule;
   resources: Record<string, PublicItem[]>;
+  media?: import("./website-media").ImageSlot[];
 };
 export type PublicItem = {
   id: string;

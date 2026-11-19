@@ -8,7 +8,7 @@ import Login from "../../components/login";
 import AccessLogin from "../../components/access-login";
 import SuperAdmin from "../../components/superadmin";
 import Waiting from "../../components/waiting";
-import LittleBudsAdmin from "../../components/littlebuds-admin";
+import SchoolDesk from "../../components/school-desk";
 import {convexEnabled,remoteAuth,remoteAccess,portalKind,schoolId} from "@sra/platform/convex";
 export const dynamic = "force-dynamic";
 const modules = [
@@ -45,7 +45,7 @@ export default async function Page({
     const account=await remoteAccess();
     if(!account.allowed || (superPortal && account.role!=="superadmin")) return <Waiting status={account.status} username={account.username}/>;
     if(superPortal) return <SuperAdmin user={account} links={{international:process.env.INTERNATIONAL_ADMIN_URL||"https://admin.srainternational.srainstitutions.in",littlebuds:process.env.LITTLEBUDS_ADMIN_URL||"https://admin.sralittlebuds.srainstitutions.in"}}/>;
-    if((await schoolId())==="littlebuds")return <LittleBudsAdmin username={account.username} superAdmin={account.role==="superadmin"}/>;
+    return <SchoolDesk school={await schoolId()} username={account.username} section={resource === "website" || resource === "campus-gallery" ? "website" : "enquiries"} superAdmin={account.role === "superadmin"} superAdminUrl={process.env.SUPERADMIN_URL || "https://superadmin.srainstitutions.in"} />;
   }
   if (["login", "forgot-password", "reset-password"].includes(resource))
     return <Login mode={resource} />;

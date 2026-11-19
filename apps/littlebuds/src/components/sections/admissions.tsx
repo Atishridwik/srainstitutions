@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useState, useEffect, type FormEvent } from "react";
 import { SectionHeading, TextLink, WhatsAppLink } from "../school-ui";
-const programmes = ["Playgroup", "Pre-KG", "LKG", "UKG", "Not sure yet"];
+import { littleBudsGrades } from "@sra/platform/validation";
 export default function AdmissionsSection() {
   const [visit, setVisit] = useState(false),
     [program, setProgram] = useState(""),
@@ -16,7 +16,7 @@ export default function AdmissionsSection() {
         event as CustomEvent<{ visit?: boolean; program?: string }>
       ).detail;
       setVisit(Boolean(detail.visit));
-      if (detail.program) setProgram(detail.program);
+      if (detail.program) setProgram(littleBudsGrades.find((grade) => grade === detail.program) || "");
     };
     window.addEventListener("school-enquiry", select);
     return () => window.removeEventListener("school-enquiry", select);
@@ -167,7 +167,7 @@ export default function AdmissionsSection() {
                   <option value="" disabled>
                     Select programme
                   </option>
-                  {programmes.map((p) => (
+                  {littleBudsGrades.map((p) => (
                     <option key={p}>{p}</option>
                   ))}
                 </select>

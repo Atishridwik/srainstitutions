@@ -17,12 +17,17 @@ export const phone = z
   .pipe(
     z.string().regex(/^[6-9]\d{9}$/, "Enter a valid Indian mobile number."),
   );
+export const internationalGrades = [1, 2, 3, 4, 5, 6, 7] as const;
+export const littleBudsGrades = ["Pre-KG", "LKG", "UKG"] as const;
+export const childAgeGroups = ["Under 2", ...Array.from({length: 15}, (_, i) => `${i + 2} years`), "17 years or older"];
+
 export const enquirySchema = z
   .object({
     parentName: text(100).min(2),
     mobile: phone,
     childName: text(100).default(""),
-    classRequested: z.coerce.number().int().min(1).max(12),
+    classRequested: z.coerce.number().int().min(1).max(7),
+    ageGroup: text(30).default(""),
     currentSchool: text(150).default(""),
     residentialArea: text(150).default(""),
     questions: text(1500).default(""),

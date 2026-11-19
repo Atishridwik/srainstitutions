@@ -68,7 +68,7 @@ export async function remoteWrite(
     { school: await schoolId(), module, ...(id ? { id } : {}), input, method },
   );
 }
-export async function remoteSnapshot(): Promise<Snapshot> {
+export async function remoteSnapshot<T = Snapshot>(): Promise<T> {
   return new ConvexHttpClient(url()).query(
     makeFunctionReference<"query">("schools:publicContent"),
     { school: await schoolId() },

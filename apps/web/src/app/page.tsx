@@ -49,6 +49,18 @@ export default async function Page() {
         "@id": PUBLIC_ORIGIN + "/#website",
         url: PUBLIC_ORIGIN,
         name: data.settings.name,
+        inLanguage: "en-IN",
+        publisher: {"@id": PUBLIC_ORIGIN + "/#school"},
+      },
+      {
+        "@type": "WebPage",
+        "@id": PUBLIC_ORIGIN + "/#webpage",
+        url: PUBLIC_ORIGIN,
+        name: data.settings.name,
+        description: metadata.description,
+        inLanguage: "en-IN",
+        isPartOf: {"@id": PUBLIC_ORIGIN + "/#website"},
+        mainEntity: {"@id": PUBLIC_ORIGIN + "/#school"},
       },
     ],
   };

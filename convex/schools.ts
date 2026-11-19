@@ -11,6 +11,7 @@ import {
 } from "../packages/platform/src/content";
 import {
   enquirySchema,
+  littleBudsGrades,
   sectionSchema,
   taskSchema,
   consultationSchema,
@@ -24,27 +25,25 @@ import {
 } from "../packages/platform/src/validation";
 import { settingsSchema, formatTime } from "../packages/platform/src/settings";
 import { mediaCatalog } from "../apps/littlebuds/src/lib/media/catalog";
+import { internationalImageSlots, littleBudsHero } from "../packages/platform/src/website-media";
 const mediaVariant = z
   .object({
-    url: z.string().regex(/^\/images\/uploads\/[a-f0-9-]{36}\.webp$/),
+    url: z.string().regex(/^\/images\/uploads\/(?:c-)?[a-f0-9-]{36}\.webp$/),
     position: z.object({
       x: z.number().min(0).max(100),
       y: z.number().min(0).max(100),
     }),
   })
   .strict();
-const littleMedia = z
+const websiteMedia = z
   .object({
-    id: z
-      .string()
-      .refine((value) =>
-        mediaCatalog.some((item) => item.id === value && item.kind === "photo"),
-      ),
+    id: z.string().max(90),
     alt: text(300).min(3),
     desktop: mediaVariant.optional(),
     mobile: mediaVariant.optional(),
   })
   .strict();
+const heroSchema = z.object({eyebrow: text(80), title: text(140).min(1), body: text(700)}).strict();
 type Ctx = QueryCtx | MutationCtx;
 const table = (school: School) =>
   school === "international"
@@ -145,6 +144,10 @@ const schemas: Record<string, z.ZodType> = {
 };
 async function content(ctx: Ctx, school: School): Promise<Snapshot> {
   const result = structuredClone(snapshot);
+  result.media = (await rows(ctx, school, "media")).flatMap((row) => {
+    const parsed = websiteMedia.safeParse(row.data);
+    return parsed.success ? [parsed.data] : [];
+  });
   for (const row of await rows(ctx, school, "published")) {
     if (row.id === "settings") {
       const p = settingsSchema.safeParse(row.data);
@@ -213,6 +216,8 @@ async function content(ctx: Ctx, school: School): Promise<Snapshot> {
           : [];
       })
       .sort((a, b) => a - b);
+  const hero = heroSchema.safeParse((await record(ctx, school, "hero-copy"))?.data);
+  if (hero.success) result.sections[0] = { ...result.sections[0], ...hero.data };
   return result;
 }
 export const publicContent = query({
@@ -224,14 +229,15 @@ export const publicContent = query({
           media: (await rows(ctx, args.school, "media")).map((r) => r.data),
           settings:
             (await record(ctx, args.school, "school-settings"))?.data || null,
+          hero: (await record(ctx, args.school, "hero-copy"))?.data || littleBudsHero,
         },
 });
 const littleEnquiry = z
   .object({
     parentName: text(100).min(2),
     mobile: phone,
-    program: z.enum(["Playgroup", "Pre-KG", "LKG", "UKG", "Not sure yet"]),
-    ageGroup: text(30),
+    program: z.enum(littleBudsGrades),
+    ageGroup: text(30).default(""),
     residentialArea: text(150),
     questions: text(1500).default(""),
     type: z.enum(["admission", "visit"]).default("admission"),
@@ -354,6 +360,24 @@ function unpack(row: Awaited<ReturnType<typeof rows>>[number]) {
     updatedAt: row.updatedAt,
   };
 }
+
+const normalize = (value: unknown) => String(value ?? "").trim().toLowerCase();
+function counts(records: Record<string, unknown>[], read: (record: Record<string, unknown>) => unknown) {
+  const groups = new Map<string, { label: string; count: number }>();
+  for (const record of records) {
+    const label = String(read(record) ?? "").trim() || "Not shared";
+    const key = normalize(label);
+    const group = groups.get(key) || { label, count: 0 };
+    group.count++;
+    groups.set(key, group);
+  }
+  return [...groups.values()].sort((a, b) => b.count - a.count || a.label.localeCompare(b.label));
+}
+
+function campaign(record: Record<string, unknown>) {
+  try { return JSON.parse(String(record.attribution || "{}"))?.utm_campaign || "Unattributed"; }
+  catch { return "Unattributed"; }
+}
 export const read = query({
   args: {
     school: schoolId,
@@ -406,9 +430,14 @@ export const read = query({
       return school === "international"
         ? (await content(ctx, school)).settings
         : (await record(ctx, school, "school-settings"))?.data || {};
+    if (module === "hero-copy") {
+      if (school === "littlebuds") return (await record(ctx, school, "hero-copy"))?.data || littleBudsHero;
+      const { eyebrow, title, body } = (await content(ctx, school)).sections[0];
+      return { eyebrow, title, body };
+    }
     if (module === "school-day") return (await content(ctx, school)).schedule;
     if (module === "enquiries") {
-      if (id) {
+      if (id && id !== "export") {
         const lead = await record(ctx, school, id);
         if (!lead || lead.kind !== module || lead.deletedAt)
           fail(404, "Enquiry not found.");
@@ -424,7 +453,8 @@ export const read = query({
       }
       const f = args.filters || {},
         page = Math.max(1, Math.min(10000, Number(f.page) || 1));
-      let found = (await rows(ctx, school, module)).map(unpack);
+      const all = (await rows(ctx, school, module)).map(unpack);
+      let found = all;
       if (f.search) {
         const s = f.search.toLowerCase().slice(0, 100);
         found = found.filter((r) =>
@@ -438,8 +468,11 @@ export const read = query({
         ["class", "classRequested"],
         ["source", "source"],
         ["assignedTo", "assignedTo"],
+        ["area", "residentialArea"],
+        ["age", "ageGroup"],
       ])
-        if (f[key]) found = found.filter((r) => String(r[field]) === f[key]);
+        if (f[key]) found = found.filter((r) => normalize(r[field] || "Not shared") === normalize(f[key]));
+      if (f.campaign) found = found.filter((record) => normalize(campaign(record)) === normalize(f.campaign));
       if (f.from) {
         const from = z.iso.date().parse(f.from);
         found = found.filter(
@@ -459,10 +492,26 @@ export const read = query({
           ? a.createdAt.localeCompare(b.createdAt)
           : b.createdAt.localeCompare(a.createdAt),
       );
+      const breakdown = {
+        Locality: counts(found, (r) => r.residentialArea),
+        Grade: counts(found, (r) => r.classRequested),
+        Age: counts(found, (r) => r.ageGroup),
+        Source: counts(found, (r) => r.source),
+        Campaign: counts(found, campaign),
+        Status: counts(found, (r) => r.status),
+        Date: counts(found, (r) => new Date(Date.parse(String(r.createdAt)) + 19800000).toISOString().slice(0, 10)),
+      };
+      if (id === "export") {
+        if (f.aggregate === "1") return { rows: [], breakdown };
+        if (found.length > 5000) fail(422, "Narrow your filters to 5,000 enquiries per export.");
+        return { rows: found.map((r) => ({ id: r.id, parentName: r.parentName, mobile: r.mobile, classRequested: r.classRequested, residentialArea: r.residentialArea || "", ageGroup: r.ageGroup || "", source: r.source || "", campaign: campaign(r), status: r.status, createdAt: r.createdAt })), breakdown };
+      }
       return {
         rows: found.slice((page - 1) * 25, page * 25),
         total: found.length,
         page,
+        breakdown,
+        filters: { areas: counts(all, (r) => r.residentialArea), ages: counts(all, (r) => r.ageGroup), grades: counts(all, (r) => r.classRequested), sources: counts(all, (r) => r.source), campaigns: counts(all, campaign) },
       };
     }
     if (module === "overview" || module === "marketing") {
@@ -548,8 +597,8 @@ export const read = query({
       rows: (await rows(ctx, school, module))
         .filter((r) => !id || r.id === id)
         .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
-        .slice(0, 100)
-        .map(unpack),
+        .slice(0, module === "media" ? 250 : 100)
+        .map((row) => module === "media" ? row.data : unpack(row)),
     };
   },
 });
@@ -559,6 +608,7 @@ const editLead = z
     childName: text(100).optional(),
     currentSchool: text(150).optional(),
     residentialArea: text(150).optional(),
+    ageGroup: text(30).optional(),
     questions: text(1500).optional(),
     status: z.enum(statuses).optional(),
     assignedTo: z.string().nullable().optional(),
@@ -692,8 +742,19 @@ export const write = mutation({
           module === "school-day" ? "school-day-schedule" : "settings",
           module === "settings" ? setting : schedule,
         );
-      } else if (module === "media" && school === "littlebuds") {
-        const data = littleMedia.parse(args.input);
+      } else if (module === "hero-copy") {
+        if (method !== "PATCH") fail(405, "Use Save to publish hero copy.");
+        await put(ctx, school, "hero-copy", "hero-copy", heroSchema.parse(args.input));
+      } else if (module === "media") {
+        const catalogue = school === "littlebuds" ? mediaCatalog : internationalImageSlots;
+        if (!catalogue.some((slot) => slot.id === id)) fail(422, "Unknown website image position.");
+        if (method === "DELETE") {
+          const old = await record(ctx, school, id!);
+          if (old?.kind === "media") await ctx.db.patch(old._id, { deletedAt: stamp() });
+          await event(ctx, school, user._id, "restore original", module, id);
+          return { stored: true };
+        }
+        const data = websiteMedia.parse(args.input);
         if (id !== data.id) fail(422, "Image position mismatch.");
         for (const variant of [data.desktop, data.mobile])
           if (variant) {
@@ -703,7 +764,7 @@ export const write = mutation({
                 q.eq("name", variant.url.split("/").at(-1)!),
               )
               .unique();
-            if (!image || image.school !== school)
+            if (!image || image.school !== school || image.deleting)
               fail(422, "Upload an image for this school.");
           }
         await put(ctx, school, "media", data.id, data);

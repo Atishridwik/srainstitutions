@@ -1,19 +1,20 @@
 import type { Metadata } from "next";
 import { QUESTIONS } from "@/components/sections/contact";
 import { PUBLIC_ORIGIN, PARENT_ORIGIN, school } from "./site";
+import { schoolIndexing } from "@sra/platform/indexing";
 
 export const homepageMetadata: Metadata = {
   title: { absolute: school.title },
   description: school.description,
   alternates: { canonical: PUBLIC_ORIGIN },
-  robots: { index: process.env.INDEXING_ENABLED === "true", follow: true, googleBot: { index: process.env.INDEXING_ENABLED === "true", follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 } },
+  robots: { index: schoolIndexing("littlebuds"), follow: true, googleBot: { index: schoolIndexing("littlebuds"), follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 } },
   openGraph: {
     type: "website", locale: "en_IN", url: PUBLIC_ORIGIN, siteName: school.name,
     title: school.title, description: school.description,
     images: [{ url: `${PUBLIC_ORIGIN}/images/logo.jpeg`, width: 1080, height: 1080, alt: `${school.name} — Kindergarten in Sulur, Coimbatore` }],
   },
   twitter: { card: "summary_large_image", title: school.title, description: school.description, images: [`${PUBLIC_ORIGIN}/images/logo.jpeg`] },
-  verification: { google: process.env.GOOGLE_SITE_VERIFICATION || undefined },
+  verification: { google: process.env.GOOGLE_VERIFICATION_LITTLEBUDS || process.env.GOOGLE_SITE_VERIFICATION || undefined },
   other: process.env.BING_SITE_VERIFICATION ? { "msvalidate.01": process.env.BING_SITE_VERIFICATION } : undefined,
   category: "Education",
 };

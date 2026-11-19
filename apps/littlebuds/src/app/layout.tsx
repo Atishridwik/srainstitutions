@@ -7,10 +7,11 @@ import "./platform.css";
 import "./photo-ratios.css";
 import { MediaProvider } from "@/components/media/media-provider";
 import { school, PUBLIC_ORIGIN } from "@/lib/site";
+import { schoolIndexing } from "@sra/platform/indexing";
 export const metadata: Metadata = {
   metadataBase: new URL(PUBLIC_ORIGIN),
   title: { default: school.name, template: "%s | " + school.name },
-  robots: { index: process.env.INDEXING_ENABLED === "true", follow: true },
+  robots: { index: schoolIndexing("littlebuds"), follow: true },
   icons: { icon: "/images/logo.jpeg" },
 };
 export default function Layout({ children }: { children: React.ReactNode }) {

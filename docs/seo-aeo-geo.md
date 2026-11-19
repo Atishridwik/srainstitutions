@@ -1,9 +1,22 @@
 # SEO, AEO and GEO
 
+## School-specific search setup
+
+| Work | SRA International School | SRA Little Buds Academy |
+| --- | --- | --- |
+| SEO on the website | Canonical routes, sitemap, metadata, school entity, breadcrumbs, and accessible campus imagery on `srainternational.srainstitutions.in` | Independent homepage and privacy canonicals, sitemap, metadata, and preschool entity on `sralittlebuds.srainstitutions.in` |
+| AEO on the website | Visible answers cover Classes 1–7, opening year, school hours, fees enquiries, and affiliation status | Existing visible parent questions and school details remain available in HTML and match the structured answers |
+| GEO on the website | The school entity identifies the upcoming campus, confirmed location, and planned services using explicit wording | The preschool entity uses its own name, contact, address, website, and early-years offerings |
+| Off-site SEO | Submit `https://srainternational.srainstitutions.in/sitemap.xml` to the verified Search Console domain property | Submit `https://sralittlebuds.srainstitutions.in/sitemap.xml` separately to that property |
+| Off-site AEO | Use confirmed admissions and affiliation answers wherever the school controls an official listing | Use the academy's own admissions and programme answers on its official listings |
+| Off-site GEO | Link verified profiles to the International canonical host and use the confirmed address | Link verified profiles to the Little Buds canonical host and use its own address |
+
+The two production-only flags `INDEXING_INTERNATIONAL` and `INDEXING_LITTLEBUDS` control crawl eligibility. Preview deployments, private routes, and the three admin hosts remain excluded. Search Console submissions can be monitored independently by host. External profile changes require access to those profiles and confirmed listing facts. Google Search and AI features use the same crawl, indexing, helpful content, and eligibility foundations.
+
 Public canonical origin: `https://srainternational.srainstitutions.in`. Public routes have distinct metadata, canonical URLs, one primary heading and server-rendered factual content. Homepage School/WebSite JSON-LD uses only the confirmed identity/address and planned opening/curriculum status. No ratings, coordinates, affiliation IDs or social profiles are fabricated.
 
-Sitemap contains public routes only. `INDEXING_ENABLED=false` defaults to noindex for staging; enable only on approved public production. Admin always excludes indexing and separately enforces authentication.
+Sitemaps contain public routes only. The shared fallback `INDEXING_ENABLED=false` defaults to noindex for staging. Admin always excludes indexing and separately enforces authentication.
 
 Twenty HTML-rendered FAQ answers explain admissions, affiliation, facilities, lunch, hours and plans. Filtering enhances already-readable content. Clear current-versus-planned language supports accurate machine interpretation without ranking guarantees.
 
-Sharing imagery uses the supplied campus visualization. Additional WebPage/Breadcrumb/FAQ schema validation, webmaster-verification integration and Search Console submission remain release work. No external submission or tracking integration is claimed connected.
+International sharing imagery uses the approved campus visualization. The three additional illustrative activity photographs were generated with the built-in ImageGen tool from prompts for guided classroom learning with counters, a robotics workbench, and a supervised football drill. The supplied original logo is rendered separately. The generated outputs are 1672 × 941 pixels, preserved at their native size in the optimized WebP files.

@@ -1,3 +1,4 @@
+import { SiteImage } from "./site-image";
 import Link from "next/link";
 import {
   BookOpen,
@@ -55,7 +56,7 @@ export function CampusPhoto({
 }) {
   return (
     <figure className="campus-photo">
-      <img src={src} alt={alt} width="1080" height="608" loading="lazy" />
+      <SiteImage src={src} alt={alt} width="1080" height="608" loading="lazy" />
       <figcaption>
         Architectural visualization · Campus under development
       </figcaption>
@@ -95,7 +96,7 @@ export function Footer({ data }: { data: Snapshot }) {
   return (
     <footer className="footer">
       <div className="footer-top">
-        <img
+        <SiteImage
           src="/images/campus/logo.webp"
           width="100"
           height="100"
@@ -194,7 +195,7 @@ export default function Homepage({
       <Header hero />
       <main id="main-content">
         <section id="home" className="hero">
-          <img
+          <SiteImage
             className="hero-image"
             src={s("home").image}
             srcSet={
@@ -254,7 +255,7 @@ export default function Homepage({
               {s("why-sra").buttonLabel} →
             </Link>
             <figure>
-              <img
+              <SiteImage
                 src={s("why-sra").image}
                 alt={s("why-sra").alt}
                 width="992"
@@ -296,7 +297,7 @@ export default function Homepage({
               </div>
             </div>
             <figure>
-              <img
+              <SiteImage
                 src={s("academics").image}
                 alt={s("academics").alt}
                 width="992"
@@ -397,7 +398,7 @@ export default function Homepage({
           <Heading section={s("school-day")} />
           <div className="day-journey">
             <figure className="day-student">
-              <img
+              <SiteImage
                 src={s("school-day").image}
                 alt={s("school-day").alt}
                 width="540"
@@ -408,7 +409,7 @@ export default function Homepage({
             <div className="day-flow">
               {data.schedule.map((step, i) => (
                 <article className={`day-step step-${i}`} key={step.title}>
-                  <img
+                  <SiteImage
                     src={`/images/campus/${step.image}.webp`}
                     alt={`Illustrative ${step.title.toLowerCase()} scene`}
                     width="240"

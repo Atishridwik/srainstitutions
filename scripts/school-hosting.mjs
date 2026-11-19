@@ -18,6 +18,27 @@ if(action==='prepare'){
  const assigned=(await api('/v9/projects/'+project+'/domains')).domains;
  for(const name of domains)if(!assigned.some(d=>d.name===name))await api('/v10/projects/'+project+'/domains','POST',{name});
  await fs.writeFile('docs/dual-school/hosting-projects.json',JSON.stringify({name:'sra-web',id:project,rootDirectory:'apps/portal',repository:'https://github.com/Atishridwik/srainstitutions',domains},null,2));console.log('Configured one sra-web project with all five school subdomains.');
+}else if(action==='index-schools'){
+ for(const key of ['INDEXING_INTERNATIONAL','INDEXING_LITTLEBUDS'])await api('/v10/projects/'+project+'/env?upsert=true','POST',{key,value:'true',type:'plain',target:['production']});
+ console.log('Enabled crawling for both production school hosts.');
+}else if(action==='cloudinary'){
+ const source=(await fs.readFile('.data/cloudinary.env','utf8')).trim();
+ const value=source.slice('CLOUDINARY_URL='.length);
+ if(!source.startsWith('CLOUDINARY_URL=')||new URL(value).protocol!=='cloudinary:')throw new Error('Invalid Cloudinary configuration.');
+ try {
+   const {v2:cloudinary}=await import('cloudinary');
+   const credentials=new URL(value);
+   cloudinary.config({cloud_name:credentials.hostname,api_key:decodeURIComponent(credentials.username),api_secret:decodeURIComponent(credentials.password)});
+   await cloudinary.api.ping();
+ } catch {
+   throw new Error('Cloudinary credential verification failed.');
+ }
+ try {
+   await api('/v10/projects/'+project+'/env?upsert=true','POST',{key:'CLOUDINARY_URL',value,type:'sensitive',target:['production']});
+ } catch {
+   throw new Error('Unable to save the private Vercel variable.');
+ }
+ console.log('Cloudinary authenticated and saved as a private production variable on sra-web.');
 }else if(action==='dry'){
  const output=await run(['deploy','--project',project,'--dry','--json']);
  const report=JSON.parse(output);

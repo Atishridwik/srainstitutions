@@ -52,7 +52,8 @@ export default defineSchema({
   mediaFiles: defineTable({
     school: schoolId,
     name: v.string(),
-    storageId: v.id("_storage"),
+    storageId: v.optional(v.id("_storage")),
+    deleting: v.optional(v.boolean()),
     createdAt: v.number(),
-  }).index("by_name", ["name"]),
+  }).index("by_name", ["name"]).index("by_school", ["school"]),
 });

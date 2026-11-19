@@ -1,1 +1,1 @@
-export {POST} from "../../../../../../../admin/src/app/api/media/route";
+export {GET, POST, DELETE} from "../../../../../../../admin/src/app/api/media/route";

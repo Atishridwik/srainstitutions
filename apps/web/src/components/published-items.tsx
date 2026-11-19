@@ -1,3 +1,4 @@
+import { SiteImage } from "./site-image";
 import type { PublicItem } from "@sra/platform/content";
 export default function PublishedItems({
   items = [],
@@ -11,7 +12,7 @@ export default function PublishedItems({
         <article key={item.id}>
           {item.image && (
             <figure>
-              <img
+              <SiteImage
                 src={item.image}
                 alt={item.alt}
                 width="640"

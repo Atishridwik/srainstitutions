@@ -1,6 +1,8 @@
 "use client";
+import { SiteImage } from "./site-image";
 import Link from "next/link";
 import { useEffect, useState, type FormEvent, type KeyboardEvent } from "react";
+import { childAgeGroups } from "@sra/platform/validation";
 import {
   ArrowLeft,
   ArrowRight,
@@ -73,7 +75,7 @@ export function Header({ hero = false }: { hero?: boolean }) {
         className="brand"
         aria-label="SRA International School home"
       >
-        <img
+        <SiteImage
           src="/images/campus/logo.webp"
           width="92"
           height="92"
@@ -147,7 +149,7 @@ export function Gallery({
       aria-label="Campus architectural gallery"
       tabIndex={0}
     >
-      <img
+      <SiteImage
         src={`/images/campus/${names[index]}-1440.webp`}
         srcSet={[480, 768, 1080, 1440, 1672]
           .map((w) => `/images/campus/${names[index]}-${w}.webp ${w}w`)
@@ -279,7 +281,7 @@ export function Activities({ items }: { items?: ContentItem[] }) {
         tabIndex={0}
       >
         <figure>
-          <img
+          <SiteImage
             src={
               c.image.startsWith("/")
                 ? c.image
@@ -341,7 +343,7 @@ export function Care({
           ))}
         </div>
         <figure className="service-image">
-          <img
+          <SiteImage
             src={
               s.image.startsWith("/")
                 ? s.image
@@ -613,11 +615,18 @@ export function EnquiryForm({
             <option value="" disabled>
               Select class (1–7)
             </option>
-            {settings.availableClasses.map((n) => (
+            {settings.availableClasses.filter((n) => n >= 1 && n <= 7).map((n) => (
               <option key={n} value={n}>
                 Class {n}
               </option>
             ))}
+          </select>
+        </label>
+        <label>
+          Child’s age group (optional)
+          <select name="ageGroup" defaultValue="">
+            <option value="">Not shared</option>
+            {childAgeGroups.filter((age) => !age.startsWith("Under")).map((age) => <option key={age}>{age}</option>)}
           </select>
         </label>
         <label>

@@ -30,6 +30,7 @@
     "@sra/env": "*",
     "better-auth": "^1.7.25",
     "better-sqlite3": "^13.2.0",
+    "cloudinary": "^2.11.0",
     "convex": "^1.50.0",
     "dotenv": "^17.2.2",
     "kysely": "^0.29.9",
@@ -43,14 +44,14 @@
     "@sra/config": "*",
     "@types/better-sqlite3": "^9.6.0",
     "@types/pg": "^8.23.1",
+    "convex-test": "^0.0.71",
     "eslint": "^9.39.5",
     "eslint-config-next": "^16.4.6",
     "prettier": "^3.10.1",
     "tsx": "^4.23.15",
     "turbo": "^2.8.12",
     "typescript": "^5",
-    "vitest": "^5.1.0",
-    "convex-test": "^0.0.71"
+    "vitest": "^5.1.0"
   },
   "packageManager": "npm@10.8.2"
 }
