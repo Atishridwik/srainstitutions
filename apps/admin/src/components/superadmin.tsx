@@ -27,7 +27,7 @@ export default function SuperAdmin({
 
   useEffect(() => {
     const controller = new AbortController();
-    fetch("/api/access?accounts", { signal: controller.signal })
+    fetch("/api/access?accounts=1", { signal: controller.signal })
       .then(async (response) => {
         const result = await response.json();
         if (!response.ok || !Array.isArray(result)) throw new Error(result.error || "Could not load accounts.");

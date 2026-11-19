@@ -1,6 +1,6 @@
 import {chromium,expect} from '@playwright/test';
 import fs from 'node:fs/promises';
-import{randomUUID}from'node:crypto';
+import{randomBytes}from'node:crypto';
 const account=JSON.parse(await fs.readFile('.data/superadmin-account.json','utf8'));
 const browser=await chromium.launch({channel:'chrome',headless:true});
 const owner=await browser.newPage();const results={};
@@ -8,14 +8,14 @@ try{
  await owner.goto('http://localhost:3006/login');await owner.getByLabel('Username',{exact:true}).fill(account.username);await owner.getByLabel('Password',{exact:true}).fill(account.password);await owner.getByRole('button',{name:'Log in',exact:true}).click();await expect(owner.getByRole('heading',{name:'Super Admin',exact:true})).toBeVisible({timeout:30000});
  results.ownerLogin=true;await fs.mkdir('docs/dual-school',{recursive:true});await owner.screenshot({path:'docs/dual-school/superadmin.png',fullPage:true});
  console.log('Super Admin login verified.');
- const context=await browser.newContext();const applicant=await context.newPage();const username='qa_'+Date.now().toString(36),password=randomUUID()+'A9!';
+ const context=await browser.newContext();const applicant=await context.newPage();const username='qa_'+Date.now().toString(36),password=randomBytes(5).toString('base64url')+'!';
  await applicant.goto('http://localhost:3002/register');await applicant.getByLabel('Username',{exact:true}).fill(username);await applicant.getByLabel('Password',{exact:true}).fill(password);await applicant.getByRole('button',{name:'Create account',exact:true}).click();await expect(applicant.getByRole('heading',{name:'You’re on the waitlist'})).toBeVisible({timeout:30000});
  expect((await applicant.request.get('http://localhost:3002/api/manage/enquiries')).status()).toBe(403);results.waitlistDeniesAccess=true;
- const accounts=await (await owner.request.get('http://localhost:3006/api/access?accounts')).json();const pending=accounts.find(row=>row.username===username);expect(pending.status).toBe('pending');
+ const accounts=await (await owner.request.get('http://localhost:3006/api/access?accounts=1')).json();const pending=accounts.find(row=>row.username===username);expect(pending.status).toBe('pending');
  const approve=await owner.request.post('http://localhost:3006/api/access',{headers:{Origin:'http://localhost:3006'},data:{id:pending.id,status:'approved',role:'admin',school:'international'}});expect(approve.ok()).toBe(true);
  await applicant.reload();await expect(applicant.getByRole('heading',{name:'Admissions overview'})).toBeVisible({timeout:30000});results.approvalGrantsSchool=true;
  expect((await applicant.request.get('http://localhost:3007/api/manage/enquiries')).status()).toBe(403);
- expect((await applicant.request.get('http://localhost:3006/api/access?accounts')).status()).toBe(403);
+ expect((await applicant.request.get('http://localhost:3006/api/access?accounts=1')).status()).toBe(403);
  expect((await applicant.request.post('http://localhost:3006/api/access',{headers:{Origin:'http://localhost:3006'},data:{id:pending.id,status:'approved',role:'superadmin'}})).status()).toBe(403);results.crossSchoolAndRoleEscalationDenied=true;
  for(const[school,port]of[['international',3001],['littlebuds',3008]]){
    const form=await browser.newPage();await form.goto(`http://localhost:${port}${school==='international'?'/admission-enquiry':'/#admissions'}`);

@@ -108,9 +108,10 @@ export default function AccessLogin({
                 minLength={register ? 8 : undefined}
                 maxLength={128}
                 autoComplete={register ? "new-password" : "current-password"}
+                aria-describedby={register ? "password-length-help" : undefined}
               />
-              {register && <small>Use at least 8 characters.</small>}
             </label>
+            {register && <small id="password-length-help">Use at least 8 characters.</small>}
           </>
         )}
         <button disabled={busy}>
