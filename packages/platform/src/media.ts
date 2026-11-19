@@ -23,7 +23,7 @@ function cloudinaryConfig() {
   }
 }
 
-const cloudId = (school: string, name: string) => `sra/${school}/${name.slice(2, -5)}`;
+const cloudId = (school: string, name: string) => `sra/${school}/${name.replace(/^c-/, "").slice(0, -5)}`;
 
 function storage() {
   if (!process.env.MEDIA_STORAGE_BUCKET || !process.env.MEDIA_STORAGE_REGION)
@@ -117,22 +117,25 @@ export async function uploadImage(request: Request) {
     bytes: buffer.length,
   };
 }
-export async function readImage(name: string) {
+export async function readImage(name: string, publishedOnly = false) {
   if (!/^(?:c-)?[a-f0-9-]{36}\.webp$/.test(name))
     throw new HttpError(404, "Image not found.");
-  if(convexEnabled() && name.startsWith("c-")) {
-    const cloud = cloudinaryConfig();
-    const id = cloudId(await schoolId(), name);
-    const response = await fetch(`https://res.cloudinary.com/${cloud}/image/upload/${id}.webp`, {signal: AbortSignal.timeout(15000)});
+  if(convexEnabled()) {
+    const school = await schoolId();
+    const client = new ConvexHttpClient(process.env.CONVEX_URL || "https://honorable-ladybug-976.convex.cloud");
+    const useCloudinary = name.startsWith("c-") || await client.query(makeFunctionReference<"query">("media:isMigrated"), {name, school});
+    if (publishedOnly && useCloudinary) {
+      const published = await client.query(makeFunctionReference<"query">("media:isPublished"), {name, school});
+      if (!published) throw new HttpError(404, "Image not found.");
+    }
+    const url = useCloudinary
+      ? `https://res.cloudinary.com/${cloudinaryConfig()}/image/upload/${cloudId(school, name)}.webp`
+      : await client.query(makeFunctionReference<"query">("media:url"), {name, school});
+    if (!url) throw new HttpError(404, "Image not found.");
+    const response = await fetch(url, {signal: AbortSignal.timeout(15000)});
     if (response.status === 404) throw new HttpError(404, "Image not found.");
     if (!response.ok) throw new HttpError(503, "Image temporarily unavailable.");
     return new Uint8Array(await response.arrayBuffer());
-  }
-  if(convexEnabled()){
-    const client=new ConvexHttpClient(process.env.CONVEX_URL||"https://honorable-ladybug-976.convex.cloud");
-    const url=await client.query(makeFunctionReference<"query">("media:url"),{name,school:await schoolId()});
-    if(!url)throw new HttpError(404,"Image not found.");
-    const response=await fetch(url,{signal:AbortSignal.timeout(15000)});if(!response.ok)throw new HttpError(503,"Image temporarily unavailable.");return new Uint8Array(await response.arrayBuffer());
   }
   if (process.env.APP_MODE === "demo")
     return new Uint8Array(await readFile(localPath(name)));
@@ -151,7 +154,7 @@ export async function cloudinaryMediaList() {
 }
 
 export async function removeCloudinaryImage(name: string) {
-  if (!/^c-[a-f0-9-]{36}\.webp$/.test(name)) throw new HttpError(422, "Choose an uploaded Cloudinary image.");
+  if (!/^(?:c-)?[a-f0-9-]{36}\.webp$/.test(name)) throw new HttpError(422, "Choose an uploaded Cloudinary image.");
   cloudinaryConfig();
   const school = await schoolId();
   const client = await authenticatedClient();

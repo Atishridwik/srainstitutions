@@ -7,11 +7,13 @@
 | SEO on the website | Canonical routes, sitemap, metadata, school entity, breadcrumbs, and accessible campus imagery on `srainternational.srainstitutions.in` | Independent homepage and privacy canonicals, sitemap, metadata, and preschool entity on `sralittlebuds.srainstitutions.in` |
 | AEO on the website | Visible answers cover Classes 1–7, opening year, school hours, fees enquiries, and affiliation status | Existing visible parent questions and school details remain available in HTML and match the structured answers |
 | GEO on the website | The school entity identifies the upcoming campus, confirmed location, and planned services using explicit wording | The preschool entity uses its own name, contact, address, website, and early-years offerings |
-| Off-site SEO | Submit `https://srainternational.srainstitutions.in/sitemap.xml` to the verified Search Console domain property | Submit `https://sralittlebuds.srainstitutions.in/sitemap.xml` separately to that property |
+| Off-site SEO | Submitted `https://srainternational.srainstitutions.in/sitemap.xml` to the verified Search Console property and requested indexing for the homepage | Submitted `https://sralittlebuds.srainstitutions.in/sitemap.xml` separately and requested indexing for the homepage |
 | Off-site AEO | Use confirmed admissions and affiliation answers wherever the school controls an official listing | Use the academy's own admissions and programme answers on its official listings |
 | Off-site GEO | Link verified profiles to the International canonical host and use the confirmed address | Link verified profiles to the Little Buds canonical host and use its own address |
 
 The two production-only flags `INDEXING_INTERNATIONAL` and `INDEXING_LITTLEBUDS` control crawl eligibility. Preview deployments, private routes, and the three admin hosts remain excluded. Search Console submissions can be monitored independently by host. External profile changes require access to those profiles and confirmed listing facts. Google Search and AI features use the same crawl, indexing, helpful content, and eligibility foundations.
+
+Google Search Console displayed **Success** for both sitemap fetches on 19 November 2026 and acknowledged both homepage indexing requests. Google determines when pages enter its index. No external directory profile was modified.
 
 Public canonical origin: `https://srainternational.srainstitutions.in`. Public routes have distinct metadata, canonical URLs, one primary heading and server-rendered factual content. Homepage School/WebSite JSON-LD uses only the confirmed identity/address and planned opening/curriculum status. No ratings, coordinates, affiliation IDs or social profiles are fabricated.
 

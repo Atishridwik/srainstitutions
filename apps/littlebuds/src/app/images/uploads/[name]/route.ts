@@ -5,11 +5,11 @@ export async function GET(
 ) {
   try {
     return new Response(
-      new Uint8Array(await readImage((await params).name)).buffer,
+      new Uint8Array(await readImage((await params).name, true)).buffer,
       {
         headers: {
           "Content-Type": "image/webp",
-          "Cache-Control": "public, max-age=31536000, immutable",
+          "Cache-Control": "public, max-age=60, s-maxage=60",
           "X-Content-Type-Options": "nosniff",
         },
       },

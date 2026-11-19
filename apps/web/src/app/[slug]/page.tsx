@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { headers } from "next/headers";
-import { getSnapshot } from "@sra/platform/service";
+import { publishedSchool } from "../published";
 import {
   facilities,
   stages,
@@ -82,7 +82,7 @@ export default async function Page({
   const { slug } = await params;
   const page = pages[slug];
   if (!page) notFound();
-  const data = await getSnapshot();
+  const data = await publishedSchool();
   const nonce = (await headers()).get("x-nonce") || undefined;
   const schema = {
     "@context": "https://schema.org",

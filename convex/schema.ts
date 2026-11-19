@@ -53,6 +53,7 @@ export default defineSchema({
     school: schoolId,
     name: v.string(),
     storageId: v.optional(v.id("_storage")),
+    migratedToCloudinary: v.optional(v.boolean()),
     deleting: v.optional(v.boolean()),
     createdAt: v.number(),
   }).index("by_name", ["name"]).index("by_school", ["school"]),

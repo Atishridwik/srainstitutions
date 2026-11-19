@@ -1,6 +1,6 @@
 import { headers } from "next/headers";
 import Homepage from "../components/homepage";
-import { getSnapshot } from "@sra/platform/service";
+import { publishedSchool } from "./published";
 import { PUBLIC_ORIGIN } from "@sra/platform/content";
 export const dynamic = "force-dynamic";
 export const metadata = {
@@ -19,7 +19,7 @@ export const metadata = {
   },
 };
 export default async function Page() {
-  const data = await getSnapshot();
+  const data = await publishedSchool();
   const nonce = (await headers()).get("x-nonce") || undefined;
   const schema = {
     "@context": "https://schema.org",

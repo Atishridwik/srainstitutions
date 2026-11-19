@@ -7,7 +7,7 @@ import "@fontsource/playfair-display/400.css";
 import "@fontsource/playfair-display/500-italic.css";
 import "./styles.css";
 import { PUBLIC_ORIGIN } from "@sra/platform/content";
-import { getSnapshot } from "@sra/platform/service";
+import { publishedSchool } from "./published";
 import { SiteImages } from "../components/site-image";
 import { schoolIndexing } from "@sra/platform/indexing";
 export const metadata: Metadata = {
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   robots: { index: schoolIndexing("international"), follow: true, googleBot: { index: schoolIndexing("international"), follow: true, "max-image-preview": "large", "max-snippet": -1 } },
 };
 export default async function Layout({ children }: { children: React.ReactNode }) {
-  const { media } = await getSnapshot();
+  const { media } = await publishedSchool();
   return (
     <html lang="en-IN">
       <body>
