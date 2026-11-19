@@ -1,6 +1,27 @@
 import fs from 'node:fs/promises';
-import {fileURLToPath}from'node:url';
-process.chdir(fileURLToPath(new URL('..',import.meta.url)));
-const target='apps/portal/public';await fs.mkdir(target,{recursive:true});
-for(const source of ['apps/web/public','apps/littlebuds/public'])for(const name of await fs.readdir(source)){await fs.cp(source+'/'+name,target+'/'+name,{recursive:true,force:false,errorOnExist:false});}
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+
+const root = fileURLToPath(new URL('..', import.meta.url));
+const target = path.join(root, 'apps/portal/public');
+const required = [
+  'apps/web/public/images/campus/logo.webp',
+  'apps/web/public/images/campus/front-1440.webp',
+  'apps/littlebuds/public/images/logo.jpeg',
+  'apps/admin/public/fonts/inter.woff2',
+  'apps/admin/public/images/logo.webp',
+];
+
+// Check the source tree so caches cannot hide missing deployment inputs.
+for (const file of required) await fs.access(path.join(root, file));
+
+for (const directory of ['apps/web/public', 'apps/littlebuds/public']) {
+  const source = path.join(root, directory);
+  for (const name of await fs.readdir(source)) {
+    await fs.cp(path.join(source, name), path.join(target, name), {recursive: true});
+  }
+}
+
+await fs.copyFile(path.join(root, 'apps/admin/public/fonts/inter.woff2'), path.join(target, 'fonts/inter.woff2'));
+await fs.copyFile(path.join(root, 'apps/admin/public/images/logo.webp'), path.join(target, 'images/logo.webp'));
 console.log('Synchronized optimized school assets for the unified project.');
