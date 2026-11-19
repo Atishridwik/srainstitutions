@@ -131,7 +131,7 @@ const labels: Record<string, string> = {
   mapUrl: "Verified Google Maps URL",
   lunchPolicy: "Compulsory paid lunch policy",
   schoolHours: "School hours (calculated from arrival and dismissal)",
-  password: "Initial password (at least 12 characters)",
+  password: "Initial password (at least 8 characters)",
 };
 const options: Record<string, string[]> = {
   role: [...roles],

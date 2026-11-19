@@ -59,7 +59,7 @@ export function createAuth(ctx: GenericCtx<DataModel>) {
     trustedOrigins: [...origins, ...localOrigins],
     emailAndPassword: {
       enabled: true,
-      minPasswordLength: 12,
+      minPasswordLength: 8,
       maxPasswordLength: 128,
       requireEmailVerification: false,
     },

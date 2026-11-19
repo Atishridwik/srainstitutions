@@ -21,7 +21,7 @@ function createAuth() {
     emailAndPassword: {
       enabled: true,
       disableSignUp: process.env.BOOTSTRAP_ADMIN !== "true",
-      minPasswordLength: 12,
+      minPasswordLength: 8,
       revokeSessionsOnPasswordReset: true,
       sendResetPassword: async ({ user, url }) => {
         if (!process.env.EMAIL_API_KEY || !process.env.EMAIL_FROM)

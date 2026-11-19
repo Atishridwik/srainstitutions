@@ -693,7 +693,7 @@ export async function adminWrite(
       .object({
         name: text(100).min(2),
         email: z.email().max(200),
-        password: z.string().min(12).max(128),
+        password: z.string().min(8).max(128),
         role: z.enum(roles),
         active: z.boolean(),
       })

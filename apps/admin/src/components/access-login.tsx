@@ -105,10 +105,11 @@ export default function AccessLogin({
                 name="password"
                 type="password"
                 required
-                minLength={12}
+                minLength={register ? 8 : undefined}
                 maxLength={128}
                 autoComplete={register ? "new-password" : "current-password"}
               />
+              {register && <small>Use at least 8 characters.</small>}
             </label>
           </>
         )}

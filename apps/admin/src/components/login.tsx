@@ -121,7 +121,7 @@ export default function Login({ mode }: { mode: string }) {
             <input
               name="password"
               type="password"
-              minLength={12}
+              minLength={mode === "reset-password" ? 8 : undefined}
               maxLength={128}
               required
               autoComplete={

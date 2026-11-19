@@ -20,19 +20,34 @@ export default function SuperAdmin({
     [message, setMessage] = useState(""),
     [version, setVersion] = useState(0),
     [busy, setBusy] = useState("");
+  const [showAll, setShowAll] = useState(false);
+  const [loadState, setLoadState] = useState<"loading" | "ready" | "error">("loading");
+  const pending = accounts.filter((account) => account.status === "pending");
+  const visibleAccounts = showAll ? accounts : pending;
+
   useEffect(() => {
     const controller = new AbortController();
     fetch("/api/access?accounts", { signal: controller.signal })
       .then(async (response) => {
         const result = await response.json();
-        if (!response.ok) throw new Error(result.error);
+        if (!response.ok || !Array.isArray(result)) throw new Error(result.error || "Could not load accounts.");
         setAccounts(result);
+        setLoadState("ready");
       })
       .catch((error) => {
-        if (error.name !== "AbortError") setMessage(error.message);
+        if (error.name !== "AbortError") {
+          setLoadState("error");
+          setMessage(error.message);
+        }
       });
     return () => controller.abort();
   }, [version]);
+
+  function refreshAccounts() {
+    setLoadState("loading");
+    setVersion((current) => current + 1);
+  }
+
   async function review(account: Account, status: string) {
     setBusy(account.id);
     setMessage("");
@@ -52,7 +67,7 @@ export default function SuperAdmin({
       const result = await response.json();
       if (!response.ok) throw new Error(result.error);
       setMessage("Account access updated.");
-      setVersion((v) => v + 1);
+      refreshAccounts();
     } catch (error) {
       setMessage(error instanceof Error ? error.message : "Update failed.");
     } finally {
@@ -92,12 +107,22 @@ export default function SuperAdmin({
         </a>
       </div>
       <section className="panel">
-        <h2>Account approvals & roles</h2>
+        <div className="panel-title">
+          <h2>{showAll ? "All admin accounts" : "Admin waitlist"}</h2>
+          <div className="actions">
+            <button className="secondary" onClick={() => setShowAll(!showAll)}>
+              {showAll ? `Waitlist (${pending.length})` : "View all accounts"}
+            </button>
+            <button className="secondary" disabled={loadState === "loading"} onClick={() => { setMessage(""); refreshAccounts(); }}>
+              Refresh accounts
+            </button>
+          </div>
+        </div>
         <p>
           New accounts stay on the waitlist until approved. School Admins have
           access to their assigned school only.
         </p>
-        <p role="status">{message}</p>
+        <p role="status">{loadState === "loading" ? "Loading accounts…" : message}</p>
         <div
           className="table-scroll"
           tabIndex={0}
@@ -115,7 +140,7 @@ export default function SuperAdmin({
               </tr>
             </thead>
             <tbody>
-              {accounts.map((account) => (
+              {loadState === "ready" && visibleAccounts.map((account) => (
                 <tr key={account.id}>
                   <td>{account.username}</td>
                   <td>
@@ -195,7 +220,9 @@ export default function SuperAdmin({
             </tbody>
           </table>
         </div>
-        {!accounts.length && <p className="empty">No accounts to display.</p>}
+        {loadState === "ready" && !visibleAccounts.length && (
+          <p className="empty">{showAll ? "No accounts to display." : "No accounts are waiting for approval."}</p>
+        )}
       </section>
     </main>
   );
