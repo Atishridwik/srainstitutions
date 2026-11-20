@@ -1,1 +1,2 @@
-export {default, metadata} from "../../../../../littlebuds/src/app/page";
+export {default, generateMetadata} from "../../../../../littlebuds/src/app/page";
+export const dynamic = "force-dynamic";

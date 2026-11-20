@@ -4,8 +4,8 @@
 
 | Work | SRA International School | SRA Little Buds Academy |
 | --- | --- | --- |
-| SEO on the website | Canonical routes, sitemap, metadata, school entity, breadcrumbs, and accessible campus imagery on `srainternational.srainstitutions.in` | Independent homepage and privacy canonicals, sitemap, metadata, and preschool entity on `sralittlebuds.srainstitutions.in` |
-| AEO on the website | Visible answers cover Classes 1–7, opening year, school hours, fees enquiries, and affiliation status | Existing visible parent questions and school details remain available in HTML and match the structured answers |
+| SEO on the website | Canonical routes, sitemap, metadata, school entity, breadcrumbs, and accessible campus imagery on `srainternational.srainstitutions.in` | Independent homepage, programmes, admissions and contact pages with school-specific metadata and sitemap on `sralittlebuds.srainstitutions.in` |
+| AEO on the website | Visible answers cover Classes 1–7, opening year, school hours, fees enquiries, and affiliation status | Parent FAQs, programme explanations, visit guidance and admissions steps are available in server-rendered HTML |
 | GEO on the website | The school entity identifies the upcoming campus, confirmed location, and planned services using explicit wording | The preschool entity uses its own name, contact, address, website, and early-years offerings |
 | Off-site SEO | Submitted `https://srainternational.srainstitutions.in/sitemap.xml` to the verified Search Console property and requested indexing for the homepage | Submitted `https://sralittlebuds.srainstitutions.in/sitemap.xml` separately and requested indexing for the homepage |
 | Off-site AEO | Use confirmed admissions and affiliation answers wherever the school controls an official listing | Use the academy's own admissions and programme answers on its official listings |
@@ -18,6 +18,12 @@ Google Search Console displayed **Success** for both sitemap fetches on 19 Novem
 Each school homepage links a dedicated 192 × 192 PNG favicon derived from its official logo. Canonicals, sitemap home URLs, site names and school entity IDs agree on each school's own subdomain. International describes the planned primary and middle school in Sulur in its homepage metadata and visible academic content. Little Buds retains its kindergarten metadata and early-years content.
 
 The institutions directory uses its own neutral SRA icon. The apex and `www` allow crawling so Google can process the redirect and the directory's `noindex, follow` directive. This lets the obsolete Little Buds listing at the parent domain drop out after Google's next crawl. Private hosts and Vercel aliases remain excluded.
+
+## Automatic search updates
+
+When staff publish hero wording through Website Customisations, that school's homepage search description, social sharing description and WebPage structured data read its published copy. The school's name, canonical host, favicon and core search title stay stable. The homepage sitemap entry includes the actual publication time and leaves out the date when there is no CMS publication. Saving identical copy does not update the timestamp.
+
+Under Enquiries, Search content priorities automatically groups the last 90 days of eligible records by the school's allowed classes or programmes. Invalid or duplicate records, archived records and groups below five are excluded. Staff can use the results to decide which eligibility and admissions answers to improve. These suggestions are private. Personal details, free-text answers, individual records and enquiry counts are kept out of public pages, sitemaps and structured data.
 
 Public canonical origin: `https://srainternational.srainstitutions.in`. Public routes have distinct metadata, canonical URLs, one primary heading and server-rendered factual content. Homepage School/WebSite JSON-LD uses only the confirmed identity/address and planned opening/curriculum status. No ratings, coordinates, affiliation IDs or social profiles are fabricated.
 

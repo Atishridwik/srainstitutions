@@ -1,1 +1,1 @@
-export {default} from "../../../../../../littlebuds/src/app/privacy-policy/page";
+export {default, metadata} from "../../../../../../littlebuds/src/app/privacy-policy/page";

@@ -1,4 +1,12 @@
 import Link from "next/link";
+import { schoolPageMetadata } from "@/lib/seo";
+
+export const metadata = schoolPageMetadata(
+  "/privacy-policy",
+  "Privacy Policy | SRA Little Buds Academy",
+  "How SRA Little Buds Academy handles admissions enquiries and requests about personal information.",
+  false,
+);
 export default function Privacy() {
   return (
     <main className="privacy-content">
@@ -13,6 +21,11 @@ export default function Privacy() {
         Contact details are stored in the school’s restricted admissions system.
         Staff accounts require approval, and school access is limited by role.
         Enquiry information is not sent to ordinary analytics services.
+      </p>
+      <p>
+        Authorized school staff use grouped programme enquiry counts to decide
+        which admissions guidance needs more detail. Enquiry records and these
+        counts stay in the private admin panel.
       </p>
       <p>
         To request correction or deletion, contact the school using the contact

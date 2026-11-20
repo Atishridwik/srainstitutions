@@ -1,20 +1,33 @@
 import SchoolHomepage from "@/components/school-homepage";
-import { homepageMetadata, schoolStructuredData } from "@/lib/seo";
+import { schoolPageMetadata, schoolStructuredData } from "@/lib/seo";
 import { headers } from "next/headers";
-import { convexEnabled, remoteSnapshot } from "@sra/platform/convex";
-import type { HeroCopy } from "@sra/platform/website-media";
+import { publishedLittleBuds } from "@/lib/published";
+import { school } from "@/lib/site";
+import { publishedSearchDescription } from "@sra/platform/search";
 
-export const metadata = homepageMetadata;
+async function searchCopy() {
+  const content = await publishedLittleBuds();
+  const description = publishedSearchDescription(
+    school.description,
+    "Montessori-inspired preschool and kindergarten in Sulur, Coimbatore.",
+    content?.searchUpdatedAt ? content.hero.body : undefined,
+  );
+  return { content, description };
+}
+
+export async function generateMetadata() {
+  return schoolPageMetadata("/", school.title, (await searchCopy()).description);
+}
+
 export default async function Home() {
-  const nonce = (await headers()).get("x-nonce") || undefined;
-  const content = convexEnabled() ? await remoteSnapshot<{ hero: HeroCopy }>().catch(() => null) : null;
+  const [requestHeaders, { content, description }] = await Promise.all([headers(), searchCopy()]);
   return (
     <>
       <script
-        nonce={nonce}
+        nonce={requestHeaders.get("x-nonce") || undefined}
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(schoolStructuredData).replace(/</g, "\\u003c"),
+          __html: JSON.stringify(schoolStructuredData(description, content?.searchUpdatedAt)).replace(/</g, "\\u003c"),
         }}
       />
       <SchoolHomepage hero={content?.hero} />

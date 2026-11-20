@@ -24,6 +24,7 @@ import {
   csvCell,
 } from "../packages/platform/src/validation";
 import { sections, schedule, settings } from "../packages/platform/src/content";
+import { enquirySearchTopics, publishedSearchDescription } from "../packages/platform/src/search";
 beforeAll(async () => {
   await migrate();
   await getDb()
@@ -46,6 +47,37 @@ const input = () => ({
   consent: true,
   startedAt: Date.now() - 5000,
   idempotencyKey: randomUUID(),
+});
+
+describe("school search signals", () => {
+  it("keeps a fallback until published copy is available and limits long descriptions", () => {
+    expect(publishedSearchDescription("Default", "School context.", " \n ")).toBe("Default");
+    expect(publishedSearchDescription("Default", "School context.", "Learn through\n  play.")).toBe("School context. Learn through play.");
+    const summary = publishedSearchDescription("Default", "School context.", "Education ".repeat(40));
+    expect(summary.length).toBeLessThanOrEqual(200);
+    expect(summary.endsWith("Education…")).toBe(true);
+  });
+
+  it("uses only recent, eligible records for the selected school", () => {
+    const today = "2026-11-20T12:00:00.000Z";
+    const row = (classRequested: number | string, createdAt = today, status = "New") => ({
+      classRequested, createdAt, status, parentName: "Private example",
+    });
+    const enquiries = [
+      ...Array.from({ length: 6 }, () => row("LKG")),
+      ...Array.from({ length: 5 }, () => row("Pre-KG")),
+      ...Array.from({ length: 5 }, () => row(3)),
+      ...Array.from({ length: 4 }, () => row("UKG")),
+      row("UKG", today, "Invalid / Duplicate"),
+      row("UKG", "2026-07-20T12:00:00.000Z"),
+      row("UKG", "2026-11-21T12:00:00.000Z"),
+    ];
+    const now = Date.parse(today);
+    expect(enquirySearchTopics("littlebuds", enquiries, now)).toEqual([
+      { label: "LKG", count: 6 }, { label: "Pre-KG", count: 5 },
+    ]);
+    expect(enquirySearchTopics("international", enquiries, now)).toEqual([{ label: "Class 3", count: 5 }]);
+  });
 });
 describe("enquiry persistence", () => {
   it("normalizes Indian numbers", () =>

@@ -306,6 +306,11 @@ export default async function Page({
               to authorized staff. Names, phone numbers and private notes are
               not sent to ordinary analytics services.
             </p>
+            <p>
+              Authorized staff use grouped class enquiry counts to decide
+              which admissions guidance needs more detail. The records and
+              counts stay in the private admin panel.
+            </p>
             <h2>Storage and retention</h2>
             <p>
               Enquiries are confirmed only after successful storage. Records may

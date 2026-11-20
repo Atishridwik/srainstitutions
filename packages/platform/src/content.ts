@@ -480,6 +480,7 @@ export type Snapshot = {
   schedule: typeof schedule;
   resources: Record<string, PublicItem[]>;
   media?: import("./website-media").ImageSlot[];
+  searchUpdatedAt?: string;
 };
 export type PublicItem = {
   id: string;

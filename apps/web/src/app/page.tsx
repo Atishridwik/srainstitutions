@@ -2,30 +2,33 @@ import { headers } from "next/headers";
 import type { Metadata } from "next";
 import Homepage from "../components/homepage";
 import { publishedSchool } from "./published";
-import { PUBLIC_ORIGIN, settings } from "@sra/platform/content";
+import { PUBLIC_ORIGIN, settings, type Snapshot } from "@sra/platform/content";
+import { publishedSearchDescription } from "@sra/platform/search";
 export const dynamic = "force-dynamic";
 const schoolName = settings.name;
 const homepage = `${PUBLIC_ORIGIN}/`;
-const description = "SRA International School is a planned primary and middle school in Sengathurai, Sulur, Coimbatore. Opening in 2027–28 with Classes 1–7. Admission enquiries open.";
-export const metadata: Metadata = {
-  title: {
-    absolute: `${schoolName} | Primary School in Sulur, Coimbatore`,
-  },
-  description,
-  alternates: { canonical: homepage },
-  openGraph: {
-    type: "website",
-    locale: "en_IN",
-    siteName: schoolName,
-    title: schoolName,
+const schoolContext = "SRA International School is a planned primary and middle school in Sengathurai, Sulur, Coimbatore.";
+
+function searchDescription(data: Snapshot) {
+  const fallback = `${schoolContext} Opening in ${data.settings.academicYear} with Classes 1–7. ${data.settings.admissionStatus}.`;
+  return publishedSearchDescription(fallback, schoolContext, data.searchUpdatedAt ? data.sections[0].body : undefined);
+}
+
+export async function generateMetadata(): Promise<Metadata> {
+  const description = searchDescription(await publishedSchool());
+  return {
+    title: { absolute: `${schoolName} | Primary School in Sulur, Coimbatore` },
     description,
-    url: homepage,
-    images: ["/images/campus/front-1440.webp"],
-  },
-};
+    alternates: { canonical: homepage },
+    openGraph: {
+      type: "website", locale: "en_IN", siteName: schoolName, title: schoolName,
+      description, url: homepage, images: ["/images/campus/front-1440.webp"],
+    },
+  };
+}
 export default async function Page() {
-  const data = await publishedSchool();
-  const nonce = (await headers()).get("x-nonce") || undefined;
+  const [data, requestHeaders] = await Promise.all([publishedSchool(), headers()]);
+  const description = searchDescription(data);
   const schema = {
     "@context": "https://schema.org",
     "@graph": [
@@ -36,7 +39,7 @@ export default async function Page() {
         url: homepage,
         logo: PUBLIC_ORIGIN + "/images/campus/logo.webp",
         description:
-          "Planned primary and middle school in Sengathurai, Sulur, Coimbatore. Opening in 2027–28 with Classes 1–7 and a planned CBSE curriculum. Affiliation application in progress.",
+          `Planned primary and middle school in Sengathurai, Sulur, Coimbatore. Opening in ${data.settings.academicYear} with Classes 1–7 and a planned CBSE curriculum. Affiliation application in progress.`,
         address: {
           "@type": "PostalAddress",
           streetAddress: "SF No. 118/6A1, Ondiveeran Thottam, Sengathurai",
@@ -64,6 +67,7 @@ export default async function Page() {
         url: homepage,
         name: schoolName,
         description,
+        dateModified: data.searchUpdatedAt,
         inLanguage: "en-IN",
         isPartOf: {"@id": PUBLIC_ORIGIN + "/#website"},
         mainEntity: {"@id": PUBLIC_ORIGIN + "/#school"},
@@ -73,7 +77,7 @@ export default async function Page() {
   return (
     <>
       <script
-        nonce={nonce}
+        nonce={requestHeaders.get("x-nonce") || undefined}
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(schema).replace(/</g, "\\u003c"),

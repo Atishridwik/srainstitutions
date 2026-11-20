@@ -1,5 +1,10 @@
 import { PUBLIC_ORIGIN } from "@sra/platform/content";
-export default function sitemap() {
+import { publishedSchool } from "./published";
+
+export const dynamic = "force-dynamic";
+
+export default async function sitemap() {
+  const { searchUpdatedAt } = await publishedSchool();
   return [
     "",
     "about",
@@ -13,7 +18,6 @@ export default function sitemap() {
     "privacy-policy",
   ].map((p) => ({
     url: `${PUBLIC_ORIGIN}/${p}`,
-    changeFrequency: "monthly" as const,
-    priority: p ? 0.7 : 1,
+    ...(p ? {} : { lastModified: searchUpdatedAt }),
   }));
 }

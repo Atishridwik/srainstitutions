@@ -1,27 +1,28 @@
 import type { Metadata } from "next";
 import { QUESTIONS } from "@/components/sections/contact";
-import { PUBLIC_ORIGIN, PARENT_ORIGIN, school } from "./site";
+import { PUBLIC_ORIGIN, school } from "./site";
 import { schoolIndexing } from "@sra/platform/indexing";
 
 const homepage = `${PUBLIC_ORIGIN}/`;
 
-export const homepageMetadata: Metadata = {
-  title: { absolute: school.title },
-  description: school.description,
-  alternates: { canonical: homepage },
-  robots: { index: schoolIndexing("littlebuds"), follow: true, googleBot: { index: schoolIndexing("littlebuds"), follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 } },
-  openGraph: {
-    type: "website", locale: "en_IN", url: homepage, siteName: school.name,
-    title: school.title, description: school.description,
-    images: [{ url: `${PUBLIC_ORIGIN}/images/logo.jpeg`, width: 1080, height: 1080, alt: `${school.name} — Kindergarten in Sulur, Coimbatore` }],
-  },
-  twitter: { card: "summary_large_image", title: school.title, description: school.description, images: [`${PUBLIC_ORIGIN}/images/logo.jpeg`] },
-  verification: { google: process.env.GOOGLE_VERIFICATION_LITTLEBUDS || process.env.GOOGLE_SITE_VERIFICATION || undefined },
-  other: process.env.BING_SITE_VERIFICATION ? { "msvalidate.01": process.env.BING_SITE_VERIFICATION } : undefined,
-  category: "Education",
-};
+export function schoolPageMetadata(path: string, title: string, description: string, indexable = true): Metadata {
+  const url = PUBLIC_ORIGIN + path;
+  const index = indexable && schoolIndexing("littlebuds");
+  const logo = `${PUBLIC_ORIGIN}/images/logo.jpeg`;
+  return {
+    title: { absolute: title },
+    description,
+    alternates: { canonical: url },
+    robots: { index, follow: true, googleBot: { index, follow: true, "max-image-preview": "large", "max-snippet": -1 } },
+    openGraph: {
+      type: "website", locale: "en_IN", url, siteName: school.name, title, description,
+      images: [{ url: logo, width: 1080, height: 1080, alt: `${school.name} logo` }],
+    },
+    twitter: { card: "summary_large_image", title, description, images: [logo] },
+  };
+}
 
-export const schoolStructuredData = {
+export const schoolStructuredData = (description: string, dateModified?: string) => ({
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -31,7 +32,6 @@ export const schoolStructuredData = {
       foundingDate: school.founded, telephone: school.telephone,
       address: { "@type": "PostalAddress", streetAddress: school.streetAddress, addressLocality: school.addressLocality, addressRegion: school.addressRegion, postalCode: school.postalCode, addressCountry: school.country },
       hasMap: school.directions,
-      parentOrganization: { "@type": "EducationalOrganization", "@id": `${PARENT_ORIGIN}/#organization`, name: "SRA Institutions", url: PARENT_ORIGIN },
       contactPoint: { "@type": "ContactPoint", telephone: school.telephone, contactType: "admissions enquiries", url: `${PUBLIC_ORIGIN}/#admissions` },
     },
     {
@@ -40,7 +40,7 @@ export const schoolStructuredData = {
     },
     {
       "@type": "WebPage", "@id": `${PUBLIC_ORIGIN}/#webpage`, url: homepage, name: school.title,
-      description: school.description, inLanguage: "en-IN", isPartOf: { "@id": `${PUBLIC_ORIGIN}/#website` },
+      description, dateModified, inLanguage: "en-IN", isPartOf: { "@id": `${PUBLIC_ORIGIN}/#website` },
       mainEntity: { "@id": `${PUBLIC_ORIGIN}/#school` }, hasPart: [{ "@id": `${PUBLIC_ORIGIN}/#programs-list` }, { "@id": `${PUBLIC_ORIGIN}/#parent-questions` }],
     },
     {
@@ -54,4 +54,4 @@ export const schoolStructuredData = {
       mainEntity: QUESTIONS.map(([name, text]) => ({ "@type": "Question", name, acceptedAnswer: { "@type": "Answer", text } })),
     },
   ],
-};
+});

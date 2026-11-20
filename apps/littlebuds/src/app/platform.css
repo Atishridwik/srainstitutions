@@ -22,6 +22,15 @@
   font-size: 16px;
   line-height: 1.8;
 }
+.littlebuds-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+}
+.littlebuds-footer-links a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
 .privacy-content {
   max-width: 900px;
   margin: 60px auto;
@@ -31,6 +40,38 @@
 }
 .privacy-content p {
   margin: 24px 0;
+}
+.littlebuds-information h1 {
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  line-height: 1.2;
+  margin: 20px 0;
+}
+.littlebuds-information h2 {
+  font-size: 1.4rem;
+  margin-top: 24px;
+}
+.littlebuds-information a:not(.button) {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.littlebuds-information ol {
+  padding-inline-start: 1.6em;
+}
+.littlebuds-information li + li {
+  margin-top: 0.65em;
+}
+.littlebuds-programme-guide {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 20px;
+}
+.littlebuds-programme-guide section {
+  padding: 10px 20px;
+  border: 1px solid #c9dce8;
+  border-radius: 16px;
+}
+.littlebuds-programme-guide h2 {
+  margin-top: 8px;
 }
 .enquiry-panel input,
 .enquiry-panel select,

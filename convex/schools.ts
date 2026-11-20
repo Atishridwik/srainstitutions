@@ -26,6 +26,7 @@ import {
 import { settingsSchema, formatTime } from "../packages/platform/src/settings";
 import { mediaCatalog } from "../apps/littlebuds/src/lib/media/catalog";
 import { internationalImageSlots, littleBudsHero } from "../packages/platform/src/website-media";
+import { enquirySearchTopics } from "../packages/platform/src/search";
 const mediaVariant = z
   .object({
     url: z.string().regex(/^\/images\/uploads\/(?:c-)?[a-f0-9-]{36}\.webp$/),
@@ -216,21 +217,31 @@ async function content(ctx: Ctx, school: School): Promise<Snapshot> {
           : [];
       })
       .sort((a, b) => a - b);
-  const hero = heroSchema.safeParse((await record(ctx, school, "hero-copy"))?.data);
-  if (hero.success) result.sections[0] = { ...result.sections[0], ...hero.data };
+  const publishedHero = await record(ctx, school, "hero-copy");
+  const hero = heroSchema.safeParse(publishedHero?.data);
+  if (publishedHero && hero.success) {
+    result.sections[0] = { ...result.sections[0], ...hero.data };
+    result.searchUpdatedAt = publishedHero.updatedAt;
+  }
   return result;
 }
 export const publicContent = query({
   args: { school: schoolId },
-  handler: async (ctx, args) =>
-    args.school === "international"
-      ? await content(ctx, args.school)
-      : {
-          media: (await rows(ctx, args.school, "media")).map((r) => r.data),
-          settings:
-            (await record(ctx, args.school, "school-settings"))?.data || null,
-          hero: (await record(ctx, args.school, "hero-copy"))?.data || littleBudsHero,
-        },
+  handler: async (ctx, { school }) => {
+    if (school === "international") return content(ctx, school);
+    const [media, settings, publishedHero] = await Promise.all([
+      rows(ctx, school, "media"),
+      record(ctx, school, "school-settings"),
+      record(ctx, school, "hero-copy"),
+    ]);
+    const hero = heroSchema.safeParse(publishedHero?.data);
+    return {
+      media: media.map((row) => row.data),
+      settings: settings?.data || null,
+      hero: hero.success ? hero.data : littleBudsHero,
+      ...(publishedHero && hero.success ? { searchUpdatedAt: publishedHero.updatedAt } : {}),
+    };
+  },
 });
 const littleEnquiry = z
   .object({
@@ -511,6 +522,7 @@ export const read = query({
         total: found.length,
         page,
         breakdown,
+        searchTopics: enquirySearchTopics(school, all, Date.now()),
         filters: { areas: counts(all, (r) => r.residentialArea), ages: counts(all, (r) => r.ageGroup), grades: counts(all, (r) => r.classRequested), sources: counts(all, (r) => r.source), campaigns: counts(all, campaign) },
       };
     }
@@ -744,7 +756,11 @@ export const write = mutation({
         );
       } else if (module === "hero-copy") {
         if (method !== "PATCH") fail(405, "Use Save to publish hero copy.");
-        await put(ctx, school, "hero-copy", "hero-copy", heroSchema.parse(args.input));
+        const next = heroSchema.parse(args.input);
+        const old = heroSchema.safeParse((await record(ctx, school, "hero-copy"))?.data);
+        if (old.success && next.eyebrow === old.data.eyebrow && next.title === old.data.title && next.body === old.data.body)
+          return { stored: true };
+        await put(ctx, school, "hero-copy", "hero-copy", next);
       } else if (module === "media") {
         const catalogue = school === "littlebuds" ? mediaCatalog : internationalImageSlots;
         if (!catalogue.some((slot) => slot.id === id)) fail(422, "Unknown website image position.");

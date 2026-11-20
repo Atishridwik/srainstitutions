@@ -16,6 +16,7 @@ type Lead = {
 type Report = {
   rows: Lead[]; total: number; breakdown: Record<string, Count[]>;
   filters: Partial<Record<"areas" | "ages" | "grades" | "sources" | "campaigns", Count[]>>;
+  searchTopics?: Count[];
 };
 
 async function api<T>(path: string, init?: RequestInit): Promise<T> {
@@ -236,6 +237,16 @@ function Enquiries({ school }: { school: School }) {
       <div className="actions"><a className="secondary" href={`/api/manage/enquiries/export?aggregate=1${exportQuery}`}>Export analysis CSV</a><a className="secondary" href={`/api/manage/enquiries/export?detail=1${exportQuery}`}>Export filtered enquiries CSV</a></div>
       <p role="status">{message}</p>
     </section>
+    {report?.searchTopics && <section className="panel">
+      <h2>Search content priorities</h2>
+      <p>Recent admissions interest helps identify which grade or programme needs clearer guidance. These counts cover the last 90 days for this school.</p>
+      {report.searchTopics.length ? <ul>{report.searchTopics.map(({ label, count }) =>
+        <li key={label}><strong>{label}</strong> · {count} enquiries. Review the eligibility and enquiry steps for this stage.</li>
+      )}</ul> : <p>Priorities appear once a grade or programme has at least five eligible enquiries.</p>}
+      <a href={school === "international" ? "https://srainternational.srainstitutions.in/academics" : "https://sralittlebuds.srainstitutions.in/programmes"}>
+        View this school’s published learning guide
+      </a>
+    </section>}
     {creating && <section className="panel"><h2>New enquiry</h2><form onSubmit={create}>
       <div className="form-grid">
         <label>Parent or guardian<input name="parentName" required minLength={2} maxLength={100} /></label>
