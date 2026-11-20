@@ -19,7 +19,7 @@ import { Footer, ContactCard } from "../../components/homepage";
 const pages: Record<string, [string, string]> = {
   about: [
     "About SRA International School",
-    "An independent school preparing to open in Sengathurai, Sulur in 2027–28.",
+    "SRA International School is a planned primary and middle school in Sengathurai, Sulur, Coimbatore. It is preparing to open in 2027–28 with Classes 1–7.",
   ],
   academics: [
     "Strong foundations for Classes 1–7",

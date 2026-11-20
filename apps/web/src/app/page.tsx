@@ -1,20 +1,25 @@
 import { headers } from "next/headers";
+import type { Metadata } from "next";
 import Homepage from "../components/homepage";
 import { publishedSchool } from "./published";
-import { PUBLIC_ORIGIN } from "@sra/platform/content";
+import { PUBLIC_ORIGIN, settings } from "@sra/platform/content";
 export const dynamic = "force-dynamic";
-export const metadata = {
+const schoolName = settings.name;
+const homepage = `${PUBLIC_ORIGIN}/`;
+const description = "SRA International School is a planned primary and middle school in Sengathurai, Sulur, Coimbatore. Opening in 2027–28 with Classes 1–7. Admission enquiries open.";
+export const metadata: Metadata = {
   title: {
-    absolute:
-      "SRA International School | Planned CBSE Curriculum | Sulur, Coimbatore",
+    absolute: `${schoolName} | Primary School in Sulur, Coimbatore`,
   },
-  description:
-    "Opening in 2027–28 with Classes 1–7, a planned CBSE curriculum, a 2.57-acre academic campus and separate sports grounds in Sengathurai, Sulur. Admission enquiries open.",
-  alternates: { canonical: PUBLIC_ORIGIN },
+  description,
+  alternates: { canonical: homepage },
   openGraph: {
-    title: "SRA International School",
-    description: "Inspiring Minds. Building Futures. Opening 2027–28.",
-    url: PUBLIC_ORIGIN,
+    type: "website",
+    locale: "en_IN",
+    siteName: schoolName,
+    title: schoolName,
+    description,
+    url: homepage,
     images: ["/images/campus/front-1440.webp"],
   },
 };
@@ -27,11 +32,11 @@ export default async function Page() {
       {
         "@type": "School",
         "@id": PUBLIC_ORIGIN + "/#school",
-        name: data.settings.name,
-        url: PUBLIC_ORIGIN,
+        name: schoolName,
+        url: homepage,
         logo: PUBLIC_ORIGIN + "/images/campus/logo.webp",
         description:
-          "Upcoming school opening 2027–28 with Classes 1–7 and a planned CBSE curriculum. Affiliation application in progress.",
+          "Planned primary and middle school in Sengathurai, Sulur, Coimbatore. Opening in 2027–28 with Classes 1–7 and a planned CBSE curriculum. Affiliation application in progress.",
         address: {
           "@type": "PostalAddress",
           streetAddress: "SF No. 118/6A1, Ondiveeran Thottam, Sengathurai",
@@ -47,17 +52,18 @@ export default async function Page() {
       {
         "@type": "WebSite",
         "@id": PUBLIC_ORIGIN + "/#website",
-        url: PUBLIC_ORIGIN,
-        name: data.settings.name,
+        url: homepage,
+        name: schoolName,
+        alternateName: ["SRA International", new URL(PUBLIC_ORIGIN).hostname],
         inLanguage: "en-IN",
         publisher: {"@id": PUBLIC_ORIGIN + "/#school"},
       },
       {
         "@type": "WebPage",
         "@id": PUBLIC_ORIGIN + "/#webpage",
-        url: PUBLIC_ORIGIN,
-        name: data.settings.name,
-        description: metadata.description,
+        url: homepage,
+        name: schoolName,
+        description,
         inLanguage: "en-IN",
         isPartOf: {"@id": PUBLIC_ORIGIN + "/#website"},
         mainEntity: {"@id": PUBLIC_ORIGIN + "/#school"},

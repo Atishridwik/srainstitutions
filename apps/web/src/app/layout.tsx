@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     default: "SRA International School",
     template: "%s | SRA International School",
   },
-  icons: { icon: "/images/campus/logo.webp" },
+  icons: { icon: { url: "/images/sra-international-favicon.png", sizes: "192x192", type: "image/png" } },
   robots: { index: schoolIndexing("international"), follow: true, googleBot: { index: schoolIndexing("international"), follow: true, "max-image-preview": "large", "max-snippet": -1 } },
 };
 export default async function Layout({ children }: { children: React.ReactNode }) {

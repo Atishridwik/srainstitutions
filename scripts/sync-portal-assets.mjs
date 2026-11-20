@@ -6,8 +6,11 @@ const root = fileURLToPath(new URL('..', import.meta.url));
 const target = path.join(root, 'apps/portal/public');
 const required = [
   'apps/web/public/images/campus/logo.webp',
+  'apps/web/public/images/sra-international-favicon.png',
+  'apps/web/public/images/sra-institutions-favicon.svg',
   'apps/web/public/images/campus/front-1440.webp',
   'apps/littlebuds/public/images/logo.jpeg',
+  'apps/littlebuds/public/images/sra-little-buds-favicon.png',
   'apps/admin/public/fonts/inter.woff2',
   'apps/admin/public/images/logo.webp',
 ];

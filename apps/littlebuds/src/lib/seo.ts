@@ -3,13 +3,15 @@ import { QUESTIONS } from "@/components/sections/contact";
 import { PUBLIC_ORIGIN, PARENT_ORIGIN, school } from "./site";
 import { schoolIndexing } from "@sra/platform/indexing";
 
+const homepage = `${PUBLIC_ORIGIN}/`;
+
 export const homepageMetadata: Metadata = {
   title: { absolute: school.title },
   description: school.description,
-  alternates: { canonical: PUBLIC_ORIGIN },
+  alternates: { canonical: homepage },
   robots: { index: schoolIndexing("littlebuds"), follow: true, googleBot: { index: schoolIndexing("littlebuds"), follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 } },
   openGraph: {
-    type: "website", locale: "en_IN", url: PUBLIC_ORIGIN, siteName: school.name,
+    type: "website", locale: "en_IN", url: homepage, siteName: school.name,
     title: school.title, description: school.description,
     images: [{ url: `${PUBLIC_ORIGIN}/images/logo.jpeg`, width: 1080, height: 1080, alt: `${school.name} — Kindergarten in Sulur, Coimbatore` }],
   },
@@ -24,7 +26,7 @@ export const schoolStructuredData = {
   "@graph": [
     {
       "@type": "Preschool", "@id": `${PUBLIC_ORIGIN}/#school`, name: school.name, alternateName: school.shortName,
-      url: PUBLIC_ORIGIN, description: school.description, slogan: school.tagline,
+      url: homepage, description: school.description, slogan: school.tagline,
       logo: { "@type": "ImageObject", url: `${PUBLIC_ORIGIN}/images/logo.jpeg`, width: 1080, height: 1080 },
       foundingDate: school.founded, telephone: school.telephone,
       address: { "@type": "PostalAddress", streetAddress: school.streetAddress, addressLocality: school.addressLocality, addressRegion: school.addressRegion, postalCode: school.postalCode, addressCountry: school.country },
@@ -33,11 +35,11 @@ export const schoolStructuredData = {
       contactPoint: { "@type": "ContactPoint", telephone: school.telephone, contactType: "admissions enquiries", url: `${PUBLIC_ORIGIN}/#admissions` },
     },
     {
-      "@type": "WebSite", "@id": `${PUBLIC_ORIGIN}/#website`, url: PUBLIC_ORIGIN, name: school.name,
-      alternateName: school.shortName, inLanguage: "en-IN", publisher: { "@id": `${PUBLIC_ORIGIN}/#school` },
+      "@type": "WebSite", "@id": `${PUBLIC_ORIGIN}/#website`, url: homepage, name: school.name,
+      alternateName: [school.shortName, new URL(PUBLIC_ORIGIN).hostname], inLanguage: "en-IN", publisher: { "@id": `${PUBLIC_ORIGIN}/#school` },
     },
     {
-      "@type": "WebPage", "@id": `${PUBLIC_ORIGIN}/#webpage`, url: PUBLIC_ORIGIN, name: school.title,
+      "@type": "WebPage", "@id": `${PUBLIC_ORIGIN}/#webpage`, url: homepage, name: school.title,
       description: school.description, inLanguage: "en-IN", isPartOf: { "@id": `${PUBLIC_ORIGIN}/#website` },
       mainEntity: { "@id": `${PUBLIC_ORIGIN}/#school` }, hasPart: [{ "@id": `${PUBLIC_ORIGIN}/#programs-list` }, { "@id": `${PUBLIC_ORIGIN}/#parent-questions` }],
     },

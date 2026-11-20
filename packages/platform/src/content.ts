@@ -349,7 +349,7 @@ export const sections: Section[] = [
     id: "academics",
     eyebrow: "Academics",
     title: "Strong Foundations.\nProgressive Learning.",
-    body: "Structured classroom learning that builds knowledge, skills and character at every stage.",
+    body: "SRA International School will offer primary and middle school education in Sengathurai, Sulur, Coimbatore. Structured classroom learning will build knowledge, skills and character across Classes 1–7.",
     image: "/images/campus/classroom.webp",
     alt: "Illustrative classroom learning image",
     buttonLabel: "Explore academics",

@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(PUBLIC_ORIGIN),
   title: { default: school.name, template: "%s | " + school.name },
   robots: { index: schoolIndexing("littlebuds"), follow: true },
-  icons: { icon: "/images/logo.jpeg" },
+  icons: { icon: { url: "/images/sra-little-buds-favicon.png", sizes: "192x192", type: "image/png" } },
 };
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
