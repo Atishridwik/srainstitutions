@@ -1,10 +1,15 @@
 "use client";
 
 import Link from "next/link";
-import { useState, type FormEvent } from "react";
+import { useState, useSyncExternalStore, type FormEvent } from "react";
 import { api, messageOf, write } from "./school-admin-api";
 
+const subscribe = () => () => {};
+const clientReady = () => true;
+const serverReady = () => false;
+
 export default function ForgotPassword({ label }: { label: string }) {
+  const ready = useSyncExternalStore(subscribe, clientReady, serverReady);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
   const [submitted, setSubmitted] = useState(false);
@@ -39,6 +44,7 @@ export default function ForgotPassword({ label }: { label: string }) {
               Username
               <input
                 name="username"
+                disabled={!ready || busy}
                 required
                 minLength={3}
                 maxLength={30}
@@ -48,7 +54,7 @@ export default function ForgotPassword({ label }: { label: string }) {
                 spellCheck={false}
               />
             </label>
-            <button disabled={busy}>
+            <button disabled={!ready || busy}>
               {busy ? "Sending…" : "Request password reset"}
             </button>
           </form>
