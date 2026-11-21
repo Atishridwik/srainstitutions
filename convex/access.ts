@@ -194,30 +194,6 @@ export const requestPasswordReset = mutation({
         status: 422,
         message: "Enter a valid username.",
       });
-    const now = Date.now();
-    const key = `password-reset:${args.school ?? "superadmin"}:${args.clientKey}`;
-    const windowMs = 30 * 60 * 1000;
-    const limit = await ctx.db
-      .query("rateLimits")
-      .withIndex("by_key", (q) => q.eq("key", key))
-      .unique();
-    if (limit && limit.expires > now) {
-      if (limit.hits >= 12)
-        throw new ConvexError({
-          status: 429,
-          message:
-            "Too many reset requests from this connection. Try again in up to 30 minutes or contact Super Admin.",
-        });
-      await ctx.db.patch(limit._id, { hits: limit.hits + 1 });
-    } else if (limit) {
-      await ctx.db.patch(limit._id, { hits: 1, expires: now + windowMs });
-    } else {
-      await ctx.db.insert("rateLimits", {
-        key,
-        hits: 1,
-        expires: now + windowMs,
-      });
-    }
     let account = await ctx.db
       .query("accountAccess")
       .withIndex("by_username", (q) => q.eq("username", args.username))
@@ -234,19 +210,54 @@ export const requestPasswordReset = mutation({
           .withIndex("by_user", (q) => q.eq("userId", user.id))
           .unique();
     }
-    // Return a result so unsuccessful lookups also count toward the rate limit.
-    if (!account || !canResetPassword(account.status))
-      return { received: false, unavailable: Boolean(account) };
-    const existing = await ctx.db
-      .query("passwordResetRequests")
-      .withIndex("by_account", (q) => q.eq("accountId", account._id))
+    const eligible =
+      account && canResetPassword(account.status) ? account : null;
+    const now = Date.now();
+    const existing = eligible
+      ? await ctx.db
+          .query("passwordResetRequests")
+          .withIndex("by_account", (q) => q.eq("accountId", eligible._id))
+          .unique()
+      : null;
+    if (existing && now - existing.requestedAt < resetLifetime)
+      return { received: true };
+
+    // Limit username guesses by network and legitimate requests by account and network.
+    const scope = eligible
+      ? `account:${eligible._id}`
+      : `lookup:${args.school ?? "superadmin"}`;
+    const key = `password-reset:${scope}:${args.clientKey}`;
+    const windowMs = 30 * 60 * 1000;
+    const limit = await ctx.db
+      .query("rateLimits")
+      .withIndex("by_key", (q) => q.eq("key", key))
       .unique();
+    if (limit && limit.expires > now) {
+      if (limit.hits >= (eligible ? 4 : 12))
+        throw new ConvexError({
+          status: 429,
+          message:
+            "Too many attempts. Try again in up to 30 minutes or contact Super Admin.",
+        });
+      await ctx.db.patch(limit._id, { hits: limit.hits + 1 });
+    } else if (limit) {
+      await ctx.db.patch(limit._id, { hits: 1, expires: now + windowMs });
+    } else {
+      await ctx.db.insert("rateLimits", {
+        key,
+        hits: 1,
+        expires: now + windowMs,
+      });
+    }
+
+    // Commit the rate-limit count for an unsuccessful lookup before returning the result.
+    if (!eligible) return { received: false, unavailable: Boolean(account) };
     if (!existing) {
       await ctx.db.insert("passwordResetRequests", {
-        accountId: account._id,
+        accountId: eligible._id,
         requestedAt: now,
       });
-    } else if (now - existing.requestedAt >= resetLifetime) {
+    } else {
       await ctx.db.patch(existing._id, { requestedAt: now });
     }
     return { received: true };
