@@ -23,25 +23,6 @@ function createAuth() {
       disableSignUp: process.env.BOOTSTRAP_ADMIN !== "true",
       minPasswordLength: 8,
       revokeSessionsOnPasswordReset: true,
-      sendResetPassword: async ({ user, url }) => {
-        if (!process.env.EMAIL_API_KEY || !process.env.EMAIL_FROM)
-          throw new Error("Email delivery is not configured");
-        const response = await fetch("https://api.resend.com/emails", {
-          method: "POST",
-          headers: {
-            Authorization: `Bearer ${process.env.EMAIL_API_KEY}`,
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            from: process.env.EMAIL_FROM,
-            to: user.email,
-            subject: "Reset your SRA International administrator password",
-            text: `Reset your password using this time-limited link: ${url}`,
-          }),
-          signal: AbortSignal.timeout(10000),
-        });
-        if (!response.ok) throw new Error("Email delivery failed");
-      },
     },
     // Public plugin endpoints grant no administrative roles. Staff provisioning
     // uses its server API only, after our own server-side Super Administrator check.

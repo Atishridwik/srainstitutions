@@ -1235,7 +1235,7 @@ export default function Workspace({
                   <p>{user.email}</p>
                   <p>{user.role}</p>
                   <Link prefetch={false} href="/forgot-password">
-                    Request a secure password reset
+                    Password recovery help
                   </Link>
                 </section>
               )}

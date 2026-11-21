@@ -4,6 +4,8 @@ import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 export default function Login({ mode }: { mode: string }) {
   const router = useRouter();
+  const reset = mode === "reset-password";
+  const recoveryHelp = mode === "forgot-password";
   const [twoFactor, setTwoFactor] = useState(false);
   const [recovery, setRecovery] = useState(false);
   const [message, setMessage] = useState(""),
@@ -12,17 +14,13 @@ export default function Login({ mode }: { mode: string }) {
     e.preventDefault();
     setBusy(true);
     const fields = Object.fromEntries(new FormData(e.currentTarget));
-    const reset = mode === "reset-password",
-      forgot = mode === "forgot-password";
     const endpoint = twoFactor
       ? recovery
         ? "two-factor/verify-backup-code"
         : "two-factor/verify-totp"
       : reset
         ? "reset-password"
-        : forgot
-          ? "request-password-reset"
-          : "sign-in/email";
+        : "sign-in/email";
     const data = twoFactor
       ? { code: fields.code }
       : reset
@@ -30,12 +28,7 @@ export default function Login({ mode }: { mode: string }) {
             newPassword: fields.password,
             token: new URLSearchParams(location.search).get("token"),
           }
-        : forgot
-          ? {
-              email: fields.email,
-              redirectTo: location.origin + "/reset-password",
-            }
-          : fields;
+        : fields;
     try {
       const r = await fetch("/api/auth/" + endpoint, {
         method: "POST",
@@ -48,7 +41,7 @@ export default function Login({ mode }: { mode: string }) {
           result.message || result.error || "Unable to complete the request.",
         );
       else if (result.twoFactorRedirect) setTwoFactor(true);
-      else if (!reset && !forgot) {
+      else if (!reset) {
         const profileResponse = await fetch("/api/manage/account");
         const profile = await profileResponse.json();
         if (!profileResponse.ok) {
@@ -68,12 +61,7 @@ export default function Login({ mode }: { mode: string }) {
                 : "/",
         );
         router.refresh();
-      } else
-        setMessage(
-          reset
-            ? "Password updated. You can sign in."
-            : "If this account is eligible, a password reset email will be sent.",
-        );
+      } else setMessage("Password updated. You can sign in.");
     } catch {
       setMessage("Authentication is temporarily unavailable.");
     } finally {
@@ -92,48 +80,59 @@ export default function Login({ mode }: { mode: string }) {
       <h1>
         {mode === "login"
           ? "Welcome back"
-          : mode === "forgot-password"
-            ? "Reset your password"
+          : recoveryHelp
+            ? "Password recovery"
             : "Choose a new password"}
       </h1>
-      <form onSubmit={submit} method="post">
-        {twoFactor && (
-          <label>
-            {recovery ? "Recovery code" : "Authenticator code"}
-            <input
-              name="code"
-              inputMode={recovery ? "text" : "numeric"}
-              pattern={recovery ? undefined : "[0-9]{6}"}
-              required
-              autoComplete="one-time-code"
-            />
-          </label>
-        )}
-        {!twoFactor && mode !== "reset-password" && (
-          <label>
-            Email address
-            <input name="email" type="email" required autoComplete="username" />
-          </label>
-        )}
-        {!twoFactor && mode !== "forgot-password" && (
-          <label>
-            Password
-            <input
-              name="password"
-              type="password"
-              minLength={mode === "reset-password" ? 8 : undefined}
-              maxLength={128}
-              required
-              autoComplete={
-                mode === "login" ? "current-password" : "new-password"
-              }
-            />
-          </label>
-        )}
-        <button disabled={busy}>
-          {busy ? "Please wait…" : mode === "login" ? "Sign in" : "Continue"}
-        </button>
-      </form>
+      {recoveryHelp ? (
+        <p>
+          Contact your school administrator for help resetting your password.
+        </p>
+      ) : (
+        <form onSubmit={submit} method="post">
+          {twoFactor && (
+            <label>
+              {recovery ? "Recovery code" : "Authenticator code"}
+              <input
+                name="code"
+                inputMode={recovery ? "text" : "numeric"}
+                pattern={recovery ? undefined : "[0-9]{6}"}
+                required
+                autoComplete="one-time-code"
+              />
+            </label>
+          )}
+          {!twoFactor && !reset && (
+            <label>
+              Email address
+              <input
+                name="email"
+                type="email"
+                required
+                autoComplete="username"
+              />
+            </label>
+          )}
+          {!twoFactor && (
+            <label>
+              Password
+              <input
+                name="password"
+                type="password"
+                minLength={reset ? 8 : undefined}
+                maxLength={128}
+                required
+                autoComplete={
+                  mode === "login" ? "current-password" : "new-password"
+                }
+              />
+            </label>
+          )}
+          <button disabled={busy}>
+            {busy ? "Please wait…" : mode === "login" ? "Sign in" : "Continue"}
+          </button>
+        </form>
+      )}
       {twoFactor && (
         <button
           type="button"
