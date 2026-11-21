@@ -5,6 +5,8 @@ import { authComponent, createAuth } from "./auth";
 import { schoolId } from "./schema";
 export type School = "international" | "littlebuds";
 const resetLifetime = 7 * 24 * 60 * 60 * 1000;
+const canResetPassword = (status: string) =>
+  status === "approved" || status === "pending";
 export async function identity(ctx: QueryCtx | MutationCtx) {
   const user = await authComponent.safeGetAuthUser(ctx);
   if (!user) throw new ConvexError({ status: 401, message: "Please sign in." });
@@ -139,6 +141,13 @@ export const review = mutation({
       target.school === school
     )
       return { stored: true };
+    if (args.status === "rejected") {
+      const reset = await ctx.db
+        .query("passwordResetRequests")
+        .withIndex("by_account", (q) => q.eq("accountId", target._id))
+        .unique();
+      if (reset) await ctx.db.delete(reset._id);
+    }
     await ctx.db.patch(args.id, {
       status: args.status,
       role: args.role,
@@ -196,7 +205,8 @@ export const requestPasswordReset = mutation({
       if (limit.hits >= 12)
         throw new ConvexError({
           status: 429,
-          message: "Too many reset requests from this connection. Try again in up to 30 minutes or contact Super Admin.",
+          message:
+            "Too many reset requests from this connection. Try again in up to 30 minutes or contact Super Admin.",
         });
       await ctx.db.patch(limit._id, { hits: limit.hits + 1 });
     } else if (limit) {
@@ -208,18 +218,25 @@ export const requestPasswordReset = mutation({
         expires: now + windowMs,
       });
     }
-    const account = await ctx.db
+    let account = await ctx.db
       .query("accountAccess")
       .withIndex("by_username", (q) => q.eq("username", args.username))
       .unique();
-    if (
-      account?.status !== "approved" ||
-      (account.role !== "superadmin" &&
-        (!args.school || account.school !== args.school))
-    ) {
-      // Return a result so unsuccessful lookups also count toward the rate limit.
-      return { received: false };
+    if (!account) {
+      const auth = await createAuth(ctx).$context;
+      const user = await auth.adapter.findOne<{ id: string }>({
+        model: "user",
+        where: [{ field: "username", value: args.username }],
+      });
+      if (user)
+        account = await ctx.db
+          .query("accountAccess")
+          .withIndex("by_user", (q) => q.eq("userId", user.id))
+          .unique();
     }
+    // Return a result so unsuccessful lookups also count toward the rate limit.
+    if (!account || !canResetPassword(account.status))
+      return { received: false, unavailable: Boolean(account) };
     const existing = await ctx.db
       .query("passwordResetRequests")
       .withIndex("by_account", (q) => q.eq("accountId", account._id))
@@ -229,10 +246,7 @@ export const requestPasswordReset = mutation({
         accountId: account._id,
         requestedAt: now,
       });
-    } else if (
-      now - existing.requestedAt >= resetLifetime ||
-      existing.requestedAt < account.updatedAt
-    ) {
+    } else if (now - existing.requestedAt >= resetLifetime) {
       await ctx.db.patch(existing._id, { requestedAt: now });
     }
     return { received: true };
@@ -253,15 +267,12 @@ export const passwordResets = query({
       await Promise.all(
         requests.map(async (request) => {
           const account = await ctx.db.get(request.accountId);
-          if (
-            account?.status !== "approved" ||
-            request.requestedAt < account.updatedAt
-          )
-            return null;
+          if (!account || !canResetPassword(account.status)) return null;
           return {
             id: request._id,
             username: account.username,
             role: account.role,
+            status: account.status,
             school: account.school || null,
             requestedAt: request.requestedAt,
           };
@@ -284,8 +295,7 @@ export const resolvePasswordReset = mutation({
     if (
       !request ||
       !account ||
-      account.status !== "approved" ||
-      request.requestedAt < account.updatedAt ||
+      !canResetPassword(account.status) ||
       Date.now() - request.requestedAt >= resetLifetime
     )
       throw new ConvexError({

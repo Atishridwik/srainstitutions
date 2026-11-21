@@ -52,10 +52,15 @@ export async function POST(request: Request) {
       throw new HttpError(503, "Password recovery is temporarily unavailable.");
     const { username } = requestSchema.parse(await body(request));
     const result = await remoteRequestPasswordReset(username);
+    if (result.unavailable)
+      throw new HttpError(
+        403,
+        "This account is unavailable for password reset. Contact Super Admin about your access.",
+      );
     if (!result.received)
       throw new HttpError(
         404,
-        "No approved account matches that username on this portal. Check the username and school, or contact Super Admin.",
+        "No account matches that username. Check your spelling or contact Super Admin.",
       );
     return Response.json({ received: true }, { status: 202 });
   } catch (error) {

@@ -38,7 +38,10 @@ export default function ForgotPassword({ label }: { label: string }) {
       <h1>Forgot password</h1>
       {!submitted && (
         <>
-          <p>Enter your username to request a password reset.</p>
+          <p>
+            Enter your username. You can request a reset from any SRA admin
+            portal.
+          </p>
           <form method="post" onSubmit={submit}>
             <label>
               Username

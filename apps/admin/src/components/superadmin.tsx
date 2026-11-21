@@ -12,7 +12,7 @@ type Account = {
   role: AccessAccount["role"];
   school: School | null;
 };
-type ResetRequest = Pick<Account, "id" | "username" | "role" | "school"> & {
+type ResetRequest = Pick<Account, "id" | "username" | "role" | "school" | "status"> & {
   requestedAt: number;
 };
 type Tab = "users" | "waitlist" | "password-resets";
@@ -263,7 +263,9 @@ export default function SuperAdmin({
                       <tr key={request.id}>
                         <td>{request.username}</td>
                         <td>
-                          {request.role === "superadmin"
+                          {request.status === "pending"
+                            ? "On the waitlist"
+                            : request.role === "superadmin"
                             ? "Super Admin"
                             : request.school
                               ? schoolNames[request.school]

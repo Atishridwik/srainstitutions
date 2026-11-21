@@ -1,8 +1,15 @@
 "use client";
 import { SiteImage } from "./site-image";
 import Link from "next/link";
-import { useEffect, useState, type FormEvent, type KeyboardEvent } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type FormEvent,
+  type KeyboardEvent,
+} from "react";
 import { childAgeGroups } from "@sra/platform/validation";
+import { SubmissionConfirmation } from "@sra/ui/components/submission-confirmation";
 import {
   ArrowLeft,
   ArrowRight,
@@ -501,11 +508,14 @@ export function EnquiryForm({
 }) {
   const [busy, setBusy] = useState(false),
     [result, setResult] = useState(""),
+    [reference, setReference] = useState<string | null>(null),
     [errors, setErrors] = useState<Record<string, string[]>>({}),
     [startedAt] = useState(() => Date.now()),
     [key, setKey] = useState("");
+  const submitButton = useRef<HTMLButtonElement>(null);
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (busy) return;
     if (preview) {
       setResult("Enquiry submission is disabled in draft preview.");
       return;
@@ -540,20 +550,25 @@ export function EnquiryForm({
           consent: fields.consent === "on",
           classRequested: Number(fields.classRequested),
           startedAt,
-          elapsedMs: Math.min(86400000,Math.max(0,Date.now()-startedAt)),
+          elapsedMs: Math.min(86400000, Math.max(0, Date.now() - startedAt)),
           idempotencyKey,
           attribution,
         }),
         signal: AbortSignal.timeout(15000),
       });
-      const data = await response.json();
-      if (!response.ok) {
-        setErrors(data.fields || {});
+      const data = await response.json().catch(() => null);
+      if (
+        !response.ok ||
+        typeof data?.reference !== "string" ||
+        !data.reference.trim()
+      ) {
+        setErrors(data?.fields || {});
         setResult(
-          data.error ||
+          data?.error ||
             "Online registration is temporarily unavailable. Please try again later.",
         );
       } else {
+        setReference(data.reference);
         setResult(
           `Your enquiry has been received. Reference: ${data.reference}`,
         );
@@ -569,102 +584,144 @@ export function EnquiryForm({
     }
   }
   return (
-    <form
-      id="enquiry-form"
-      className="enquiry-form"
-      tabIndex={-1}
-      onSubmit={submit}
-      method="post"
-      action="/api/enquiries"
-    >
-      <h3>Admission Enquiry</h3>
-      <p>
-        Share a few details and our admissions team will get in touch with you.
-      </p>
-      <div className="form-grid">
-        {[
-          ["parentName", "Parent’s Name", true],
-          ["mobile", "Mobile Number", true],
-          ["childName", "Child’s Name (optional)", false],
-        ].map(([name, label, required]) => (
-          <label key={String(name)}>
-            {label}
-            {required && " *"}
+    <>
+      <form
+        id="enquiry-form"
+        className="enquiry-form"
+        tabIndex={-1}
+        onSubmit={submit}
+        method="post"
+        action="/api/enquiries"
+      >
+        <h3>Admission Enquiry</h3>
+        <p>
+          Share a few details and our admissions team will get in touch with
+          you.
+        </p>
+        <div className="form-grid">
+          {[
+            ["parentName", "Parent’s Name", true],
+            ["mobile", "Mobile Number", true],
+            ["childName", "Child’s Name (optional)", false],
+          ].map(([name, label, required]) => (
+            <label key={String(name)}>
+              {label}
+              {required && " *"}
+              <input
+                name={String(name)}
+                required={Boolean(required)}
+                maxLength={name === "mobile" ? 18 : 100}
+                type={name === "mobile" ? "tel" : "text"}
+                autoComplete={
+                  name === "mobile"
+                    ? "tel"
+                    : name === "parentName"
+                      ? "name"
+                      : "off"
+                }
+                aria-invalid={Boolean(errors[String(name)])}
+              />
+              {errors[String(name)] && (
+                <small className="error">{errors[String(name)][0]}</small>
+              )}
+            </label>
+          ))}
+          <label>
+            Seeking Admission For *
+            <select name="classRequested" required defaultValue="">
+              <option value="" disabled>
+                Select class (1–7)
+              </option>
+              {settings.availableClasses
+                .filter((n) => n >= 1 && n <= 7)
+                .map((n) => (
+                  <option key={n} value={n}>
+                    Class {n}
+                  </option>
+                ))}
+            </select>
+          </label>
+          <label>
+            Child’s age group (optional)
+            <select name="ageGroup" defaultValue="">
+              <option value="">Not shared</option>
+              {childAgeGroups
+                .filter((age) => !age.startsWith("Under"))
+                .map((age) => (
+                  <option key={age}>{age}</option>
+                ))}
+            </select>
+          </label>
+          <label>
+            Current School (optional)
+            <input name="currentSchool" maxLength={150} />
+          </label>
+          <label>
+            Residential Area / Locality *
             <input
-              name={String(name)}
-              required={Boolean(required)}
-              maxLength={name === "mobile" ? 18 : 100}
-              type={name === "mobile" ? "tel" : "text"}
-              autoComplete={
-                name === "mobile"
-                  ? "tel"
-                  : name === "parentName"
-                    ? "name"
-                    : "off"
+              name="residentialArea"
+              required
+              maxLength={150}
+              autoComplete="address-level3"
+              aria-invalid={Boolean(errors.residentialArea)}
+              aria-describedby={
+                errors.residentialArea ? "locality-error" : undefined
               }
-              aria-invalid={Boolean(errors[String(name)])}
             />
-            {errors[String(name)] && (
-              <small className="error">{errors[String(name)][0]}</small>
+            {errors.residentialArea && (
+              <small id="locality-error" className="error">
+                {errors.residentialArea[0]}
+              </small>
             )}
           </label>
-        ))}
+        </div>
         <label>
-          Seeking Admission For *
-          <select name="classRequested" required defaultValue="">
-            <option value="" disabled>
-              Select class (1–7)
-            </option>
-            {settings.availableClasses.filter((n) => n >= 1 && n <= 7).map((n) => (
-              <option key={n} value={n}>
-                Class {n}
-              </option>
-            ))}
-          </select>
+          Questions / Requirements (optional)
+          <textarea name="questions" rows={3} maxLength={1500} />
         </label>
-        <label>
-          Child’s age group (optional)
-          <select name="ageGroup" defaultValue="">
-            <option value="">Not shared</option>
-            {childAgeGroups.filter((age) => !age.startsWith("Under")).map((age) => <option key={age}>{age}</option>)}
-          </select>
+        <div className="honeypot" aria-hidden="true">
+          <label>
+            Website
+            <input name="website" tabIndex={-1} autoComplete="off" />
+          </label>
+        </div>
+        <label className="consent">
+          <input type="checkbox" name="consent" required />
+          <span>
+            I agree to be contacted regarding this enquiry and have read the{" "}
+            <Link prefetch={false} href="/privacy-policy">
+              privacy policy
+            </Link>
+            . *
+          </span>
         </label>
-        <label>
-          Current School (optional)
-          <input name="currentSchool" maxLength={150} />
-        </label>
-        <label>
-          Residential Area / Locality *
-          <input name="residentialArea" required maxLength={150} autoComplete="address-level3" aria-invalid={Boolean(errors.residentialArea)} aria-describedby={errors.residentialArea ? "locality-error" : undefined} />
-          {errors.residentialArea && <small id="locality-error" className="error">{errors.residentialArea[0]}</small>}
-        </label>
-      </div>
-      <label>
-        Questions / Requirements (optional)
-        <textarea name="questions" rows={3} maxLength={1500} />
-      </label>
-      <div className="honeypot" aria-hidden="true">
-        <label>
-          Website
-          <input name="website" tabIndex={-1} autoComplete="off" />
-        </label>
-      </div>
-      <label className="consent">
-        <input type="checkbox" name="consent" required />I agree to be contacted
-        regarding this enquiry and have read the{" "}
-        <Link prefetch={false} href="/privacy-policy">
-          privacy policy
-        </Link>
-        . *
-      </label>
-      <button className="button" disabled={busy}>
-        {busy ? "Saving enquiry…" : "Register Interest"}{" "}
-        <ArrowRight size={16} />
-      </button>
-      <ContactActions settings={settings} />
-      <p className="form-feedback" role="status">
-        {result}
-      </p>
-    </form>
+        <button ref={submitButton} className="button" disabled={busy}>
+          {busy ? "Saving enquiry…" : "Register Interest"}{" "}
+          <ArrowRight size={16} />
+        </button>
+        <ContactActions settings={settings} />
+        <p className="form-feedback" role="status">
+          {result}
+        </p>
+      </form>
+      {reference && (
+        <SubmissionConfirmation
+          school="international"
+          reference={reference}
+          logo={
+            <SiteImage
+              src="/images/campus/logo.webp"
+              width="78"
+              height="78"
+              alt="SRA International School"
+            />
+          }
+          onDismiss={() => {
+            setReference(null);
+            submitButton.current?.focus({ preventScroll: true });
+          }}
+        />
+      )}
+    </>
   );
 }

@@ -3,6 +3,8 @@ import Link from "next/link";
 import { useState, useEffect, useRef, type FormEvent } from "react";
 import { SectionHeading, TextLink, WhatsAppLink } from "../school-ui";
 import { littleBudsGrades } from "@sra/platform/validation";
+import { SubmissionConfirmation } from "@sra/ui/components/submission-confirmation";
+import { ManagedImage } from "../media/managed-image";
 export default function AdmissionsSection() {
   const [visit, setVisit] = useState(false),
     [program, setProgram] = useState(""),
@@ -12,6 +14,11 @@ export default function AdmissionsSection() {
       error?: boolean;
     } | null>(null),
     [startedAt] = useState(() => Date.now());
+  const [receipt, setReceipt] = useState<{
+    reference: string;
+    visit: boolean;
+  } | null>(null);
+  const submitButton = useRef<HTMLButtonElement>(null);
   const lastSubmission = useRef<{ details: string; key: string } | null>(null);
   const submitting = useRef(false);
   useEffect(() => {
@@ -85,7 +92,11 @@ export default function AdmissionsSection() {
         signal: AbortSignal.timeout(15000),
       });
       const data = await response.json().catch(() => null);
-      if (!response.ok || typeof data?.reference !== "string") {
+      if (
+        !response.ok ||
+        typeof data?.reference !== "string" ||
+        !data.reference.trim()
+      ) {
         setFeedback({
           text:
             data?.fields?.mobile?.[0] ||
@@ -99,6 +110,7 @@ export default function AdmissionsSection() {
       setFeedback({
         text: `Your ${visit ? "campus visit request" : "enquiry"} has been received. Reference: ${data.reference}`,
       });
+      setReceipt({ reference: data.reference, visit });
       lastSubmission.current = null;
       form.reset();
       setProgram("");
@@ -267,7 +279,11 @@ export default function AdmissionsSection() {
                 </span>
               </label>
             </fieldset>
-            <button className="button button-blue" disabled={busy}>
+            <button
+              ref={submitButton}
+              className="button button-blue"
+              disabled={busy}
+            >
               {busy
                 ? "Submitting…"
                 : visit
@@ -290,6 +306,28 @@ export default function AdmissionsSection() {
         </p>
         <TextLink href="#contact">Admission FAQs</TextLink>
       </div>
+      {receipt && (
+        <SubmissionConfirmation
+          school="littlebuds"
+          reference={receipt.reference}
+          visit={receipt.visit}
+          logo={
+            <ManagedImage
+              id="school-logo"
+              desktop="/images/logo.jpeg"
+              mobile="/images/logo.jpeg"
+              width={78}
+              height={78}
+              alt="SRA Little Buds Academy"
+              eager
+            />
+          }
+          onDismiss={() => {
+            setReceipt(null);
+            submitButton.current?.focus({ preventScroll: true });
+          }}
+        />
+      )}
     </section>
   );
 }
