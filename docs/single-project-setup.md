@@ -15,11 +15,13 @@ The 18 November instruction replaces the earlier five-project deployment. The so
 
 ## Backend and accounts
 
-The supplied Convex deployment, `honorable-ladybug-976`, serves the two schools. Convex labels it **development**. `sraInternational` and `sraLittleBuds` hold their respective school records. Better Auth stores password hashes and sessions. `accountAccess` stores approval and role assignments, and `accessAudit` records changes. Cloudinary stores uploaded images. Set `CLOUDINARY_URL` in the server environment. Convex stores upload ownership and publication metadata. Published image URLs can select from fixed Cloudinary delivery widths.
+Production serves both schools from `admired-mouse-332`. The Vercel settings `CONVEX_URL` and `CONVEX_SITE_URL` use the `.convex.cloud` and `.convex.site` endpoints for that deployment. `sraInternational` and `sraLittleBuds` hold their respective school records. Better Auth stores password hashes and sessions. `accountAccess` stores approval and role assignments, and `accessAudit` records changes. Cloudinary stores uploaded images. Convex stores upload ownership and publication metadata. Published image URLs can select from fixed Cloudinary delivery widths.
+
+The initial production deployment contains the schema, indexes and functions. Previous enquiries, staff accounts, access roles and published content remain on `honorable-ladybug-976`. The public sites render bundled content when production has no publications. Vercel preview and `scripts/school-local.mjs` continue to use the development deployment. The ignored local app environment files can read production content and omit the production write secret.
 
 Create account requires a unique, case-normalized username and a password of at least 8 characters. New accounts remain pending with no private access. Only an approved Super Admin can approve/reject/suspend accounts and choose Super Admin or the administrator of one school. The last active Super Admin cannot be removed. Super Admin credentials work on both school portals, with separate host-only login cookies. School administrators cannot promote themselves.
 
-The initial owner is `sra_owner`. The generated credential is saved in the ignored `.data/superadmin-account.json`. Use a password manager. Run `scripts/bootstrap-superadmin.mjs` for one-time provisioning. Better Auth uses an internal `username@accounts.invalid` identifier. TOTP endpoints are available. The central role model currently permits accounts without MFA.
+Production starts with an empty staff directory. An authorized operator can run `node scripts/bootstrap-superadmin.mjs <new_username>` to create the first owner. The new credential is saved in a production-specific file under the ignored `.data` directory. Sign in at `https://superadmin.srainstitutions.in` and approve newly registered staff for the appropriate school. Better Auth uses an internal `username@accounts.invalid` identifier. TOTP endpoints are available. The central role model currently permits accounts without MFA.
 
 Approved and waitlisted staff can request recovery using **Forgot password?** from any SRA admin sign-in page. Usernames are case-insensitive. Unknown, rejected and suspended accounts create no request. In **Password resets**, a Super Admin verifies the requester's identity, selects **Approve and change password**, and assigns a replacement password. Saving a new password revokes the account's existing sessions and preserves its access status. Use a trusted private channel to deliver the replacement password. A different approved Super Admin must handle resets for a Super Admin account. Requests expire after seven days.
 
@@ -68,8 +70,19 @@ Replace conflicting records for those exact hostnames only. Preserve unrelated a
 
 ## Deploy and roll back
 
+The Convex production configuration and deployment commands are:
+
+```powershell
+node scripts/configure-production-convex.mjs
+npx convex deploy --typecheck enable
+node scripts/school-hosting.mjs connect-production
+node scripts/select-production-convex.mjs
+```
+
+`configure-production-convex.mjs` creates distinct server-side secrets in the ignored `.data/convex-production.env` file and sets them on `admired-mouse-332`. The hosting command updates the production environment on `sra-web`. A new Vercel production build applies those variables. Deploying the schema does not run a seed or import. The Vercel project retains its Cloudinary and indexing configuration.
+
 `node scripts/school-hosting.mjs prepare` updates **only sra-web**. `dry` checks excluded files. `deploy` stages one production build without moving domains; `status` checks its actual build result; `promote` assigns the tested ready build. These commands use the existing authenticated Vercel CLI, not credentials committed to source. Keep development/preview origins explicitly restricted in Convex. Never enable `ALLOW_LOCAL_ROUTING` in Vercel.
 
 The pre-consolidation production URL and project settings are retained privately in `.data/previous-sra-web.json`. To roll back, promote a known ready previous deployment with Vercel and restore its compatible project configuration. Do not run old five-project scripts. Historical JSON files/screenshots in `docs/dual-school` referring to deleted projects are historical evidence only; `hosting-projects.json` and `deployment-status.json` describe the current target.
 
-Public indexing remains disabled pending contact verification and launch review. International phone, WhatsApp, email and map links remain withheld until verified. This integration does not remove the documented content, visual and broader workflow limitations in `known-limitations.md`.
+The two school hosts are indexable and declare their own logos and canonical URLs. The three admin hosts remain excluded. International phone, WhatsApp, email and map links are shown when their settings have been verified and published.

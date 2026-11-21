@@ -5,6 +5,7 @@ import { SectionHeading, TextLink, WhatsAppLink } from "../school-ui";
 import { littleBudsGrades } from "@sra/platform/validation";
 import { SubmissionConfirmation } from "@sra/ui/components/submission-confirmation";
 import { ManagedImage } from "../media/managed-image";
+import { logoDisplay } from "@/lib/site";
 export default function AdmissionsSection() {
   const [visit, setVisit] = useState(false),
     [program, setProgram] = useState(""),
@@ -314,8 +315,8 @@ export default function AdmissionsSection() {
           logo={
             <ManagedImage
               id="school-logo"
-              desktop="/images/logo.jpeg"
-              mobile="/images/logo.jpeg"
+              desktop={logoDisplay}
+              mobile={logoDisplay}
               width={78}
               height={78}
               alt="SRA Little Buds Academy"

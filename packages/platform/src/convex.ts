@@ -8,16 +8,21 @@ import { createHmac } from "node:crypto";
 export const convexEnabled = () => process.env.DATA_BACKEND === "convex";
 export async function schoolId():Promise<"international"|"littlebuds">{if(process.env.UNIFIED_PORTAL==="true"){const school=(await headers()).get("x-sra-school");if(school!=="international"&&school!=="littlebuds")throw new Error("Unrecognized school host.");return school;}return process.env.SCHOOL_ID==="littlebuds"?"littlebuds":"international";}
 export async function portalKind(){return process.env.UNIFIED_PORTAL==="true"?((await headers()).get("x-sra-portal")==="superadmin"?"superadmin":"school"):(process.env.PORTAL_KIND==="superadmin"?"superadmin":"school");}
-const url = () =>
-  process.env.CONVEX_URL ||
-  process.env.NEXT_PUBLIC_CONVEX_URL ||
-  "https://honorable-ladybug-976.convex.cloud";
+function url() {
+  const deployment = process.env.CONVEX_URL || process.env.NEXT_PUBLIC_CONVEX_URL;
+  if (!deployment) throw new Error("CONVEX_URL is not configured.");
+  return deployment;
+}
+
+export function convexClient() {
+  return new ConvexHttpClient(url());
+}
 export function remoteAuth() {
+  const site = process.env.CONVEX_SITE_URL;
+  if (!site) throw new Error("CONVEX_SITE_URL is not configured.");
   return convexBetterAuthNextJs({
     convexUrl: url(),
-    convexSiteUrl:
-      process.env.CONVEX_SITE_URL ||
-      "https://honorable-ladybug-976.convex.site",
+    convexSiteUrl: site,
   });
 }
 export async function authenticatedClient() {

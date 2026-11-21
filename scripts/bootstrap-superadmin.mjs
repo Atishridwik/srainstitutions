@@ -1,9 +1,45 @@
-import fs from 'node:fs/promises';
-import{randomBytes}from'node:crypto';
-import{spawn}from'node:child_process';
-const file='.data/superadmin-account.json';let account;
-try{account=JSON.parse(await fs.readFile(file,'utf8'))}catch{account={username:'sra_owner',password:randomBytes(24).toString('base64url')};await fs.writeFile(file,JSON.stringify(account,null,2),{mode:0o600,flag:'wx'});}
-const response=await fetch('https://honorable-ladybug-976.convex.site/api/auth/sign-up/email',{method:'POST',headers:{'Content-Type':'application/json',Origin:'https://superadmin.srainstitutions.in'},body:JSON.stringify({...account,email:account.username+'@accounts.invalid',name:account.username}),signal:AbortSignal.timeout(20000)});
-if(!response.ok){const result=await response.json();throw new Error('Account setup failed: '+(result.message||response.status));}
-await new Promise((resolve,reject)=>{const child=spawn(process.execPath,['node_modules/convex/bin/main.js','run','--deployment','honorable-ladybug-976','access:bootstrap',JSON.stringify({username:account.username})],{windowsHide:true,stdio:['ignore','pipe','pipe']});let output='';child.stdout.on('data',b=>output+=b);child.stderr.on('data',b=>output+=b);child.on('exit',code=>code===0?resolve():reject(new Error(output)));});
-console.log('Created the first Super Admin. Credentials are saved only in .data/superadmin-account.json.');
+import { spawn } from "node:child_process";
+import { randomBytes } from "node:crypto";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
+
+const deployment = "admired-mouse-332";
+const username = process.argv[2]?.trim().toLowerCase();
+if (!username || !/^[a-z0-9][a-z0-9_]{2,29}$/.test(username)) {
+  throw new Error("Supply a new production username with 3–30 characters.");
+}
+
+await mkdir(".data", { recursive: true });
+const file = `.data/${deployment}-owner-${username}.json`;
+const generated = { username, password: randomBytes(24).toString("base64url") };
+try {
+  await writeFile(file, JSON.stringify(generated, null, 2), { flag: "wx", mode: 0o600 });
+} catch (error) {
+  if (error.code !== "EEXIST") throw error;
+}
+const account = JSON.parse(await readFile(file, "utf8"));
+if (account.username !== username || typeof account.password !== "string") {
+  throw new Error("Invalid local credential file.");
+}
+
+const site = `https://${deployment}.convex.site`;
+const origin = "https://superadmin.srainstitutions.in";
+async function auth(path, data) {
+  return fetch(`${site}/api/auth/${path}`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Origin: origin },
+    body: JSON.stringify(data),
+    signal: AbortSignal.timeout(20000),
+  });
+}
+const signUp = await auth("sign-up/email", { ...account, email: `${username}@accounts.invalid`, name: username });
+// A retry may find the account from an earlier partial run. Prove ownership first.
+if (!signUp.ok && !(await auth("sign-in/username", account)).ok) {
+  throw new Error("The account could not be created or verified with the locally generated credential.");
+}
+
+await new Promise((resolve, reject) => {
+  const child = spawn(process.execPath, ["node_modules/convex/bin/main.js", "run", "--deployment", deployment, "access:bootstrap", JSON.stringify({ username })], { windowsHide: true, stdio: ["ignore", "ignore", "ignore"] });
+  child.on("error", reject);
+  child.on("exit", (code) => code === 0 ? resolve() : reject(new Error("Convex did not grant the initial owner role. Check the authenticated deployment or use the existing Super Admin.")));
+});
+console.log(`Created the first production Super Admin. The generated credential is in ${file}.`);

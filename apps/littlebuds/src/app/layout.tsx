@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     google: process.env.GOOGLE_VERIFICATION_LITTLEBUDS || process.env.GOOGLE_SITE_VERIFICATION,
     ...(process.env.BING_SITE_VERIFICATION ? { other: { "msvalidate.01": process.env.BING_SITE_VERIFICATION } } : {}),
   },
-  icons: { icon: { url: "/images/sra-little-buds-favicon.png", sizes: "192x192", type: "image/png" } },
+  icons: { icon: { url: `${PUBLIC_ORIGIN}/images/sra-little-buds-favicon.png`, sizes: "192x192", type: "image/png" } },
 };
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (

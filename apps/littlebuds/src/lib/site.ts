@@ -2,6 +2,7 @@ export const PUBLIC_HOST = "sralittlebuds.srainstitutions.in";
 export const ADMIN_HOST = "admin.sralittlebuds.srainstitutions.in";
 export const PUBLIC_ORIGIN = `https://${PUBLIC_HOST}`;
 export const ADMIN_ORIGIN = `https://${ADMIN_HOST}`;
+export const logoDisplay = "/images/sra-little-buds-logo-320.webp";
 
 export const school = {
   name: "SRA Little Buds Academy",

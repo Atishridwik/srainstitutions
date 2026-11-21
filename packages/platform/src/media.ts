@@ -9,9 +9,8 @@ import {
   GetObjectCommand,
 } from "@aws-sdk/client-s3";
 import { HttpError } from "./service";
-import {convexEnabled,authenticatedClient,schoolId}from"./convex";
+import {convexEnabled,convexClient,authenticatedClient,schoolId}from"./convex";
 import{makeFunctionReference}from"convex/server";
-import{ConvexHttpClient}from"convex/browser";
 import { responsiveUploadWidths } from "./website-media";
 function cloudinaryConfig() {
   try {
@@ -123,7 +122,7 @@ export async function readImage(name: string, publishedOnly = false, requestedWi
     throw new HttpError(404, "Image not found.");
   if(convexEnabled()) {
     const school = await schoolId();
-    const client = new ConvexHttpClient(process.env.CONVEX_URL || "https://honorable-ladybug-976.convex.cloud");
+    const client = convexClient();
     const useCloudinary = name.startsWith("c-") || await client.query(makeFunctionReference<"query">("media:isMigrated"), {name, school});
     if (publishedOnly && useCloudinary) {
       const published = await client.query(makeFunctionReference<"query">("media:isPublished"), {name, school});

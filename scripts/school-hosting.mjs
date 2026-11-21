@@ -1,6 +1,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {spawn} from 'node:child_process';
+import {parse} from 'dotenv';
 const team='team_5nqEtvVXOXntc4IYAGFYOEzV',scope='atishridwiks-projects',project='prj_F28mG1QoRJSdDxzIuFNLrBrGHUns';
 const cli=path.join(process.env.APPDATA,'npm/node_modules/vercel/dist/vc.js');
 const domains=['sralittlebuds.srainstitutions.in','srainternational.srainstitutions.in','admin.sralittlebuds.srainstitutions.in','admin.srainternational.srainstitutions.in','superadmin.srainstitutions.in'];
@@ -8,13 +9,25 @@ async function run(args){return new Promise((resolve,reject)=>{const p=spawn(pro
 async function api(route,method='GET',body){const args=['api',route+(route.includes('?')?'&':'?')+'teamId='+team,'--method',method,'--raw'];let file;if(body){file=path.resolve('.data/hosting-request.json');await fs.writeFile(file,JSON.stringify(body),{mode:0o600});args.push('--input',file)}try{return JSON.parse(await run(args))}finally{if(file)await fs.rm(file,{force:true})}}
 await fs.mkdir('.data',{recursive:true});await fs.mkdir('docs/dual-school',{recursive:true});
 const action=process.argv[2];
-if(action==='prepare'){
+if(action==='connect-production'){
+ const existing=await api('/v9/projects/'+project);
+ if(existing.name!=='sra-web'||existing.accountId!==team)throw new Error('Project ownership mismatch.');
+ const {ENQUIRY_GATEWAY_SECRET}=parse(await fs.readFile('.data/convex-production.env'));
+ if(!ENQUIRY_GATEWAY_SECRET||ENQUIRY_GATEWAY_SECRET.length<32)throw new Error('Production gateway secret is missing.');
+ const values={CONVEX_URL:'https://admired-mouse-332.convex.cloud',CONVEX_SITE_URL:'https://admired-mouse-332.convex.site',ENQUIRY_GATEWAY_SECRET};
+ for(const [key,value]of Object.entries(values)){
+   try{await api('/v10/projects/'+project+'/env?upsert=true','POST',{key,value,type:key.endsWith('SECRET')?'sensitive':'plain',target:['production']});}
+   catch{throw new Error(`Unable to set the production ${key} variable.`);}
+ }
+ console.log('Connected the sra-web production environment to admired-mouse-332.');
+}else if(action==='prepare'){
  const old=await api('/v9/projects/'+project);if(old.name!=='sra-web'||old.accountId!==team)throw new Error('Project ownership mismatch.');
  await fs.writeFile('.data/previous-sra-web.json',JSON.stringify({rootDirectory:old.rootDirectory,buildCommand:old.buildCommand,installCommand:old.installCommand,production:old.targets?.production?.url,link:old.link},null,2),{mode:0o600});
  await api('/v9/projects/'+project,'PATCH',{framework:'nextjs',rootDirectory:'apps/portal',buildCommand:'npm run build',installCommand:'npm ci --prefix ../..',nodeVersion:'24.x',sourceFilesOutsideRootDirectory:true});
  const gateway=(await fs.readFile('.data/convex-gateway.env','utf8')).trim().split('=').slice(1).join('=');
- const values={APP_MODE:'production',DATA_BACKEND:'convex',UNIFIED_PORTAL:'true',ALLOW_LOCAL_ROUTING:'false',CONVEX_URL:'https://honorable-ladybug-976.convex.cloud',CONVEX_SITE_URL:'https://honorable-ladybug-976.convex.site',SUPERADMIN_URL:'https://superadmin.srainstitutions.in',INTERNATIONAL_ADMIN_URL:'https://admin.srainternational.srainstitutions.in',LITTLEBUDS_ADMIN_URL:'https://admin.sralittlebuds.srainstitutions.in',INDEXING_ENABLED:'false',HTTPS_VERIFIED:'true',ENQUIRY_GATEWAY_SECRET:gateway};
+ const values={APP_MODE:'production',DATA_BACKEND:'convex',UNIFIED_PORTAL:'true',ALLOW_LOCAL_ROUTING:'false',SUPERADMIN_URL:'https://superadmin.srainstitutions.in',INTERNATIONAL_ADMIN_URL:'https://admin.srainternational.srainstitutions.in',LITTLEBUDS_ADMIN_URL:'https://admin.sralittlebuds.srainstitutions.in',INDEXING_ENABLED:'false',HTTPS_VERIFIED:'true'};
  for(const [key,value]of Object.entries(values))await api('/v10/projects/'+project+'/env?upsert=true','POST',{key,value,type:key.endsWith('SECRET')?'sensitive':'plain',target:['production','preview']});
+ for(const [key,value]of Object.entries({CONVEX_URL:'https://honorable-ladybug-976.convex.cloud',CONVEX_SITE_URL:'https://honorable-ladybug-976.convex.site',ENQUIRY_GATEWAY_SECRET:gateway}))await api('/v10/projects/'+project+'/env?upsert=true','POST',{key,value,type:key.endsWith('SECRET')?'sensitive':'plain',target:['preview']});
  const assigned=(await api('/v9/projects/'+project+'/domains')).domains;
  for(const name of domains)if(!assigned.some(d=>d.name===name))await api('/v10/projects/'+project+'/domains','POST',{name});
  await fs.writeFile('docs/dual-school/hosting-projects.json',JSON.stringify({name:'sra-web',id:project,rootDirectory:'apps/portal',repository:'https://github.com/Atishridwik/srainstitutions',domains},null,2));console.log('Configured one sra-web project with all five school subdomains.');
@@ -72,4 +85,4 @@ if(action==='prepare'){
  const result=[];for(const name of domains){const config=await api('/v6/domains/'+name+'/config');result.push({domain:name,config});console.log(name+': misconfigured='+config.misconfigured)}await fs.writeFile('docs/dual-school/domain-status.json',JSON.stringify(result,null,2));
 }else if(action==='promote'){
  const record=JSON.parse(await fs.readFile('docs/dual-school/sra-web-deployment.json','utf8'));const d=await api('/v13/deployments/'+record.deployment.id);if(d.readyState!=='READY'||d.projectId!==project)throw new Error('Deployment is not ready for this project.');console.log(await run(['promote',record.deployment.url,'--yes']));
-}else throw new Error('Use prepare, dry, deploy, smoke, smoke-live, status, inspect, domains, or promote.');
+}else throw new Error('Use connect-production, prepare, dry, deploy, smoke, smoke-live, status, inspect, domains, or promote.');

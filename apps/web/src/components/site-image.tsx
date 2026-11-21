@@ -17,7 +17,8 @@ export function SiteImage({ src, srcSet, sizes, alt, ...props }: ImgHTMLAttribut
   const replacement = images[slot];
   const upload = replacement?.desktop?.url;
   const responsive = upload && slot !== "logo.webp";
-  return <img {...props} src={upload || src}
+  const displaySrc = slot === "logo.webp" ? "/images/campus/logo-320.webp" : src;
+  return <img {...props} src={upload || displaySrc}
     srcSet={responsive ? responsiveUploadWidths.map((width) => `${upload}?w=${width} ${width}w`).join(", ") : upload ? undefined : srcSet}
     sizes={sizes || (responsive ? "(max-width: 760px) 100vw, 50vw" : undefined)} alt={replacement?.alt || alt || ""} />;
 }

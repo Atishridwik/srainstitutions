@@ -3,7 +3,7 @@ import { ArrowRight, ArrowUpRight, Sprout } from "lucide-react";
 import EnquiryLink from "./enquiry-link";
 import { ManagedImage } from "./media/managed-image";
 import { findMediaSlot } from "@/lib/media/catalog";
-import { school } from "@/lib/site";
+import { logoDisplay, school } from "@/lib/site";
 
 export const PHONE = school.phone;
 export const WHATSAPP = school.whatsapp;
@@ -18,7 +18,7 @@ export function WhatsAppLink({ children = "Chat on WhatsApp", className = "", me
 }
 
 export function Logo({ href = "/#home" }: { href?: string }) {
-  return <a href={href} className="school-logo" aria-label="SRA Little Buds Academy home"><ManagedImage id="school-logo" desktop="/images/logo.jpeg" mobile="/images/logo.jpeg" width={1080} height={1080} alt="SRA Little Buds Academy — Success through endeavour" eager /></a>;
+  return <a href={href} className="school-logo" aria-label="SRA Little Buds Academy home"><ManagedImage id="school-logo" desktop={logoDisplay} mobile={logoDisplay} width={320} height={320} alt="SRA Little Buds Academy — Success through endeavour" eager /></a>;
 }
 
 export function Dots() {
