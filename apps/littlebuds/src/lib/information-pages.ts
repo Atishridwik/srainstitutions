@@ -9,7 +9,7 @@ export const informationPages = {
     label: "Admissions",
     heading: "Preschool and kindergarten admissions",
     title: "Kindergarten Admissions in Sulur | SRA Little Buds Academy",
-    description: "Find out how to enquire about Pre-KG, LKG or UKG at SRA Little Buds Academy, discuss eligibility and arrange a campus visit in Sulur.",
+    description: "Find out how to enquire about Playgroup, Pre-KG, LKG or UKG at SRA Little Buds Academy, discuss eligibility and arrange a campus visit in Sulur.",
   },
   contact: {
     label: "Contact & Directions",

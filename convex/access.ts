@@ -1,9 +1,10 @@
 import { ConvexError, v } from "convex/values";
 import { query, mutation, internalMutation } from "./_generated/server";
 import type { QueryCtx, MutationCtx } from "./_generated/server";
-import { authComponent } from "./auth";
+import { authComponent, createAuth } from "./auth";
 import { schoolId } from "./schema";
 export type School = "international" | "littlebuds";
+const resetLifetime = 7 * 24 * 60 * 60 * 1000;
 export async function identity(ctx: QueryCtx | MutationCtx) {
   const user = await authComponent.safeGetAuthUser(ctx);
   if (!user) throw new ConvexError({ status: 401, message: "Please sign in." });
@@ -87,7 +88,7 @@ export const review = mutation({
     const target = await ctx.db.get(args.id);
     if (!target)
       throw new ConvexError({ status: 404, message: "Account not found." });
-    if (args.role === "admin" && !args.school)
+    if (args.status === "approved" && args.role === "admin" && !args.school)
       throw new ConvexError({
         status: 422,
         message: "Select the administrator's school.",
@@ -109,6 +110,28 @@ export const review = mutation({
           message: "The last Super Admin cannot be removed.",
         });
     }
+    if (args.status === "suspended") {
+      const auth = await createAuth(ctx).$context;
+      await auth.adapter.deleteMany({
+        model: "twoFactor",
+        where: [{ field: "userId", value: target.userId }],
+      });
+      await auth.internalAdapter.deleteUser(target.userId);
+      const reset = await ctx.db
+        .query("passwordResetRequests")
+        .withIndex("by_account", (q) => q.eq("accountId", target._id))
+        .unique();
+      if (reset) await ctx.db.delete(reset._id);
+      await ctx.db.delete(target._id);
+      await ctx.db.insert("accessAudit", {
+        actorId: user._id,
+        targetId: target.userId,
+        action: "suspend and remove account",
+        details: JSON.stringify({ school: target.school, role: target.role }),
+        createdAt: Date.now(),
+      });
+      return { stored: true, removed: true };
+    }
     await ctx.db.patch(args.id, {
       status: args.status,
       role: args.role,
@@ -125,6 +148,180 @@ export const review = mutation({
         role: args.role,
         school: args.school,
       }),
+      createdAt: Date.now(),
+    });
+    return { stored: true };
+  },
+});
+
+export const requestPasswordReset = mutation({
+  args: {
+    username: v.string(),
+    school: v.optional(schoolId),
+    gatewaySecret: v.string(),
+    clientKey: v.string(),
+  },
+  handler: async (ctx, args) => {
+    if (
+      !process.env.ENQUIRY_GATEWAY_SECRET ||
+      args.gatewaySecret !== process.env.ENQUIRY_GATEWAY_SECRET
+    )
+      throw new ConvexError({
+        status: 403,
+        message: "Use the administration password reset form.",
+      });
+    if (
+      !/^[a-z0-9][a-z0-9_]{2,29}$/.test(args.username) ||
+      !/^[a-f0-9]{64}$/.test(args.clientKey)
+    )
+      throw new ConvexError({
+        status: 422,
+        message: "Enter a valid username.",
+      });
+    const now = Date.now();
+    const key = `password-reset:${args.clientKey}`;
+    const limit = await ctx.db
+      .query("rateLimits")
+      .withIndex("by_key", (q) => q.eq("key", key))
+      .unique();
+    if (limit && limit.expires > now) {
+      if (limit.hits >= 6)
+        throw new ConvexError({
+          status: 429,
+          message: "Too many reset requests. Try again later.",
+        });
+      await ctx.db.patch(limit._id, { hits: limit.hits + 1 });
+    } else if (limit) {
+      await ctx.db.patch(limit._id, { hits: 1, expires: now + 3600000 });
+    } else {
+      await ctx.db.insert("rateLimits", {
+        key,
+        hits: 1,
+        expires: now + 3600000,
+      });
+    }
+    const account = await ctx.db
+      .query("accountAccess")
+      .withIndex("by_username", (q) => q.eq("username", args.username))
+      .unique();
+    if (
+      account?.status === "approved" &&
+      (args.school
+        ? account.role === "admin" && account.school === args.school
+        : account.role === "superadmin")
+    ) {
+      const existing = await ctx.db
+        .query("passwordResetRequests")
+        .withIndex("by_account", (q) => q.eq("accountId", account._id))
+        .unique();
+      if (!existing) {
+        await ctx.db.insert("passwordResetRequests", {
+          accountId: account._id,
+          requestedAt: now,
+        });
+      } else if (
+        now - existing.requestedAt >= resetLifetime ||
+        existing.requestedAt < account.updatedAt
+      ) {
+        await ctx.db.patch(existing._id, { requestedAt: now });
+      }
+    }
+    return { received: true };
+  },
+});
+
+export const passwordResets = query({
+  args: {},
+  handler: async (ctx) => {
+    await authorize(ctx, undefined, true);
+    const cutoff = Date.now() - resetLifetime;
+    const requests = await ctx.db
+      .query("passwordResetRequests")
+      .withIndex("by_requested_at", (q) => q.gt("requestedAt", cutoff))
+      .order("desc")
+      .take(200);
+    return (
+      await Promise.all(
+        requests.map(async (request) => {
+          const account = await ctx.db.get(request.accountId);
+          if (
+            account?.status !== "approved" ||
+            request.requestedAt < account.updatedAt
+          )
+            return null;
+          return {
+            id: request._id,
+            username: account.username,
+            role: account.role,
+            school: account.school || null,
+            requestedAt: request.requestedAt,
+          };
+        }),
+      )
+    ).filter((request) => request !== null);
+  },
+});
+
+export const resolvePasswordReset = mutation({
+  args: {
+    id: v.id("passwordResetRequests"),
+    decision: v.union(v.literal("approve"), v.literal("reject")),
+    passwordHash: v.optional(v.string()),
+  },
+  handler: async (ctx, { id, decision, passwordHash }) => {
+    const { user } = await authorize(ctx, undefined, true);
+    const request = await ctx.db.get(id);
+    const account = request && (await ctx.db.get(request.accountId));
+    if (
+      !request ||
+      !account ||
+      account.status !== "approved" ||
+      request.requestedAt < account.updatedAt ||
+      Date.now() - request.requestedAt >= resetLifetime
+    )
+      throw new ConvexError({
+        status: 404,
+        message: "This password reset request is no longer active.",
+      });
+    if (decision === "approve") {
+      if (account.userId === user._id)
+        throw new ConvexError({
+          status: 403,
+          message:
+            "Another approved Super Admin must handle a reset for your account.",
+        });
+      if (!passwordHash || !/^[a-f0-9]{32}:[a-f0-9]{128}$/.test(passwordHash))
+        throw new ConvexError({
+          status: 422,
+          message: "A valid replacement password is required.",
+        });
+      const auth = await createAuth(ctx).$context;
+      const credentials = await auth.internalAdapter.findAccounts(
+        account.userId,
+      );
+      if (
+        !credentials.some(
+          (entry) =>
+            entry.providerId === "credential" &&
+            entry.accountId === account.userId,
+        )
+      )
+        throw new ConvexError({
+          status: 409,
+          message: "This account does not have a password login.",
+        });
+      await auth.internalAdapter.updatePassword(account.userId, passwordHash);
+      await auth.internalAdapter.deleteUserSessions(account.userId);
+    }
+    await ctx.db.delete(id);
+    await ctx.db.insert("accessAudit", {
+      actorId: user._id,
+      targetId: account.userId,
+      action:
+        decision === "approve"
+          ? "approve password reset"
+          : "reject password reset",
+      details: "",
       createdAt: Date.now(),
     });
     return { stored: true };

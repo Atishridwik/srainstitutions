@@ -125,6 +125,11 @@ export default function AccessLogin({
         </button>
       </form>
       <p role="status">{message}</p>
+      {!register && !mfa && (
+        <div className="auth-recovery-link">
+          <Link prefetch={false} href="/forgot-password" className="secondary">Forgot password?</Link>
+        </div>
+      )}
       <Link prefetch={false} href={register ? "/login" : "/register"}>
         {register ? "Already registered? Log in" : "Create account"}
       </Link>

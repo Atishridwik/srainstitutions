@@ -37,6 +37,10 @@ export default defineSchema({
     .index("by_username", ["username"])
     .index("by_status", ["status"])
     .index("by_role", ["role", "status"]),
+  passwordResetRequests: defineTable({
+    accountId: v.id("accountAccess"),
+    requestedAt: v.number(),
+  }).index("by_account", ["accountId"]).index("by_requested_at", ["requestedAt"]),
   accessAudit: defineTable({
     actorId: v.string(),
     action: v.string(),

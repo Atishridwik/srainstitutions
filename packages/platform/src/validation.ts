@@ -18,7 +18,8 @@ export const phone = z
     z.string().regex(/^[6-9]\d{9}$/, "Enter a valid Indian mobile number."),
   );
 export const internationalGrades = [1, 2, 3, 4, 5, 6, 7] as const;
-export const littleBudsGrades = ["Pre-KG", "LKG", "UKG"] as const;
+export const littleBudsGrades = ["Playgroup", "Pre-KG", "LKG", "UKG"] as const;
+export const adminEnquiryStatuses = ["New", "Admission in Progress", "Closed", "Invalid / Duplicate"] as const;
 export const childAgeGroups = ["Under 2", ...Array.from({length: 15}, (_, i) => `${i + 2} years`), "17 years or older"];
 
 export const enquirySchema = z

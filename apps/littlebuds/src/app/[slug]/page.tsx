@@ -60,7 +60,7 @@ export default async function InformationPage({ params }: Props) {
         <Link href="/admissions" className="button button-blue" prefetch={false}>How to enquire</Link>
       </>}
       {slug === "admissions" && <>
-        <p>Families can enquire about Pre-KG, LKG and UKG at SRA Little Buds Academy in Sulur. For Playgroup, contact the school team directly.</p>
+        <p>Families can enquire about Playgroup, Pre-KG, LKG and UKG at SRA Little Buds Academy in Sulur.</p>
         <h2>How to register your interest</h2>
         <ol>
           <li>Choose the <Link href="/programmes" prefetch={false}>early years programme</Link> you want to discuss.</li>

@@ -7,7 +7,6 @@ import {
   useState,
   type FormEvent,
 } from "react";
-import Link from "next/link";
 import {
   ArrowDownToLine,
   BookOpen,
@@ -22,12 +21,12 @@ import {
   X,
 } from "lucide-react";
 import {
+  adminEnquiryStatuses,
   childAgeGroups,
   internationalGrades,
   littleBudsGrades,
 } from "@sra/platform/validation";
-import { api, messageOf, signOut, write } from "./school-admin-api";
-import "./enquiry-dashboard.css";
+import { api, messageOf, write } from "./school-admin-api";
 
 type School = "international" | "littlebuds";
 type Count = { label: string; count: number };
@@ -68,14 +67,7 @@ type Filters = Partial<Record<Filter, string>>;
 type Editor =
   { kind: "create"; idempotencyKey: string } | { kind: "edit"; lead: Lead };
 const pageSize = 10;
-const statuses = [
-  "New",
-  "Contacted",
-  "Admission in Progress",
-  "Admitted",
-  "Closed",
-  "Invalid / Duplicate",
-];
+const statuses: readonly string[] = adminEnquiryStatuses;
 const dateFormat = new Intl.DateTimeFormat("en-IN", {
   dateStyle: "medium",
   timeZone: "Asia/Kolkata",
@@ -241,7 +233,9 @@ function EnquiryDialog({
               Status
               <select name="status" defaultValue={lead.status}>
                 {availableStatuses.map((status) => (
-                  <option key={status}>{status}</option>
+                  <option key={status} disabled={!statuses.includes(status)}>
+                    {status}
+                  </option>
                 ))}
               </select>
             </label>
@@ -345,23 +339,10 @@ function EnquiryDialog({
   );
 }
 
-export default function EnquiryDashboard({
-  school,
-  username,
-  superAdmin,
-  superAdminUrl,
-}: {
-  school: School;
-  username: string;
-  superAdmin: boolean;
-  superAdminUrl: string;
-}) {
+export default function EnquiryDashboard({ school }: { school: School }) {
   const international = school === "international";
   const grades = international ? internationalGrades : littleBudsGrades;
   const gradeLabel = international ? "Class" : "Programme";
-  const schoolName = international
-    ? "SRA International School"
-    : "SRA Little Buds Academy";
   const [filters, setFilters] = useState<Filters>({});
   const [page, setPage] = useState(1);
   const [report, setReport] = useState<Report | null>(null);
@@ -385,13 +366,6 @@ export default function EnquiryDashboard({
       : undefined;
   const current = loading || failed ? null : report;
   const summary = report?.summary;
-  const filterStatuses = [
-    ...new Set([
-      ...statuses,
-      ...(report?.breakdown.Status || []).map((row) => row.label),
-      ...(filters.status ? [filters.status] : []),
-    ]),
-  ];
 
   useEffect(() => {
     const controller = new AbortController();
@@ -471,39 +445,12 @@ export default function EnquiryDashboard({
   const steps = [
     ["", "All enquiries"],
     ["New", "New"],
-    ["Contacted", "Contacted"],
-    ["Admitted", "Admitted"],
   ] as const;
   const from = current?.rows.length ? (page - 1) * pageSize + 1 : 0;
   const to = current?.rows.length ? from + current.rows.length - 1 : 0;
 
   return (
-    <div className="enquiries-workspace">
-      <header className="enquiries-topbar">
-        <div className="enquiries-topbar-inner">
-          <strong className="enquiries-school-name">{schoolName}</strong>
-          <nav aria-label="School admin navigation" className="enquiries-nav">
-            <Link href="/enquiries" prefetch={false} aria-current="page">
-              Enquiries
-            </Link>
-            <Link href="/website" prefetch={false}>
-              Website Customisations
-            </Link>
-          </nav>
-          <div className="enquiries-account">
-            <span>{username}</span>
-            {superAdmin && <a href={superAdminUrl}>Super Admin</a>}
-            <button
-              className="secondary"
-              onClick={() =>
-                void signOut().catch((error) => setNotice(messageOf(error)))
-              }
-            >
-              Sign out
-            </button>
-          </div>
-        </div>
-      </header>
+    <>
       <main className="enquiries-content">
         <div className="enquiries-heading">
           <div>
@@ -643,7 +590,7 @@ export default function EnquiryDashboard({
                 <div className="enquiries-filters">
                   {(
                     [
-                      ["status", "Status", filterStatuses],
+                      ["status", "Status", statuses],
                       [
                         "source",
                         "Source",
@@ -881,6 +828,6 @@ export default function EnquiryDashboard({
           }}
         />
       )}
-    </div>
+    </>
   );
 }

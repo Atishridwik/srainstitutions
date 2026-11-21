@@ -83,6 +83,13 @@ export async function remoteEnquiry(
       makeFunctionReference<"mutation">("schools:write"),
       { school: await schoolId(), module: "enquiries", input, method: "POST" },
     );
+  return new ConvexHttpClient(url()).mutation(
+    makeFunctionReference<"mutation">("schools:submitEnquiry"),
+    { school: await schoolId(), input, ...await gatewayCredentials() },
+  );
+}
+
+async function gatewayCredentials() {
   const gatewaySecret = process.env.ENQUIRY_GATEWAY_SECRET;
   if (!gatewaySecret || gatewaySecret.length < 32)
     throw new Error("Enquiry storage is not configured.");
@@ -95,10 +102,7 @@ export async function remoteEnquiry(
   const clientKey = createHmac("sha256", gatewaySecret)
     .update(address)
     .digest("hex");
-  return new ConvexHttpClient(url()).mutation(
-    makeFunctionReference<"mutation">("schools:submitEnquiry"),
-    { school: await schoolId(), input, gatewaySecret, clientKey },
-  );
+  return { gatewaySecret, clientKey };
 }
 export async function remoteLeads(
   url: URL,
@@ -117,9 +121,29 @@ export async function remoteAccounts() {
     {},
   );
 }
-export async function remoteReview(input: unknown) {
+export async function remoteReview(input: unknown): Promise<{ stored: true; removed?: boolean }> {
   return (await authenticatedClient()).mutation(
     makeFunctionReference<"mutation">("access:review"),
     input as Record<string, never>,
   );
+}
+
+export async function remoteRequestPasswordReset(username: string) {
+  const kind = await portalKind();
+  return new ConvexHttpClient(url()).mutation(
+    makeFunctionReference<"mutation">("access:requestPasswordReset"),
+    {
+      username,
+      ...(kind === "school" ? { school: await schoolId() } : {}),
+      ...await gatewayCredentials(),
+    },
+  );
+}
+
+export async function remotePasswordResets() {
+  return (await authenticatedClient()).query(makeFunctionReference<"query">("access:passwordResets"), {});
+}
+
+export async function remoteResolvePasswordReset(input: { id: string; decision: "approve" | "reject"; passwordHash?: string }) {
+  return (await authenticatedClient()).mutation(makeFunctionReference<"mutation">("access:resolvePasswordReset"), input);
 }

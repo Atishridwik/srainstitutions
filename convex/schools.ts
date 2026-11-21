@@ -19,7 +19,7 @@ import {
   faqSchema,
   itemSchema,
   scheduleSchema,
-  statuses,
+  adminEnquiryStatuses,
   text,
   phone,
 } from "../packages/platform/src/validation";
@@ -630,7 +630,7 @@ const editLead = z
     residentialArea: text(150).optional(),
     ageGroup: text(30).optional(),
     questions: text(1500).optional(),
-    status: z.enum(statuses).optional(),
+    status: z.enum(adminEnquiryStatuses).optional(),
     assignedTo: z.string().nullable().optional(),
     note: text(1500).min(1).optional(),
   })

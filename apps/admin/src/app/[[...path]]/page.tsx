@@ -6,6 +6,7 @@ import { actor, HttpError } from "@sra/platform/service";
 import Workspace from "../../components/workspace";
 import Login from "../../components/login";
 import AccessLogin from "../../components/access-login";
+import ForgotPassword from "../../components/forgot-password";
 import SuperAdmin from "../../components/superadmin";
 import Waiting from "../../components/waiting";
 import SchoolDesk from "../../components/school-desk";
@@ -41,6 +42,7 @@ export default async function Page({
     const superPortal=(await portalKind())==="superadmin";
     const label=superPortal?"SRA Super Admin":(await schoolId())==="littlebuds"?"SRA Little Buds Academy":"SRA International School";
     if(["login","register"].includes(resource)) return <AccessLogin register={resource==="register"} label={label}/>;
+    if(resource==="forgot-password") return <ForgotPassword label={label}/>;
     if(!await remoteAuth().isAuthenticated()) redirect("/login");
     const account=await remoteAccess();
     if(!account.allowed || (superPortal && account.role!=="superadmin")) return <Waiting status={account.status} username={account.username}/>;

@@ -364,6 +364,14 @@ td .secondary {
   font-size: 12px;
   text-decoration: underline;
 }
+.auth-recovery-link {
+  margin-bottom: 14px;
+}
+.superadmin-navigation [aria-pressed="true"] {
+  background: #e8f1fb;
+  border-color: #8bacce;
+  font-weight: 700;
+}
 .workspace footer {
   font-size: 10px;
   color: #4e647e;

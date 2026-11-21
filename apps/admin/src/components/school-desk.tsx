@@ -7,6 +7,7 @@ import { mediaCatalog } from "../../../littlebuds/src/lib/media/catalog";
 
 import EnquiryDashboard from "./enquiry-dashboard";
 import { api, messageOf, signOut, write } from "./school-admin-api";
+import "./enquiry-dashboard.css";
 
 type School = "international" | "littlebuds";
 
@@ -138,12 +139,38 @@ function WebsiteEditor({ school }: { school: School }) {
 }
 
 export default function SchoolDesk({ school, username, section, superAdmin, superAdminUrl }: { school: School; username: string; section: "website" | "enquiries"; superAdmin: boolean; superAdminUrl: string }) {
-  if (section === "enquiries") return <EnquiryDashboard {...{ school, username, superAdmin, superAdminUrl }} />;
-  return <main className="super-dashboard">
-    <header className="panel-title"><div><p className="eyebrow">{school === "international" ? "SRA International School" : "SRA Little Buds Academy"}</p><h1>Website Customisations</h1><p>Signed in as {username}</p></div>
-      <div className="actions">{superAdmin && <a href={superAdminUrl}>Super Admin</a>}<button className="secondary" onClick={() => void signOut()}>Sign out</button></div>
-    </header>
-    <nav className="actions" aria-label="School admin navigation"><Link href="/website" aria-current="page" className="secondary">Website Customisations</Link><Link href="/enquiries" className="secondary">Enquiries</Link></nav>
-    <WebsiteEditor school={school} />
-  </main>;
+  const [accountMessage, setAccountMessage] = useState("");
+  const schoolName = school === "international" ? "SRA International School" : "SRA Little Buds Academy";
+
+  return (
+    <div className="enquiries-workspace">
+      <header className="enquiries-topbar">
+        <div className="enquiries-topbar-inner">
+          <strong className="enquiries-school-name">{schoolName}</strong>
+          <nav aria-label="School admin navigation" className="enquiries-nav">
+            <Link href="/enquiries" prefetch={false} aria-current={section === "enquiries" ? "page" : undefined}>
+              Enquiries
+            </Link>
+            <Link href="/website" prefetch={false} aria-current={section === "website" ? "page" : undefined}>
+              Website Customisations
+            </Link>
+          </nav>
+          <div className="enquiries-account">
+            <span>{username}</span>
+            {superAdmin && <a href={superAdminUrl}>Super Admin</a>}
+            <button className="secondary" onClick={() => void signOut().catch((error) => setAccountMessage(messageOf(error)))}>
+              Sign out
+            </button>
+          </div>
+        </div>
+      </header>
+      {accountMessage && <p className="enquiries-content" role="status">{accountMessage}</p>}
+      {section === "enquiries" ? <EnquiryDashboard school={school} /> : (
+        <main className="super-dashboard">
+          <h1>Website Customisations</h1>
+          <WebsiteEditor school={school} />
+        </main>
+      )}
+    </div>
+  );
 }
