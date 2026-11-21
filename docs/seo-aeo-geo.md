@@ -15,7 +15,7 @@ The two production-only flags `INDEXING_INTERNATIONAL` and `INDEXING_LITTLEBUDS`
 
 Google Search Console displayed **Success** for both sitemap fetches on 19 November 2026 and acknowledged both homepage indexing requests. Google determines when pages enter its index. No external directory profile was modified.
 
-Each school homepage links a dedicated 192 × 192 PNG favicon derived from its official logo. Canonicals, sitemap home URLs, site names and school entity IDs agree on each school's own subdomain. International describes the planned primary and middle school in Sulur in its homepage metadata and visible academic content. Little Buds retains its kindergarten metadata and early-years content.
+Each school homepage links a stable 192 × 192 PNG favicon using the emblem from its official logo. The public `/favicon.ico` URL also serves the correct school's emblem, with sizes from 16 to 96 pixels. Canonicals, sitemap home URLs, site names and school entity IDs agree on each school's own subdomain. International describes the planned primary and middle school in Sulur in its homepage metadata and visible academic content. Little Buds retains its kindergarten metadata and early-years content.
 
 The institutions directory uses its own neutral SRA icon. The apex and `www` allow crawling so Google can process the redirect and the directory's `noindex, follow` directive. This lets the obsolete Little Buds listing at the parent domain drop out after Google's next crawl. Private hosts and Vercel aliases remain excluded.
 

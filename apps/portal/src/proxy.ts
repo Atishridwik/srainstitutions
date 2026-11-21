@@ -2,6 +2,12 @@ import {NextResponse,type NextRequest}from'next/server';
 import {tenantForHost}from'@sra/platform/tenancy';
 import {secureProxy}from'@sra/platform/proxy';
 import { schoolIndexing } from '@sra/platform/indexing';
+
+const schoolFavicons = {
+  international: '/images/sra-international-favicon.ico',
+  littlebuds: '/images/sra-little-buds-favicon.ico',
+};
+
 export function proxy(request:NextRequest){
  const host = (request.headers.get('host') || '').toLowerCase();
  const tenant=tenantForHost(host);
@@ -20,6 +26,11 @@ export function proxy(request:NextRequest){
    return new NextResponse(rules + sitemap, { headers });
  }
  if(/^\/sra-(international|littlebuds|admin)-area(?:\/|$)/.test(pathname))return new NextResponse('Not found',{status:404});
+ if (pathname === '/favicon.ico' && tenant.portal === 'public') {
+   const icon = request.nextUrl.clone();
+   icon.pathname = schoolFavicons[tenant.school];
+   return NextResponse.rewrite(icon);
+ }
  // Static assets are shared; private APIs always remain inside the host-selected route tree.
  const asset=pathname.startsWith('/_next/')||pathname.startsWith('/fonts/')||(pathname.startsWith('/images/')&&!pathname.startsWith('/images/uploads/'));
  if(asset)return NextResponse.next();
