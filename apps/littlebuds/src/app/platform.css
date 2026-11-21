@@ -79,3 +79,68 @@
   font-size: max(16px, 1em);
 }
 .school-homepage #philosophy .eyebrow { color: #086681; }
+
+.school-homepage .enquiry-panel {
+  scroll-margin-top: 100px;
+}
+.school-homepage .enquiry-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 20px;
+}
+.school-homepage .enquiry-panel .enquiry-tabs button {
+  min-height: 44px;
+  padding: 8px 10px;
+  font-size: clamp(12px, 1.25vw, 15px);
+  white-space: normal;
+}
+.enquiry-form-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+  border: 0;
+}
+.school-homepage .enquiry-form-fields .form-field {
+  display: grid;
+  align-content: start;
+  gap: 5px;
+  min-width: 0;
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+.school-homepage .enquiry-form-fields .form-field :is(input, select, textarea) {
+  min-height: 44px;
+  font-size: 16px;
+}
+.enquiry-form-fields .enquiry-wide-field,
+.enquiry-form-fields .consent-label {
+  grid-column: 1 / -1;
+}
+.enquiry-form-fields .consent-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin: 0 0 16px;
+}
+.enquiry-form-fields .consent-label input {
+  margin: 4px 0 0;
+  flex: none;
+}
+.enquiry-panel .form-feedback:empty {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.enquiry-panel .form-feedback.is-error {
+  color: #92292c;
+  border-color: #d69d9f;
+}
+@media (max-width: 460px) {
+  .enquiry-form-fields { grid-template-columns: minmax(0, 1fr); }
+  .enquiry-panel form > .button { width: 100%; min-height: 44px; }
+}

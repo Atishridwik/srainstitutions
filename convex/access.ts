@@ -132,10 +132,17 @@ export const review = mutation({
       });
       return { stored: true, removed: true };
     }
+    const school = args.role === "admin" ? args.school : undefined;
+    if (
+      target.status === args.status &&
+      target.role === args.role &&
+      target.school === school
+    )
+      return { stored: true };
     await ctx.db.patch(args.id, {
       status: args.status,
       role: args.role,
-      school: args.role === "admin" ? args.school : undefined,
+      school,
       reviewedBy: user._id,
       updatedAt: Date.now(),
     });
@@ -205,26 +212,27 @@ export const requestPasswordReset = mutation({
       .withIndex("by_username", (q) => q.eq("username", args.username))
       .unique();
     if (
-      account?.status === "approved" &&
-      (args.school
-        ? account.role === "admin" && account.school === args.school
-        : account.role === "superadmin")
+      account?.status !== "approved" ||
+      (account.role !== "superadmin" &&
+        (!args.school || account.school !== args.school))
     ) {
-      const existing = await ctx.db
-        .query("passwordResetRequests")
-        .withIndex("by_account", (q) => q.eq("accountId", account._id))
-        .unique();
-      if (!existing) {
-        await ctx.db.insert("passwordResetRequests", {
-          accountId: account._id,
-          requestedAt: now,
-        });
-      } else if (
-        now - existing.requestedAt >= resetLifetime ||
-        existing.requestedAt < account.updatedAt
-      ) {
-        await ctx.db.patch(existing._id, { requestedAt: now });
-      }
+      // Return a result so unsuccessful lookups also count toward the rate limit.
+      return { received: false };
+    }
+    const existing = await ctx.db
+      .query("passwordResetRequests")
+      .withIndex("by_account", (q) => q.eq("accountId", account._id))
+      .unique();
+    if (!existing) {
+      await ctx.db.insert("passwordResetRequests", {
+        accountId: account._id,
+        requestedAt: now,
+      });
+    } else if (
+      now - existing.requestedAt >= resetLifetime ||
+      existing.requestedAt < account.updatedAt
+    ) {
+      await ctx.db.patch(existing._id, { requestedAt: now });
     }
     return { received: true };
   },

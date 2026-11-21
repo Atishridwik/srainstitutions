@@ -13,7 +13,7 @@ export function ManagedImage({ id, desktop, mobile, width, height, alt, eager = 
   const desktopUrl = useVariantUrl(d), mobileUrl = useVariantUrl(m);
   const caption = mediaById.get(id)?.caption;
   return <>
-    <picture><source media="(max-width: 1000px)" srcSet={mobileUrl || mobile} /><img
+    <picture><source media="(max-width: 1000px)" srcSet={mobileUrl ? (width <= 480 ? `${mobileUrl}?w=480` : `${mobileUrl}?w=768 1x, ${mobileUrl}?w=1440 2x`) : mobile} /><img
       src={desktopUrl || desktop} width={width} height={height} alt={replacement?.alt ?? alt}
       data-media-id={id} data-desktop-replaced={Boolean(d)} data-mobile-replaced={Boolean(m)}
       loading={eager ? "eager" : "lazy"} fetchPriority={eager ? "high" : "auto"} decoding="async"

@@ -1,11 +1,11 @@
 import { readImage } from "@sra/platform/media";
 export async function GET(
-  _request: Request,
+  request: Request,
   { params }: { params: Promise<{ name: string }> },
 ) {
   try {
     return new Response(
-      new Uint8Array(await readImage((await params).name, true)).buffer,
+      new Uint8Array(await readImage((await params).name, true, new URL(request.url).searchParams.get("w"))).buffer,
       {
         headers: {
           "Content-Type": "image/webp",

@@ -51,7 +51,12 @@ export async function POST(request: Request) {
     if (!convexEnabled())
       throw new HttpError(503, "Password recovery is temporarily unavailable.");
     const { username } = requestSchema.parse(await body(request));
-    await remoteRequestPasswordReset(username);
+    const result = await remoteRequestPasswordReset(username);
+    if (!result.received)
+      throw new HttpError(
+        404,
+        "No approved account matches that username on this portal. Check the username and school, or contact Super Admin.",
+      );
     return Response.json({ received: true }, { status: 202 });
   } catch (error) {
     return errorResponse(error);

@@ -781,7 +781,7 @@ export async function adminWrite(
             assignedTo: z.string().nullable().optional(),
             parentName: text(100).min(2).optional(),
             childName: text(100).optional(),
-            residentialArea: text(150).optional(),
+            residentialArea: text(150).min(1, "Enter your locality.").optional(),
             currentSchool: text(150).optional(),
             questions: text(1500).optional(),
             note: text(1500).min(1).optional(),

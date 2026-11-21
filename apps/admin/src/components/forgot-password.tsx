@@ -18,7 +18,7 @@ export default function ForgotPassword({ label }: { label: string }) {
       await api("/api/access/password-reset", write("POST", { username }));
       setSubmitted(true);
       setMessage(
-        "If your account is approved for this portal, your request is with Super Admin. Contact them to verify your identity and arrange your new password.",
+        "Your request is with Super Admin. Contact them to verify your identity and arrange your new password.",
       );
     } catch (error) {
       setMessage(messageOf(error));

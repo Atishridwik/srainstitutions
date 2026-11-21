@@ -1,34 +1,62 @@
 "use client";
 import Link from "next/link";
-import { useState, useEffect, type FormEvent } from "react";
+import { useState, useEffect, useRef, type FormEvent } from "react";
 import { SectionHeading, TextLink, WhatsAppLink } from "../school-ui";
 import { littleBudsGrades } from "@sra/platform/validation";
 export default function AdmissionsSection() {
   const [visit, setVisit] = useState(false),
     [program, setProgram] = useState(""),
     [busy, setBusy] = useState(false),
-    [message, setMessage] = useState(""),
-    [startedAt] = useState(() => Date.now()),
-    [key, setKey] = useState("");
+    [feedback, setFeedback] = useState<{
+      text: string;
+      error?: boolean;
+    } | null>(null),
+    [startedAt] = useState(() => Date.now());
+  const lastSubmission = useRef<{ details: string; key: string } | null>(null);
+  const submitting = useRef(false);
   useEffect(() => {
     const select = (event: Event) => {
+      if (submitting.current) return;
       const detail = (
         event as CustomEvent<{ visit?: boolean; program?: string }>
       ).detail;
       setVisit(Boolean(detail.visit));
-      if (detail.program) setProgram(littleBudsGrades.find((grade) => grade === detail.program) || "");
+      if (detail.program)
+        setProgram(
+          littleBudsGrades.find((grade) => grade === detail.program) || "",
+        );
+      setFeedback(null);
     };
     window.addEventListener("school-enquiry", select);
     return () => window.removeEventListener("school-enquiry", select);
   }, []);
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    setBusy(true);
-    setMessage("");
+    if (submitting.current) return;
     const form = event.currentTarget;
     const fields = Object.fromEntries(new FormData(form));
-    const idempotencyKey = key || crypto.randomUUID();
-    setKey(idempotencyKey);
+    const residentialArea = String(fields.residentialArea || "").trim();
+    if (!residentialArea) {
+      setFeedback({ text: "Enter your area or locality.", error: true });
+      form.querySelector<HTMLInputElement>("[name=residentialArea]")?.focus();
+      return;
+    }
+    const details = {
+      ...fields,
+      residentialArea,
+      program,
+      type: visit ? "visit" : "admission",
+      consent: fields.consent === "on",
+    };
+    const identity = JSON.stringify(details);
+    const idempotencyKey =
+      lastSubmission.current?.details === identity
+        ? lastSubmission.current.key
+        : crypto.randomUUID();
+    lastSubmission.current = { details: identity, key: idempotencyKey };
+    submitting.current = true;
+    setBusy(true);
+    setFeedback(null);
     const attribution: Record<string, string> = {
       landingPage: location.pathname,
     };
@@ -48,10 +76,7 @@ export default function AdmissionsSection() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          ...fields,
-          program,
-          type: visit ? "visit" : "admission",
-          consent: fields.consent === "on",
+          ...details,
           startedAt,
           elapsedMs: Math.min(86400000, Math.max(0, Date.now() - startedAt)),
           idempotencyKey,
@@ -59,24 +84,31 @@ export default function AdmissionsSection() {
         }),
         signal: AbortSignal.timeout(15000),
       });
-      const data = await response.json();
-      if (!response.ok)
-        throw new Error(
-          data.error || "Online enquiries are temporarily unavailable.",
-        );
-      setMessage(
-        "Your enquiry has been received. Reference: " + data.reference,
-      );
-      setKey("");
+      const data = await response.json().catch(() => null);
+      if (!response.ok || typeof data?.reference !== "string") {
+        setFeedback({
+          text:
+            data?.fields?.mobile?.[0] ||
+            data?.fields?.residentialArea?.[0] ||
+            data?.error ||
+            "The request could not be confirmed. Please try again.",
+          error: true,
+        });
+        return;
+      }
+      setFeedback({
+        text: `Your ${visit ? "campus visit request" : "enquiry"} has been received. Reference: ${data.reference}`,
+      });
+      lastSubmission.current = null;
       form.reset();
       setProgram("");
-    } catch (error) {
-      setMessage(
-        error instanceof Error
-          ? error.message
-          : "Your enquiry has not been confirmed. Please retry.",
-      );
+    } catch {
+      setFeedback({
+        text: "The request could not be confirmed. Please try again.",
+        error: true,
+      });
     } finally {
+      submitting.current = false;
       setBusy(false);
     }
   }
@@ -115,14 +147,20 @@ export default function AdmissionsSection() {
           </ol>
           <WhatsAppLink />
         </div>
-        <div className="enquiry-panel">
-          <h3>Start an enquiry</h3>
+        <div className="enquiry-panel" id="enquiry-form">
+          <h3>{visit ? "Request a campus visit" : "Start an enquiry"}</h3>
           <div className="enquiry-tabs" role="group" aria-label="Enquiry type">
             <button
               type="button"
               className={!visit ? "is-selected" : ""}
               aria-pressed={!visit}
-              onClick={() => setVisit(false)}
+              disabled={busy}
+              onClick={() => {
+                if (visit) {
+                  setVisit(false);
+                  setFeedback(null);
+                }
+              }}
             >
               Admission Enquiry
             </button>
@@ -130,33 +168,44 @@ export default function AdmissionsSection() {
               type="button"
               className={visit ? "is-selected" : ""}
               aria-pressed={visit}
-              onClick={() => setVisit(true)}
+              disabled={busy}
+              onClick={() => {
+                if (!visit) {
+                  setVisit(true);
+                  setFeedback(null);
+                }
+              }}
             >
               Campus Visit
             </button>
           </div>
-          <form method="post" action="/api/enquiries" onSubmit={submit}>
-            <label className="form-field">
-              Parent / Guardian name *
-              <input
-                name="parentName"
-                required
-                minLength={2}
-                maxLength={100}
-                autoComplete="name"
-              />
-            </label>
-            <label className="form-field">
-              Mobile number *
-              <input
-                name="mobile"
-                type="tel"
-                required
-                maxLength={18}
-                autoComplete="tel"
-              />
-            </label>
-            <div className="enquiry-field-row">
+          <form
+            method="post"
+            action="/api/enquiries"
+            onSubmit={submit}
+            aria-busy={busy}
+          >
+            <fieldset className="enquiry-form-fields" disabled={busy}>
+              <label className="form-field">
+                Parent / Guardian name *
+                <input
+                  name="parentName"
+                  required
+                  minLength={2}
+                  maxLength={100}
+                  autoComplete="name"
+                />
+              </label>
+              <label className="form-field">
+                Mobile number *
+                <input
+                  name="mobile"
+                  type="tel"
+                  required
+                  maxLength={18}
+                  autoComplete="tel"
+                />
+              </label>
               <label className="form-field">
                 Interested programme *
                 <select
@@ -188,35 +237,48 @@ export default function AdmissionsSection() {
                   ))}
                 </select>
               </label>
-            </div>
-            <label className="form-field">
-              Area / Locality
-              <input
-                name="residentialArea"
-                maxLength={150}
-                autoComplete="address-level2"
-              />
-            </label>
-            <label className="form-field">
-              Your question (optional)
-              <textarea name="questions" maxLength={1500} rows={3} />
-            </label>
-            <div className="honeypot" aria-hidden="true">
-              <label>
-                Website
-                <input name="website" tabIndex={-1} autoComplete="off" />
+              <label className="form-field">
+                Area / Locality *
+                <input
+                  name="residentialArea"
+                  required
+                  maxLength={150}
+                  autoComplete="address-level3"
+                />
               </label>
-            </div>
-            <label className="consent-label">
-              <input type="checkbox" name="consent" required /> I agree to be
-              contacted about this enquiry and have read the{" "}
-              <Link href="/privacy-policy">privacy policy</Link>.
-            </label>
+              <label className="form-field enquiry-wide-field">
+                {visit
+                  ? "Visit preferences (optional)"
+                  : "Your question (optional)"}
+                <textarea name="questions" maxLength={1500} rows={3} />
+              </label>
+              <div className="honeypot" aria-hidden="true">
+                <label>
+                  Website
+                  <input name="website" tabIndex={-1} autoComplete="off" />
+                </label>
+              </div>
+              <label className="consent-label">
+                <input type="checkbox" name="consent" required />
+                <span>
+                  I agree to be contacted about this{" "}
+                  {visit ? "campus visit request" : "enquiry"} and have read the{" "}
+                  <Link href="/privacy-policy">privacy policy</Link>.
+                </span>
+              </label>
+            </fieldset>
             <button className="button button-blue" disabled={busy}>
-              {busy ? "Submitting…" : "Register interest"}
+              {busy
+                ? "Submitting…"
+                : visit
+                  ? "Request campus visit"
+                  : "Register interest"}
             </button>
-            <p role="status" className="form-feedback">
-              {message}
+            <p
+              role="status"
+              className={`form-feedback${feedback?.error ? " is-error" : ""}`}
+            >
+              {feedback?.text}
             </p>
           </form>
         </div>

@@ -41,7 +41,11 @@ export default function AccessLogin({
         body: JSON.stringify(payload),
       });
       const result = await response.json();
-      if (!response.ok) throw new Error(result.message || "Unable to sign in.");
+      if (!response.ok) {
+        if (register && ["USERNAME_IS_ALREADY_TAKEN", "USER_ALREADY_EXISTS", "USER_ALREADY_EXISTS_USE_ANOTHER_EMAIL"].includes(result.code))
+          throw new Error("This username already exists. Sign in or request a password reset.");
+        throw new Error(result.message || "Unable to sign in.");
+      }
       if (result.twoFactorRedirect) {
         setMfa(true);
         return;

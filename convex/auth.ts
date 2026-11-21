@@ -66,11 +66,23 @@ export function createAuth(ctx: GenericCtx<DataModel>) {
     hooks: {
       before: createAuthMiddleware(async (context) => {
         if (context.path === "/sign-up/email") {
-          const name = String(context.body?.username || "").toLowerCase();
+          const name = String(context.body?.username || "")
+            .trim()
+            .toLowerCase();
           if (!/^[a-z0-9][a-z0-9_]{2,29}$/.test(name))
             throw new APIError("BAD_REQUEST", {
               message:
                 "Use 3–30 letters, digits or underscores for your username.",
+            });
+          const existing = await context.context.adapter.findOne({
+            model: "user",
+            where: [{ field: "username", value: name }],
+          });
+          if (existing)
+            throw new APIError("CONFLICT", {
+              code: "USERNAME_IS_ALREADY_TAKEN",
+              message:
+                "This username already exists. Sign in or request a password reset.",
             });
           // Internal non-deliverable identifier required by Better Auth; never an official email.
           context.body.username = name;

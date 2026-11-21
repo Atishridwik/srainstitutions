@@ -64,12 +64,12 @@ export default async function InformationPage({ params }: Props) {
         <h2>How to register your interest</h2>
         <ol>
           <li>Choose the <Link href="/programmes" prefetch={false}>early years programme</Link> you want to discuss.</li>
-          <li>Use the online enquiry form to share your name, mobile number and preferred programme. Sharing your child’s age group is optional.</li>
+          <li>Use the online enquiry form to share your name, mobile number, locality and preferred programme. Sharing your child’s age group is optional.</li>
           <li>Talk with the admissions team about age eligibility, documents and availability. You can also request a campus visit through the form.</li>
         </ol>
         <h2>What happens after I submit?</h2>
         <p>The school can use the contact details you provide to respond and discuss next steps. An enquiry is an expression of interest. The team confirms visits and admissions separately.</p>
-        <Link href="/#admissions" className="button button-blue" prefetch={false}>Open the enquiry form</Link>
+        <Link href="/#enquiry-form" className="button button-blue" prefetch={false}>Open the enquiry form</Link>
       </>}
       {slug === "contact" && <>
         <p>SRA Little Buds Academy is in Brindhavan Garden, Sulur, Coimbatore. Contact the academy to discuss early years programmes, admissions or transport availability for your area.</p>

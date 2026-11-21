@@ -22,6 +22,8 @@ import {
   sectionSchema,
   scheduleSchema,
   csvCell,
+  enquirySchema,
+  littleBudsEnquirySchema,
 } from "../packages/platform/src/validation";
 import { sections, schedule, settings } from "../packages/platform/src/content";
 import { enquirySearchTopics, publishedSearchDescription } from "../packages/platform/src/search";
@@ -44,9 +46,20 @@ const input = () => ({
   parentName: "Fictional Parent",
   mobile: "9876543210",
   classRequested: 3,
+  residentialArea: "Sulur",
   consent: true,
   startedAt: Date.now() - 5000,
   idempotencyKey: randomUUID(),
+});
+
+it("requires locality for both schools and for Little Buds visits", () => {
+  const { classRequested, ...details } = input();
+  for (const type of ["admission", "visit"] as const) {
+    const littleBuds = { ...details, program: "Playgroup", type };
+    expect(littleBudsEnquirySchema.parse(littleBuds)).toMatchObject({ type, residentialArea: "Sulur" });
+    expect(littleBudsEnquirySchema.safeParse({ ...littleBuds, residentialArea: "  " }).success).toBe(false);
+  }
+  expect(enquirySchema.safeParse({ ...details, classRequested, residentialArea: undefined }).success).toBe(false);
 });
 
 describe("school search signals", () => {

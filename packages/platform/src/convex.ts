@@ -128,7 +128,7 @@ export async function remoteReview(input: unknown): Promise<{ stored: true; remo
   );
 }
 
-export async function remoteRequestPasswordReset(username: string) {
+export async function remoteRequestPasswordReset(username: string): Promise<{ received: boolean }> {
   const kind = await portalKind();
   return new ConvexHttpClient(url()).mutation(
     makeFunctionReference<"mutation">("access:requestPasswordReset"),

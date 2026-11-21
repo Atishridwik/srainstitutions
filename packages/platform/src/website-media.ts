@@ -11,6 +11,7 @@ export const internationalImageSlots = [
 
 export type ImageVariant = { url: string; position: { x: number; y: number } };
 export type ImageSlot = { id: string; alt: string; desktop?: ImageVariant; mobile?: ImageVariant };
+export const responsiveUploadWidths = [480, 768, 1080, 1440, 1920, 2560] as const;
 export type HeroCopy = { eyebrow: string; title: string; body: string };
 export const littleBudsHero: HeroCopy = {
   eyebrow: "Montessori-inspired kindergarten",

@@ -21,16 +21,14 @@ export const internationalGrades = [1, 2, 3, 4, 5, 6, 7] as const;
 export const littleBudsGrades = ["Playgroup", "Pre-KG", "LKG", "UKG"] as const;
 export const adminEnquiryStatuses = ["New", "Admission in Progress", "Closed", "Invalid / Duplicate"] as const;
 export const childAgeGroups = ["Under 2", ...Array.from({length: 15}, (_, i) => `${i + 2} years`), "17 years or older"];
+export const locality = text(150).min(1, "Enter your locality.");
 
-export const enquirySchema = z
+const enquiryDetails = z
   .object({
     parentName: text(100).min(2),
     mobile: phone,
-    childName: text(100).default(""),
-    classRequested: z.coerce.number().int().min(1).max(7),
     ageGroup: text(30).default(""),
-    currentSchool: text(150).default(""),
-    residentialArea: text(150).default(""),
+    residentialArea: locality,
     questions: text(1500).default(""),
     consent: z.literal(true),
     website: z.string().max(0).default(""),
@@ -40,6 +38,15 @@ export const enquirySchema = z
     attribution: z.record(z.string(), text(250)).default({}),
   })
   .strict();
+export const enquirySchema = enquiryDetails.extend({
+  childName: text(100).default(""),
+  classRequested: z.coerce.number().int().min(1).max(7),
+  currentSchool: text(150).default(""),
+});
+export const littleBudsEnquirySchema = enquiryDetails.extend({
+  program: z.enum(littleBudsGrades),
+  type: z.enum(["admission", "visit"]).default("admission"),
+});
 export const statuses = [
   "New",
   "Assigned",

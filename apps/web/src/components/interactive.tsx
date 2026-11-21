@@ -53,6 +53,8 @@ function tabKeys(
     ?.querySelectorAll<HTMLButtonElement>('[role="tab"]')
     [next]?.focus();
 }
+export const enquiryFormHref = "/admission-enquiry#enquiry-form";
+
 export function Header({ hero = false }: { hero?: boolean }) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -108,9 +110,9 @@ export function Header({ hero = false }: { hero?: boolean }) {
       >
         Contact
       </Link>
-      <Link prefetch={false} className="button small" href="/admission-enquiry">
+      <a className="button small" href={enquiryFormHref}>
         Enquire Now <ArrowRight size={14} />
-      </Link>
+      </a>
       <button
         className="menu"
         aria-expanded={open}
@@ -376,13 +378,9 @@ export function Care({
           <p className="eyebrow">{s.title}</p>
           <h3>{s.subtitle}</h3>
           <p>{index === 4 ? settings.lunchPolicy : s.description}</p>
-          <Link
-            prefetch={false}
-            href="/admission-enquiry"
-            className="text-link"
-          >
+          <a href={enquiryFormHref} className="text-link">
             Enquire about {s.title.toLowerCase()} →
-          </Link>
+          </a>
         </div>
       </div>
       <div className="section-foot">
@@ -572,7 +570,9 @@ export function EnquiryForm({
   }
   return (
     <form
+      id="enquiry-form"
       className="enquiry-form"
+      tabIndex={-1}
       onSubmit={submit}
       method="post"
       action="/api/enquiries"
@@ -634,8 +634,9 @@ export function EnquiryForm({
           <input name="currentSchool" maxLength={150} />
         </label>
         <label>
-          Residential Area (optional)
-          <input name="residentialArea" maxLength={150} />
+          Residential Area / Locality *
+          <input name="residentialArea" required maxLength={150} autoComplete="address-level3" aria-invalid={Boolean(errors.residentialArea)} aria-describedby={errors.residentialArea ? "locality-error" : undefined} />
+          {errors.residentialArea && <small id="locality-error" className="error">{errors.residentialArea[0]}</small>}
         </label>
       </div>
       <label>

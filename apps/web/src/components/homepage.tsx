@@ -29,6 +29,7 @@ import {
   Care,
   FAQs,
   EnquiryForm,
+  enquiryFormHref,
   ContactActions,
 } from "./interactive";
 import PublishedItems from "./published-items";
@@ -174,9 +175,9 @@ export function ContactCard({ data, enquiryLink = true }: { data: Snapshot; enqu
         <dd>{data.settings.schoolHours}</dd>
       </dl>
       <ContactActions settings={data.settings} />
-      {enquiryLink && <Link prefetch={false} className="text-link" href="/admission-enquiry">
+      {enquiryLink && <a className="text-link" href={enquiryFormHref}>
         Make an admission enquiry →
-      </Link>}
+      </a>}
       <small>Campus under development. Visits require confirmation.</small>
     </aside>
   );
@@ -223,13 +224,9 @@ export default function Homepage({
             </h1>
             <p>{s("home").body}</p>
             <div className="actions">
-              <Link
-                prefetch={false}
-                className="button light"
-                href={s("home").buttonHref}
-              >
+              <a className="button light" href={enquiryFormHref}>
                 {s("home").buttonLabel} →
-              </Link>
+              </a>
               <Link prefetch={false} href="#campus">
                 Explore Our Campus →
               </Link>

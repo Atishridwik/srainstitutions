@@ -13,6 +13,7 @@ import {
   Gallery,
   Activities,
   EnquiryForm,
+  enquiryFormHref,
   FAQs,
 } from "../../components/interactive";
 import { Footer, ContactCard } from "../../components/homepage";
@@ -328,13 +329,9 @@ export default async function Page({
                 current school are optional at the initial enquiry stage. Do not
                 submit identity documents or medical information here.
               </p>
-              <Link
-                prefetch={false}
-                className="button"
-                href="/admission-enquiry"
-              >
+              <a className="button" href={enquiryFormHref}>
                 Register interest <ArrowUpRight aria-hidden="true" size={17} />
-              </Link>
+              </a>
             </section>
           )}
           {slug === "admission-enquiry" && (
@@ -364,9 +361,8 @@ export default async function Page({
             <article className="interior-prose">
               <h2>Information we collect</h2>
               <p>
-                We collect your name, mobile number, requested class, consent
-                and any optional information you provide about your child,
-                current school, residential area and questions. Please do not
+                We collect your name, mobile number, residential area, requested class and consent,
+                plus any optional details you share about your child, current school or questions. Please do not
                 submit sensitive documents or medical details.
               </p>
               <h2>Purpose and access</h2>

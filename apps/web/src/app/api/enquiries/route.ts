@@ -5,6 +5,7 @@ import {
   originCheck,
   limit,
 } from "@sra/platform/service";
+import { enquirySchema } from "@sra/platform/validation";
 export async function POST(request: Request) {
   try {
     originCheck(request);
@@ -13,7 +14,7 @@ export async function POST(request: Request) {
       20,
       3600000,
     );
-    return Response.json(await createEnquiry(await body(request)), {
+    return Response.json(await createEnquiry(enquirySchema.parse(await body(request))), {
       status: 201,
       headers: { "Cache-Control": "no-store" },
     });

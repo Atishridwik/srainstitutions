@@ -138,7 +138,7 @@ function WebsiteEditor({ school }: { school: School }) {
   </>;
 }
 
-export default function SchoolDesk({ school, username, section, superAdmin, superAdminUrl }: { school: School; username: string; section: "website" | "enquiries"; superAdmin: boolean; superAdminUrl: string }) {
+export default function SchoolDesk({ school, username, section, superAdmin, superAdminUrl }: { school: School; username: string; section: "website" | "enquiries" | "campus-visits"; superAdmin: boolean; superAdminUrl: string }) {
   const [accountMessage, setAccountMessage] = useState("");
   const schoolName = school === "international" ? "SRA International School" : "SRA Little Buds Academy";
 
@@ -151,6 +151,11 @@ export default function SchoolDesk({ school, username, section, superAdmin, supe
             <Link href="/enquiries" prefetch={false} aria-current={section === "enquiries" ? "page" : undefined}>
               Enquiries
             </Link>
+            {school === "littlebuds" && (
+              <Link href="/campus-visits" prefetch={false} aria-current={section === "campus-visits" ? "page" : undefined}>
+                Campus Visits
+              </Link>
+            )}
             <Link href="/website" prefetch={false} aria-current={section === "website" ? "page" : undefined}>
               Website Customisations
             </Link>
@@ -165,7 +170,7 @@ export default function SchoolDesk({ school, username, section, superAdmin, supe
         </div>
       </header>
       {accountMessage && <p className="enquiries-content" role="status">{accountMessage}</p>}
-      {section === "enquiries" ? <EnquiryDashboard school={school} /> : (
+      {section !== "website" ? <EnquiryDashboard key={section} school={school} visits={section === "campus-visits"} /> : (
         <main className="super-dashboard">
           <h1>Website Customisations</h1>
           <WebsiteEditor school={school} />

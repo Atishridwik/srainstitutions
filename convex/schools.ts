@@ -11,7 +11,8 @@ import {
 } from "../packages/platform/src/content";
 import {
   enquirySchema,
-  littleBudsGrades,
+  littleBudsEnquirySchema,
+  locality,
   sectionSchema,
   taskSchema,
   consultationSchema,
@@ -21,7 +22,6 @@ import {
   scheduleSchema,
   adminEnquiryStatuses,
   text,
-  phone,
 } from "../packages/platform/src/validation";
 import { settingsSchema, formatTime } from "../packages/platform/src/settings";
 import { mediaCatalog } from "../apps/littlebuds/src/lib/media/catalog";
@@ -243,23 +243,6 @@ export const publicContent = query({
     };
   },
 });
-const littleEnquiry = z
-  .object({
-    parentName: text(100).min(2),
-    mobile: phone,
-    program: z.enum(littleBudsGrades),
-    ageGroup: text(30).default(""),
-    residentialArea: text(150),
-    questions: text(1500).default(""),
-    type: z.enum(["admission", "visit"]).default("admission"),
-    consent: z.literal(true),
-    startedAt: z.number(),
-    elapsedMs: z.number().min(0).max(86400000).optional(),
-    website: z.string().max(0).default(""),
-    idempotencyKey: z.string().uuid(),
-    attribution: z.record(z.string(), text(250)).default({}),
-  })
-  .strict();
 async function receive(
   ctx: MutationCtx,
   school: School,
@@ -269,7 +252,8 @@ async function receive(
   const data =
     school === "international"
       ? enquirySchema.parse(raw)
-      : littleEnquiry.parse(raw);
+      : littleBudsEnquirySchema.parse(raw);
+  const type = "type" in data ? data.type : "admission";
   if ((data.elapsedMs ?? Date.now() - data.startedAt) < 1500)
     fail(422, "Please review the form before submitting.");
   const enquiries = await rows(ctx, school, "enquiries");
@@ -279,7 +263,8 @@ async function receive(
   if (replay) {
     if (
       replay.data.mobile !== data.mobile ||
-      replay.data.parentName !== data.parentName
+      replay.data.parentName !== data.parentName ||
+      (replay.data.type || "admission") !== type
     )
       fail(409, "Submission reference conflict.");
     return { reference: replay.id };
@@ -289,13 +274,16 @@ async function receive(
     enquiries.some(
       (r) =>
         r.data.mobile === data.mobile &&
+        (r.data.type || "admission") === type &&
         r.data.classRequested === grade &&
         Date.now() - Date.parse(r.createdAt) < 1800000,
     )
   )
     fail(
       409,
-      "An enquiry for this number and programme was recently received.",
+      type === "visit"
+        ? "A campus visit request for this number and programme was recently received."
+        : "An enquiry for this number and grade was recently received.",
     );
   if (
     school === "international" &&
@@ -328,7 +316,7 @@ async function receive(
   });
   await put(ctx, school, "history", uuid(), {
     enquiryId: id,
-    action: "Enquiry persisted with contact consent v1",
+    action: type === "visit" ? "Campus visit requested with contact consent v1" : "Enquiry persisted with contact consent v1",
     actorId: creator || "public",
     createdAt: stamp(),
   });
@@ -465,7 +453,10 @@ export const read = query({
       const f = args.filters || {},
         page = Math.max(1, Math.min(10000, Math.trunc(Number(f.page)) || 1));
       const pageSize = f.pageSize === "10" ? 10 : 25;
-      const all = (await rows(ctx, school, module)).map(unpack);
+      const visits = school === "littlebuds" && f.type === "visit";
+      const all = (await rows(ctx, school, module))
+        .filter((row) => (row.data.type === "visit") === visits)
+        .map(unpack);
       let found = all;
       if (f.search) {
         const s = f.search.toLowerCase().slice(0, 100);
@@ -530,7 +521,7 @@ export const read = query({
           new: all.filter((r) => r.status === "New").length,
           localities: areas.filter((group) => normalize(group.label) !== "not shared").length,
         },
-        searchTopics: enquirySearchTopics(school, all, Date.now()),
+        searchTopics: visits ? [] : enquirySearchTopics(school, all, Date.now()),
         filters: { areas, ages: counts(all, (r) => r.ageGroup), grades, sources: counts(all, (r) => r.source), campaigns: counts(all, campaign) },
       };
     }
@@ -627,7 +618,7 @@ const editLead = z
     parentName: text(100).min(2).optional(),
     childName: text(100).optional(),
     currentSchool: text(150).optional(),
-    residentialArea: text(150).optional(),
+    residentialArea: locality.optional(),
     ageGroup: text(30).optional(),
     questions: text(1500).optional(),
     status: z.enum(adminEnquiryStatuses).optional(),

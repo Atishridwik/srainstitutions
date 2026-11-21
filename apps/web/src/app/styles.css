@@ -123,6 +123,9 @@ small {
 section {
   scroll-margin-top: var(--header);
 }
+#enquiry-form {
+  scroll-margin-top: calc(var(--header) + 14px);
+}
 .skip-link {
   position: fixed;
   top: -100px;
@@ -1902,7 +1905,7 @@ h3 {
   :root {
     --header: 84px;
     --gutter: 24px;
-    --section-space: 64px;
+    --section-space: 48px;
   }
   body {
     font-size: 16px;
@@ -1970,7 +1973,7 @@ h3 {
     left: auto;
     right: auto;
     bottom: auto;
-    margin-top: 210px;
+    margin-top: clamp(122px, 33vw, 210px);
     grid-template-columns: 1fr 1fr;
     padding: 20px;
     gap: 20px 16px;
@@ -2025,7 +2028,7 @@ h3 {
   .campus-gallery {
     border-radius: 0;
     aspect-ratio: auto;
-    min-height: 740px;
+    min-height: clamp(530px, 76svh, 690px);
   }
   .campus-gallery > img {
     position: absolute;
@@ -2228,7 +2231,15 @@ h3 {
   .section-foot {
     font-size: 12px;
     flex-direction: column;
-    gap: 14px;
+    gap: 8px;
+    margin-top: 20px;
+    padding-top: 14px;
+  }
+  #care.section {
+    padding-bottom: 26px;
+  }
+  #vision.section {
+    padding-top: 32px;
   }
   .split {
     grid-template-columns: 1fr;

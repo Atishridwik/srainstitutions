@@ -40,14 +40,17 @@ export default async function Page({
   const resource = path[0] || "overview";
   if(convexEnabled()) {
     const superPortal=(await portalKind())==="superadmin";
-    const label=superPortal?"SRA Super Admin":(await schoolId())==="littlebuds"?"SRA Little Buds Academy":"SRA International School";
+    const school = await schoolId();
+    const label=superPortal?"SRA Super Admin":school==="littlebuds"?"SRA Little Buds Academy":"SRA International School";
     if(["login","register"].includes(resource)) return <AccessLogin register={resource==="register"} label={label}/>;
     if(resource==="forgot-password") return <ForgotPassword label={label}/>;
     if(!await remoteAuth().isAuthenticated()) redirect("/login");
     const account=await remoteAccess();
     if(!account.allowed || (superPortal && account.role!=="superadmin")) return <Waiting status={account.status} username={account.username}/>;
     if(superPortal) return <SuperAdmin user={account} links={{international:process.env.INTERNATIONAL_ADMIN_URL||"https://admin.srainternational.srainstitutions.in",littlebuds:process.env.LITTLEBUDS_ADMIN_URL||"https://admin.sralittlebuds.srainstitutions.in"}}/>;
-    return <SchoolDesk school={await schoolId()} username={account.username} section={resource === "website" || resource === "campus-gallery" ? "website" : "enquiries"} superAdmin={account.role === "superadmin"} superAdminUrl={process.env.SUPERADMIN_URL || "https://superadmin.srainstitutions.in"} />;
+    const section = resource === "website" || resource === "campus-gallery"
+      ? "website" : school === "littlebuds" && resource === "campus-visits" ? "campus-visits" : "enquiries";
+    return <SchoolDesk school={school} username={account.username} section={section} superAdmin={account.role === "superadmin"} superAdminUrl={process.env.SUPERADMIN_URL || "https://superadmin.srainstitutions.in"} />;
   }
   if (["login", "forgot-password", "reset-password"].includes(resource))
     return <Login mode={resource} />;

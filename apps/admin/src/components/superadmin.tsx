@@ -425,7 +425,7 @@ export default function SuperAdmin({
             Verify the requester using a contact method you already trust. Share
             the new password securely with that person.
           </p>
-          <form onSubmit={changePassword}>
+          <form method="post" onSubmit={changePassword}>
             <div className="form-grid">
               <label>
                 New password

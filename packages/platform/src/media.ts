@@ -12,6 +12,7 @@ import { HttpError } from "./service";
 import {convexEnabled,authenticatedClient,schoolId}from"./convex";
 import{makeFunctionReference}from"convex/server";
 import{ConvexHttpClient}from"convex/browser";
+import { responsiveUploadWidths } from "./website-media";
 function cloudinaryConfig() {
   try {
     const url = new URL(process.env.CLOUDINARY_URL || "");
@@ -117,7 +118,7 @@ export async function uploadImage(request: Request) {
     bytes: buffer.length,
   };
 }
-export async function readImage(name: string, publishedOnly = false) {
+export async function readImage(name: string, publishedOnly = false, requestedWidth?: string | null) {
   if (!/^(?:c-)?[a-f0-9-]{36}\.webp$/.test(name))
     throw new HttpError(404, "Image not found.");
   if(convexEnabled()) {
@@ -128,8 +129,9 @@ export async function readImage(name: string, publishedOnly = false) {
       const published = await client.query(makeFunctionReference<"query">("media:isPublished"), {name, school});
       if (!published) throw new HttpError(404, "Image not found.");
     }
+    const width = responsiveUploadWidths.find((value) => String(value) === requestedWidth);
     const url = useCloudinary
-      ? `https://res.cloudinary.com/${cloudinaryConfig()}/image/upload/${cloudId(school, name)}.webp`
+      ? `https://res.cloudinary.com/${cloudinaryConfig()}/image/upload/${width ? `c_limit,w_${width}/q_auto/` : ""}${cloudId(school, name)}.webp`
       : await client.query(makeFunctionReference<"query">("media:url"), {name, school});
     if (!url) throw new HttpError(404, "Image not found.");
     const response = await fetch(url, {signal: AbortSignal.timeout(15000)});

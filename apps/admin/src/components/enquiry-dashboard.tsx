@@ -1,12 +1,6 @@
 "use client";
 
-import {
-  useEffect,
-  useId,
-  useRef,
-  useState,
-  type FormEvent,
-} from "react";
+import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import {
   ArrowDownToLine,
   BookOpen,
@@ -128,11 +122,13 @@ function Breakdown({
 function EnquiryDialog({
   editor,
   school,
+  visits,
   onClose,
   onSave,
 }: {
   editor: Editor;
   school: School;
+  visits: boolean;
   onClose: () => void;
   onSave: () => void;
 }) {
@@ -169,7 +165,7 @@ function EnquiryDialog({
             ...details,
             ...(international
               ? { classRequested: Number(grade) }
-              : { program: grade }),
+              : { program: grade, type: visits ? "visit" : "admission" }),
             consent: consent === "on",
             startedAt: Date.now() - 2000,
             idempotencyKey: editor.idempotencyKey,
@@ -202,13 +198,19 @@ function EnquiryDialog({
       }}
     >
       <div className="enquiries-dialog-heading">
-        <h2 id={headingId}>{lead ? lead.parentName : "New enquiry"}</h2>
+        <h2 id={headingId}>
+          {lead
+            ? lead.parentName
+            : visits
+              ? "New campus visit request"
+              : "New enquiry"}
+        </h2>
         <button
           type="button"
           className="secondary enquiries-icon-button"
           disabled={busy}
           onClick={onClose}
-          aria-label="Close enquiry form"
+          aria-label={visits ? "Close campus visit form" : "Close enquiry form"}
         >
           <X size={18} />
         </button>
@@ -277,9 +279,10 @@ function EnquiryDialog({
             </>
           )}
           <label>
-            Locality
+            Locality *
             <input
               name="residentialArea"
+              required
               maxLength={150}
               defaultValue={lead?.residentialArea}
             />
@@ -312,7 +315,8 @@ function EnquiryDialog({
             </label>
             <label className="enquiries-consent">
               <input name="consent" type="checkbox" required />
-              Parent or guardian agreed to be contacted about this enquiry
+              Parent or guardian agreed to be contacted about this{" "}
+              {visits ? "campus visit" : "enquiry"}
             </label>
           </>
         )}
@@ -323,7 +327,13 @@ function EnquiryDialog({
         )}
         <div className="enquiries-actions">
           <button disabled={busy}>
-            {busy ? "Saving…" : lead ? "Save changes" : "Save enquiry"}
+            {busy
+              ? "Saving…"
+              : lead
+                ? "Save changes"
+                : visits
+                  ? "Save visit request"
+                  : "Save enquiry"}
           </button>
           <button
             type="button"
@@ -339,10 +349,17 @@ function EnquiryDialog({
   );
 }
 
-export default function EnquiryDashboard({ school }: { school: School }) {
+export default function EnquiryDashboard({
+  school,
+  visits = false,
+}: {
+  school: School;
+  visits?: boolean;
+}) {
   const international = school === "international";
   const grades = international ? internationalGrades : littleBudsGrades;
   const gradeLabel = international ? "Class" : "Programme";
+  const plural = visits ? "visit requests" : "enquiries";
   const [filters, setFilters] = useState<Filters>({});
   const [page, setPage] = useState(1);
   const [report, setReport] = useState<Report | null>(null);
@@ -356,6 +373,7 @@ export default function EnquiryDashboard({ school }: { school: School }) {
   const query = new URLSearchParams(
     Object.entries(filters).filter(([, value]) => value),
   ).toString();
+  const typeFilter = visits ? "&type=visit" : "";
   const requestKey = `${page}:${revision}:${query}`;
   const loading = lastResponse.requestKey !== requestKey;
   const failed = !loading && lastResponse.error;
@@ -372,7 +390,7 @@ export default function EnquiryDashboard({ school }: { school: School }) {
     const debounce = window.setTimeout(async () => {
       try {
         const response = await api<Report>(
-          `/api/manage/enquiries?page=${page}&pageSize=${pageSize}&${query}`,
+          `/api/manage/enquiries?page=${page}&pageSize=${pageSize}${typeFilter}&${query}`,
           { signal: controller.signal },
         );
         if (controller.signal.aborted) return;
@@ -387,7 +405,7 @@ export default function EnquiryDashboard({ school }: { school: School }) {
       window.clearTimeout(debounce);
       controller.abort();
     };
-  }, [query, page, requestKey]);
+  }, [query, page, requestKey, typeFilter]);
 
   function filter(field: Filter, value: string) {
     setFilters((previous) => ({ ...previous, [field]: value }));
@@ -417,19 +435,19 @@ export default function EnquiryDashboard({ school }: { school: School }) {
   ).length;
   const metrics = [
     {
-      label: "Total enquiries",
+      label: `Total ${plural}`,
       value: summary?.total,
       icon: UsersRound,
       colour: "blue",
     },
     {
-      label: "New enquiries",
+      label: `New ${plural}`,
       value: summary?.new,
       icon: Inbox,
       colour: "cyan",
     },
     {
-      label: `${international ? "Classes" : "Programmes"} with enquiries`,
+      label: `${international ? "Classes" : "Programmes"} with ${plural}`,
       value: activeGrades,
       icon: BookOpen,
       colour: "green",
@@ -441,9 +459,9 @@ export default function EnquiryDashboard({ school }: { school: School }) {
       colour: "amber",
     },
   ];
-  const exportSuffix = query ? `&${query}` : "";
+  const exportSuffix = `${typeFilter}${query ? `&${query}` : ""}`;
   const steps = [
-    ["", "All enquiries"],
+    ["", `All ${plural}`],
     ["New", "New"],
   ] as const;
   const from = current?.rows.length ? (page - 1) * pageSize + 1 : 0;
@@ -454,9 +472,9 @@ export default function EnquiryDashboard({ school }: { school: School }) {
       <main className="enquiries-content">
         <div className="enquiries-heading">
           <div>
-            <h1>Admissions overview</h1>
+            <h1>{visits ? "Campus visits" : "Admissions overview"}</h1>
             <p>
-              Review enquiries by {gradeLabel.toLowerCase()}, locality and
+              Review {plural} by {gradeLabel.toLowerCase()}, locality and
               source.
             </p>
           </div>
@@ -465,7 +483,8 @@ export default function EnquiryDashboard({ school }: { school: School }) {
               className="secondary"
               href={`/api/manage/enquiries/export?detail=1${exportSuffix}`}
             >
-              <ArrowDownToLine size={16} aria-hidden="true" /> Export leads
+              <ArrowDownToLine size={16} aria-hidden="true" />{" "}
+              {visits ? "Export visits" : "Export leads"}
             </a>
             <button
               onClick={() =>
@@ -475,7 +494,8 @@ export default function EnquiryDashboard({ school }: { school: School }) {
                 })
               }
             >
-              <Plus size={16} aria-hidden="true" /> New enquiry
+              <Plus size={16} aria-hidden="true" />{" "}
+              {visits ? "New campus visit" : "New enquiry"}
             </button>
           </div>
         </div>
@@ -509,8 +529,11 @@ export default function EnquiryDashboard({ school }: { school: School }) {
           >
             <div className="enquiries-panel-heading">
               <div>
-                <h2 id="enquiries-list-heading">Recent admission enquiries</h2>
-                <p>Find and update individual enquiries.</p>
+                <h2 id="enquiries-list-heading">
+                  Recent{" "}
+                  {visits ? "campus visit requests" : "admission enquiries"}
+                </h2>
+                <p>Find and update individual {plural}.</p>
               </div>
               <a
                 href={`/api/manage/enquiries/export?aggregate=1${exportSuffix}`}
@@ -542,7 +565,7 @@ export default function EnquiryDashboard({ school }: { school: School }) {
             <div className="enquiries-filter-area">
               <div className="enquiries-filters">
                 <label className="enquiries-search">
-                  Search enquiries
+                  Search {plural}
                   <span>
                     <Search size={16} aria-hidden="true" />
                     <input
@@ -654,7 +677,7 @@ export default function EnquiryDashboard({ school }: { school: School }) {
             </div>
             {loading && (
               <p className="empty" role="status">
-                Loading enquiries…
+                Loading {plural}…
               </p>
             )}
             {failed && (
@@ -669,7 +692,7 @@ export default function EnquiryDashboard({ school }: { school: School }) {
               <div
                 className="table-scroll enquiries-table-scroll"
                 role="region"
-                aria-label="Enquiry results"
+                aria-label={visits ? "Campus visit results" : "Enquiry results"}
                 tabIndex={0}
               >
                 <table>
@@ -717,7 +740,7 @@ export default function EnquiryDashboard({ school }: { school: School }) {
                         <td>
                           <button
                             className="secondary"
-                            aria-label={`Open enquiry for ${lead.parentName}`}
+                            aria-label={`Open ${visits ? "visit request" : "enquiry"} for ${lead.parentName}`}
                             onClick={() => setEditor({ kind: "edit", lead })}
                           >
                             Open
@@ -730,8 +753,8 @@ export default function EnquiryDashboard({ school }: { school: School }) {
                 {!current.rows.length && (
                   <p className="empty">
                     {query
-                      ? "No enquiries match these filters."
-                      : "No admission enquiries yet."}
+                      ? `No ${plural} match these filters.`
+                      : `No ${visits ? "campus visit requests" : "admission enquiries"} yet.`}
                   </p>
                 )}
               </div>
@@ -739,8 +762,10 @@ export default function EnquiryDashboard({ school }: { school: School }) {
             <div className="enquiries-pagination">
               <span>
                 {current
-                  ? `${from}–${to} of ${numberFormat.format(current.total)} enquiries`
-                  : "Enquiry results"}
+                  ? `${from}–${to} of ${numberFormat.format(current.total)} ${plural}`
+                  : visits
+                    ? "Campus visit results"
+                    : "Enquiry results"}
               </span>
               <button
                 type="button"
@@ -765,7 +790,7 @@ export default function EnquiryDashboard({ school }: { school: School }) {
           </section>
           <aside className="enquiries-insights" aria-label="Enquiry breakdowns">
             <Breakdown
-              title={`Enquiries by ${gradeLabel.toLowerCase()}`}
+              title={`${visits ? "Visit requests" : "Enquiries"} by ${gradeLabel.toLowerCase()}`}
               rows={gradeRows}
               active={filters.class ? formatGrade(filters.class) : undefined}
               onSelect={(label) =>
@@ -774,13 +799,15 @@ export default function EnquiryDashboard({ school }: { school: School }) {
               pendingText={breakdownMessage}
             />
             <Breakdown
-              title="Enquiries by locality"
+              title={
+                visits ? "Visit requests by locality" : "Enquiries by locality"
+              }
               rows={localityRows}
               active={filters.area}
               onSelect={(label) => filter("area", label)}
               pendingText={breakdownMessage}
             />
-            {report?.searchTopics && (
+            {!visits && report?.searchTopics && (
               <details className="panel enquiries-search-topics">
                 <summary>
                   <h2>Search content priorities</h2>
@@ -817,10 +844,17 @@ export default function EnquiryDashboard({ school }: { school: School }) {
         <EnquiryDialog
           editor={editor}
           school={school}
+          visits={visits}
           onClose={() => setEditor(null)}
           onSave={() => {
             setNotice(
-              editor.kind === "create" ? "Enquiry saved." : "Enquiry updated.",
+              editor.kind === "create"
+                ? visits
+                  ? "Visit request saved."
+                  : "Enquiry saved."
+                : visits
+                  ? "Visit request updated."
+                  : "Enquiry updated.",
             );
             setEditor(null);
             setPage(1);

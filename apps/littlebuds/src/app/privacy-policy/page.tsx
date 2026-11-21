@@ -12,9 +12,9 @@ export default function Privacy() {
     <main className="privacy-content">
       <h1>Privacy Policy</h1>
       <p>
-        SRA Little Buds Academy collects the parent contact details and enquiry
-        information you choose to provide so authorized school staff can
-        respond. Child age information is optional. Do not submit identity
+        SRA Little Buds Academy collects parent contact details, locality and the
+        selected programme so authorized school staff can respond to enquiries
+        and visit requests. Child age information is optional. Do not submit identity
         documents, financial information or medical records through this form.
       </p>
       <p>

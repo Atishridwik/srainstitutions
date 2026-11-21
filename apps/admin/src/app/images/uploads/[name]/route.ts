@@ -7,7 +7,7 @@ export async function GET(
   try {
     await actor(request.headers, "campus-gallery");
     return new Response(
-      new Uint8Array(await readImage((await params).name)).buffer,
+      new Uint8Array(await readImage((await params).name, false, new URL(request.url).searchParams.get("w"))).buffer,
       {
         headers: {
           "Content-Type": "image/webp",
