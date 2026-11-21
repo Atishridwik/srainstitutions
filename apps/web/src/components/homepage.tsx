@@ -156,7 +156,7 @@ export function Footer({ data }: { data: Snapshot }) {
     </footer>
   );
 }
-export function ContactCard({ data }: { data: Snapshot }) {
+export function ContactCard({ data, enquiryLink = true }: { data: Snapshot; enquiryLink?: boolean }) {
   return (
     <aside className="contact-card">
       <p className="eyebrow">
@@ -174,9 +174,9 @@ export function ContactCard({ data }: { data: Snapshot }) {
         <dd>{data.settings.schoolHours}</dd>
       </dl>
       <ContactActions settings={data.settings} />
-      <Link prefetch={false} className="text-link" href="/admission-enquiry">
+      {enquiryLink && <Link prefetch={false} className="text-link" href="/admission-enquiry">
         Make an admission enquiry →
-      </Link>
+      </Link>}
       <small>Campus under development. Visits require confirmation.</small>
     </aside>
   );
@@ -482,9 +482,9 @@ export default function Homepage({
             <FAQs faqs={data.faqs} />
             <ContactCard data={data} />
           </div>
-          <Footer data={data} />
         </section>
       </main>
+      <Footer data={data} />
     </>
   );
 }

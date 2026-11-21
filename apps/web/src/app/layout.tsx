@@ -29,7 +29,7 @@ export default async function Layout({ children }: { children: React.ReactNode }
   const { media } = await publishedSchool();
   return (
     <html lang="en-IN">
-      <body>
+      <body className="international-site">
         <Link prefetch={false} href="#main-content" className="skip-link">
           Skip to content
         </Link>

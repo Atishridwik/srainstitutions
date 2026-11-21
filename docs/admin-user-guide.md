@@ -2,6 +2,8 @@
 
 # Administrator guide
 
+The live school portals open to **Admissions overview**. The four cards show total and new enquiries, class or programme coverage, and recorded localities. The charts filter the recent enquiries list by class, programme or locality. Search and additional filters also apply to the lead and analysis exports. Use **New enquiry** to create a record or **Open** to review and update one. **Website Customisations** opens the existing hero and image editor.
+
 Sign in at the separate admin host. Demo is local only. `/account` provides authenticator setup and password-reset access; recovery requires configured email delivery. Sign-out ends the authenticated session.
 
 Overview metrics come from stored enquiries and active tasks, including the due-task list and configured academic year/admission status. Enquiries offer search, status/class/source/assigned-staff/date filters, date sorting, pagination, details, editing, assignment and internal notes. Dates use Asia/Kolkata. Admissions staff see only assigned records. Administrators export the current filtered page as formula-safe CSV. Archive is soft deletion. Marketing provides aggregate source/class/status, campaign and date summaries without sharing lead identities with analysts.

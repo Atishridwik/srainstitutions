@@ -463,7 +463,8 @@ export const read = query({
         };
       }
       const f = args.filters || {},
-        page = Math.max(1, Math.min(10000, Number(f.page) || 1));
+        page = Math.max(1, Math.min(10000, Math.trunc(Number(f.page)) || 1));
+      const pageSize = f.pageSize === "10" ? 10 : 25;
       const all = (await rows(ctx, school, module)).map(unpack);
       let found = all;
       if (f.search) {
@@ -517,13 +518,20 @@ export const read = query({
         if (found.length > 5000) fail(422, "Narrow your filters to 5,000 enquiries per export.");
         return { rows: found.map((r) => ({ id: r.id, parentName: r.parentName, mobile: r.mobile, classRequested: r.classRequested, residentialArea: r.residentialArea || "", ageGroup: r.ageGroup || "", source: r.source || "", campaign: campaign(r), status: r.status, createdAt: r.createdAt })), breakdown };
       }
+      const areas = counts(all, (r) => r.residentialArea);
+      const grades = counts(all, (r) => r.classRequested);
       return {
-        rows: found.slice((page - 1) * 25, page * 25),
+        rows: found.slice((page - 1) * pageSize, page * pageSize),
         total: found.length,
         page,
         breakdown,
+        summary: {
+          total: all.length,
+          new: all.filter((r) => r.status === "New").length,
+          localities: areas.filter((group) => normalize(group.label) !== "not shared").length,
+        },
         searchTopics: enquirySearchTopics(school, all, Date.now()),
-        filters: { areas: counts(all, (r) => r.residentialArea), ages: counts(all, (r) => r.ageGroup), grades: counts(all, (r) => r.classRequested), sources: counts(all, (r) => r.source), campaigns: counts(all, campaign) },
+        filters: { areas, ages: counts(all, (r) => r.ageGroup), grades, sources: counts(all, (r) => r.source), campaigns: counts(all, campaign) },
       };
     }
     if (module === "overview" || module === "marketing") {
