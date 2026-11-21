@@ -399,6 +399,9 @@
   .enquiries-account {
     margin-left: 0;
   }
+  .enquiries-search {
+    grid-column: 1 / -1;
+  }
   .enquiries-table-panel.panel table {
     min-width: 0;
   }

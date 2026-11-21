@@ -6,7 +6,6 @@ import {
   useRef,
   useState,
   type FormEvent,
-  type ReactNode,
 } from "react";
 import Link from "next/link";
 import {
@@ -92,20 +91,21 @@ function Breakdown({
   rows,
   active,
   onSelect,
-  children,
+  pendingText,
 }: {
   title: string;
   rows: Count[];
   active?: string;
   onSelect: (label: string) => void;
-  children?: ReactNode;
+  pendingText?: string;
 }) {
   const maximum = Math.max(1, ...rows.map(({ count }) => count));
   return (
     <section className="panel enquiries-breakdown">
       <h2>{title}</h2>
-      {children}
-      {rows.length ? (
+      {pendingText ? (
+        <p className="enquiries-muted">{pendingText}</p>
+      ) : rows.length ? (
         <ul>
           {rows.map(({ label, count }) => (
             <li key={label}>
@@ -378,6 +378,11 @@ export default function EnquiryDashboard({
   const requestKey = `${page}:${revision}:${query}`;
   const loading = lastResponse.requestKey !== requestKey;
   const failed = !loading && lastResponse.error;
+  const breakdownMessage = loading
+    ? "Loading results…"
+    : failed
+      ? "Results unavailable."
+      : undefined;
   const current = loading || failed ? null : report;
   const summary = report?.summary;
   const filterStatuses = [
@@ -819,18 +824,14 @@ export default function EnquiryDashboard({
               onSelect={(label) =>
                 filter("class", label.replace(/^Class /, ""))
               }
-            >
-              <p className="enquiries-muted">
-                {loading
-                  ? "Loading results…"
-                  : "Select a bar to filter the list."}
-              </p>
-            </Breakdown>
+              pendingText={breakdownMessage}
+            />
             <Breakdown
               title="Enquiries by locality"
               rows={localityRows}
               active={filters.area}
               onSelect={(label) => filter("area", label)}
+              pendingText={breakdownMessage}
             />
             {report?.searchTopics && (
               <details className="panel enquiries-search-topics">
