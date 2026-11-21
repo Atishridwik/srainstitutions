@@ -186,25 +186,26 @@ export const requestPasswordReset = mutation({
         message: "Enter a valid username.",
       });
     const now = Date.now();
-    const key = `password-reset:${args.clientKey}`;
+    const key = `password-reset:${args.school ?? "superadmin"}:${args.clientKey}`;
+    const windowMs = 30 * 60 * 1000;
     const limit = await ctx.db
       .query("rateLimits")
       .withIndex("by_key", (q) => q.eq("key", key))
       .unique();
     if (limit && limit.expires > now) {
-      if (limit.hits >= 6)
+      if (limit.hits >= 12)
         throw new ConvexError({
           status: 429,
-          message: "Too many reset requests. Try again later.",
+          message: "Too many reset requests from this connection. Try again in up to 30 minutes or contact Super Admin.",
         });
       await ctx.db.patch(limit._id, { hits: limit.hits + 1 });
     } else if (limit) {
-      await ctx.db.patch(limit._id, { hits: 1, expires: now + 3600000 });
+      await ctx.db.patch(limit._id, { hits: 1, expires: now + windowMs });
     } else {
       await ctx.db.insert("rateLimits", {
         key,
         hits: 1,
-        expires: now + 3600000,
+        expires: now + windowMs,
       });
     }
     const account = await ctx.db

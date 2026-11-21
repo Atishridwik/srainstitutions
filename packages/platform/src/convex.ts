@@ -95,9 +95,8 @@ async function gatewayCredentials() {
     throw new Error("Enquiry storage is not configured.");
   const requestHeaders = await headers();
   const address =
-    requestHeaders
-      .get(process.env.VERCEL ? "x-vercel-forwarded-for" : "x-forwarded-for")
-      ?.split(",")[0]
+    ((process.env.VERCEL && requestHeaders.get("x-vercel-forwarded-for")) ||
+      requestHeaders.get("x-forwarded-for"))?.split(",")[0]
       ?.trim() || "shared";
   const clientKey = createHmac("sha256", gatewaySecret)
     .update(address)
